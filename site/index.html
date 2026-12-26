@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>brave.new | Concrete Proximity Gaps &amp; Post-Quantum Laptop ZK Research</title>
+  <meta name="description" content="Independent open-source research on concrete proximity gaps, post-quantum laptop zero-knowledge proving, and algebraic coding theory. Zero trackers, reproducible from source.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">brave.new</span>
+        <span class="brand-sub">Open-Source Cryptography &amp; Coding Theory Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#auditor" class="active">Auditor</a>
+        <a href="index.html#pareto">PQ Pareto</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="ledger.html">Falsification Ledger</a>
+        <a href="index.html#open-problems">Open Problems</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & Mission -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Jonas Hertner (ORCID 0009-0009-4575-8521) &middot; Public-Good Research Portal</p>
+        <h1>Concrete Proximity Gaps, Post-Quantum Laptop Proving, and Algebraic Coding Theory</h1>
+        <p class="mission">
+          Brave New Cryptography is an independent open-source research lab studying concrete proximity gaps, post-quantum laptop zero-knowledge proving, and algebraic coding theory. Every theorem, finite-field counterexample, and Apple Silicon benchmark published here is reproducible from source with zero proprietary dependencies and audited adversarially before release. All code and formal verifications are dual-licensed under MIT and Apache-2.0, manuscripts and datasets are released under CC-BY-4.0, and this portal runs with zero hype, zero trackers, and a public falsification ledger.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <div class="stat-k">Plain RS Concrete Certs</div>
+            <div class="stat-v">27 / 27 exact</div>
+            <div class="stat-d">KB-E5 84.9b, KB-E6 115.8b, GL-E3 115.9b, BN254 177.5b, BLS12-381 178.8b</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">M5 Pro Metal GPU AG-WHIR</div>
+            <div class="stat-v">10.04 ms / 71.14 ms</div>
+            <div class="stat-d">Live 2^24 H_{256} (102.55 KiB) &amp; 2^28 T_{28} (149.51 KiB), bit-exact SHA-256</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Existential Linear-Field MCA</div>
+            <div class="stat-v">166.58b / 170.90b</div>
+            <div class="stat-d">Self-contained 128b beyond-Johnson capacity MCA at n = 2^20 (239.94b at R=1/2)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Verification Hygiene</div>
+            <div class="stat-v">0 Trackers &middot; 0 CDNs</div>
+            <div class="stat-d">100% client-side BigInt arithmetic, Lean 4.36.0 kernels, public errata ledger</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Client-Side ZK Proximity Security Auditor -->
+    <section id="auditor" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive ZK Proximity Security Auditor</h2>
+          <p class="section-lead">
+            Runs entirely in your browser using exact BigInt arithmetic matching <code>verify_crypto_flagship_v2.py</code> to 0.00 bits across all 27 certified production rows. Compare naive asymptotic hidden-derivative bounds against tightened (S1 to S5) unconditional certificates, Extension-Field Kambire exposure, Consecutive-Power s-Folded FRI, and Sub-Hermitian AG-WHIR.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="controls-grid">
+            <div class="control-group wide">
+              <label for="preset-select">Production Preset</label>
+              <select id="preset-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="domain-select">Domain Structure</label>
+              <select id="domain-select">
+                <option value="smooth_mult">Smooth Multiplicative (H_N)</option>
+                <option value="binary_additive">Binary Additive (V_d)</option>
+                <option value="elliptic_irr">Elliptic D_Ell_irr</option>
+                <option value="subherm_ag">Sub-Hermitian AG (H_256 / T_28)</option>
+                <option value="random_existential">Random Existential (Linear q)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="field-mode">Base Field Characteristic</label>
+              <select id="field-mode">
+                <option value="prime">Odd Prime F_p</option>
+                <option value="binary">Binary Tower F_{2^m}</option>
+              </select>
+            </div>
+            <div id="prime-wrap" class="control-group wide">
+              <label for="prime-input">Prime Modulus p (decimal)</label>
+              <input id="prime-input" type="text" value="2130706433" spellcheck="false">
+            </div>
+            <div id="bin-wrap" class="control-group" style="display:none;">
+              <label for="bin-m-input">Binary Degree m (in 2^m)</label>
+              <input id="bin-m-input" type="number" min="2" max="128" value="16">
+            </div>
+            <div class="control-group">
+              <label for="ext-e-input">Extension Degree e</label>
+              <input id="ext-e-input" type="number" min="1" max="64" value="5">
+            </div>
+            <div class="control-group">
+              <label for="logn-select">Domain Size N</label>
+              <select id="logn-select">
+                <option value="16">2^16 (65,536)</option>
+                <option value="18" selected>2^18 (262,144)</option>
+                <option value="20">2^20 (1,048,576)</option>
+                <option value="22">2^22 (4,194,304)</option>
+                <option value="24">2^24 (16,777,216)</option>
+                <option value="28">2^28 (268,435,456)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="rate-select">Code Rate R</label>
+              <select id="rate-select">
+                <option value="0.5">1/2 (0.5000)</option>
+                <option value="0.25">1/4 (0.2500)</option>
+                <option value="0.125" selected>1/8 (0.1250)</option>
+                <option value="0.0625">1/16 (0.0625)</option>
+              </select>
+            </div>
+            <div class="control-group wide">
+              <label for="alpha-input">Agreement Parameter alpha = A / N</label>
+              <div class="alpha-row">
+                <input id="alpha-input" type="number" step="0.0005" min="0.05" max="0.99" value="0.3500">
+                <input id="alpha-range" type="range" step="0.0005" min="0.125" max="0.75" value="0.3500" aria-label="Agreement alpha slider">
+              </div>
+            </div>
+          </div>
+
+          <p id="preset-note" class="preset-note"></p>
+
+          <!-- Output 1: Naive vs Exact Tightened Bits -->
+          <div id="auditor-summary" class="metrics-grid" aria-live="polite"></div>
+
+          <!-- Output 2: Kambire Exposure Diagnostic -->
+          <div id="auditor-kambire"></div>
+
+          <!-- Detailed Certificate / Schedule / Consecutive-Power FRI -->
+          <div id="auditor-detail"></div>
+
+          <!-- Interactive 27-Row Certified Production Table -->
+          <details class="disclosure">
+            <summary>Inspect All 27 Certified Production Rows (computed live via BigInt; click any row to load)</summary>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Domain Group</th>
+                    <th>Target alpha</th>
+                    <th>Certified (d, m, B)</th>
+                    <th>Siegel D_Z</th>
+                    <th>log2 L</th>
+                    <th>log2 |Bad|</th>
+                    <th>Certified Single-Round Security</th>
+                  </tr>
+                </thead>
+                <tbody id="cert27-tbody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- Output 3: Existential Laptop-Field Capacity Reference -->
+        <div class="panel">
+          <h3 class="subhead">Existential Laptop-Field Capacity Reference (Direct Bihomogeneous-Bezout RS Syzygy Theorem)</h3>
+          <p class="caption" style="margin-top:0; margin-bottom:0.65rem;">
+            Over uniformly random evaluation sets in any finite field (binary or odd prime), running the Bihomogeneous Bezout splitting tree directly on the F_q-syzygy variety bypasses the black-box subspace-design lower bound r = 2^{Omega(R(1-R)/eps)} and certifies 100%-self-contained 128-bit beyond-Johnson capacity MCA inside laptop-sized linear fields.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Regime (Beyond Johnson)</th>
+                  <th>Blocklength n</th>
+                  <th>128b MCA (Self-Contained)</th>
+                  <th>128b MCA (with AGG25)</th>
+                  <th>Soundness @ 256b</th>
+                  <th>Scaling @ n = 2^24</th>
+                </tr>
+              </thead>
+              <tbody id="existential-tbody"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            Scope note: These thresholds are strictly existential over random evaluation domains (joint failure probability &lt;= 2^{-100} across both curve and list branches). They contrast sharply with structured FFT subgroups H_N, where the Extension-Field Kambire Lift drives security to 0b near capacity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Output 4: Interactive Post-Quantum Laptop Pareto Comparator -->
+    <section id="pareto" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Post-Quantum Laptop Proving Pareto Frontier</h2>
+          <p class="section-lead">
+            Apples-to-apples 128-bit post-quantum comparison anchored to live compiled Apple M5 Pro benchmarks (20 Metal GPU cores, 18 CPU cores, 64 GiB unified RAM) and adversarially repaired Module-SIS lattice / strict-O(N) floors. All pure-hash proofs are verified bit-for-bit across CPU, Metal GPU, and standalone 6-attack 1-bit tamper rejection.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tab-bar" role="tablist" aria-label="Evaluation domain scale">
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-pareto-scale="20">N = 2^20 (1.05M pts)</button>
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-pareto-scale="24">N = 2^24 (16.8M pts)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-pareto-scale="28">N = 2^28 (268.4M pts)</button>
+          </div>
+          <p id="pareto-scale-note" class="subhead" style="margin-bottom:0.35rem;"></p>
+          <p id="pareto-takeaway" class="preset-note"></p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Family</th>
+                  <th>Proof Size (128b PQ)</th>
+                  <th>M5 Pro Prover</th>
+                  <th>Verifier</th>
+                  <th>Peak RAM</th>
+                  <th>Security Assumption</th>
+                </tr>
+              </thead>
+              <tbody id="pareto-tbody"></tbody>
+            </table>
+          </div>
+          <p class="caption">
+            Accounting discipline: Hash WHIR rows report both real deduplicated wire bytes and deterministic worst-case (WC) bounds; Metal GPU unified RAM reports Mach <code>phys_footprint</code> (which includes the ~72 MiB macOS Metal runtime baseline) alongside raw Metal GPU buffer bytes. Lattice rows enforce strict Quantum Core-SVP (beta &gt;= 484, 0.265*beta &gt;= 128) after repairing multi-limb r_0, 3D/4D norm-resetting, exact g_{ij}, and 2-transcript t_L cross-multiplication.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Publications & Reproducible Verification Hub -->
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Publications &amp; Reproducible Verification Hub</h2>
+          <p class="section-lead">
+            Every monograph ships with standalone, zero-dependency verification artifacts (Lean 4.36.0 pure kernels, pure-Python finite-field suites, or compiled C11/ARM64/Metal benchmarks) and SHA-256 artifact digests.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-ok">LIVE &middot; v1.0.2</span>
+              <span>Paper I &middot; 35 pp. &middot; Lean 4.36.0</span>
+            </div>
+            <h3>Escaping the Local-Derivative Wall</h3>
+            <p>
+              Machine-checked O(1/|K|) curve-explained proximity gaps for Folded Reed-Solomon codes and zero-change Round-0/1 FRI. Includes <code>FRSKernel</code> (11,972 LOC, zero dependencies, 87 audited declarations, 28 zero-axiom zkVM certificates, 0 sorry).
+            </p>
+            <div class="links-row">
+              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">GitHub v1.0.2</a>
+              <span>IACR ePrint <code>xxxx/114703</code></span>
+              <span>HexagonMath <code>2612.07735</code></span>
+            </div>
+            <div class="sha-list">
+              <div><strong>PDF (402,320 B):</strong> 33752f1af1576866efea5734b73766779b4e7a02b2918e5be103b5f6db20fe2f</div>
+              <div><strong>FRSKernel_lean4_v1.0.tar.gz (131,352 B):</strong> 0a8e2cbfff36b7eddd90d41f54cdffb9c961ea377732304275ea87f4446334ef</div>
+            </div>
+            <pre><code>cd FRSKernel &amp;&amp; lake build &amp;&amp; lake env lean AxiomAudit.lean &amp;&amp; lake env leanchecker-paranoid FRSKernel</code></pre>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-ok">LIVE &middot; v1.0.2</span>
+              <span>Paper II &middot; 44 pp. &middot; Lean 4.36.0</span>
+            </div>
+            <h3>The Local-Derivative Wall for Plain Reed-Solomon Proximity</h3>
+            <p>
+              Characteristic-2 collapse, codimension-2 jet elimination through 71.65b in Lean (and 53/53 analytical order-4 bins at 72.00b), multi-radical RM(2, d) packing, Dickson zero-list theorem, and the synchronized 27-route Obstruction Atlas. Includes <code>PlainRSJetTheorems</code> (16 Lean modules, 17,221 LOC).
+            </p>
+            <div class="links-row">
+              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">GitHub v1.0.2</a>
+              <span>IACR ePrint <code>xxxx/114704</code></span>
+              <span>HexagonMath <code>2612.07737</code></span>
+            </div>
+            <div class="sha-list">
+              <div><strong>PDF (510,431 B):</strong> 8771fb637ec409c29b8c25142af0cbfa80eef5571c459e5dd5b47b8086a7cbd5</div>
+              <div><strong>PlainRSJetTheorems_lean4_v1.0.tar.gz (212,959 B):</strong> b74413e8e9fe9d710d780af3dc50cbc2e8f20d9b6eb6253cd3972c6d23088b42</div>
+            </div>
+            <pre><code>python3 audit_thm1_4_and_thm9.py &amp;&amp; python3 deep_audit_thm9.py</code></pre>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-ok">CAMERA-READY &middot; PREPRINT PENDING</span>
+              <span>Twin Flagship I &middot; 50 pp. &middot; Systems + Crypto</span>
+            </div>
+            <h3>When Asymptotics Give Zero Bits: Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR, and the Post-Quantum Laptop Proof-Size Frontier</h3>
+            <p>
+              Concrete proximity gaps (S1 to S5, -140.32b tightening, 27 certified production rows), Extension-Field Kambire Lift &amp; D_Ell_irr scope, Consecutive-Power Folded FRI (135.63b), Sub-Hermitian F_{2^{16}} AG-WHIR (H_{256} and T_{28}, 107.23 / 155.94 KiB WC) with live Apple M5 Pro C11/NEON and Metal 4 GPU benchmarks (71.14 ms at 2^28 in 0.77 GiB RAM, 2.81x faster than GPU Binius-32), strict-O(N) butterfly &amp; polylog floors (90.10..181.07 KiB), repaired Q-128 lattice Pareto (44.28..57.51 KiB), non-lattice impossibility theorems, and DV LUNA+ (~5.42 KiB, STOC 2024 Q-OLWE disclosed).
+            </p>
+            <div class="links-row">
+              <span>IACR ePrint: <code>[ready-to-fill]</code></span>
+              <span>HexagonMath / arXiv: <code>[ready-to-fill]</code></span>
+            </div>
+            <div class="sha-list">
+              <div><strong>PDF (586,440 B):</strong> 561158bf3c6f0fd40423303ba85b0f4659b2a97704356e302447bb423970a6a7</div>
+              <div><strong>verify_crypto_flagship_v2.py (171,652 B):</strong> a4f17494e01f3506f3e9d6c6b57e347273e7f77ed533e9e3dad6b3847fd2efb6</div>
+            </div>
+            <pre><code>python3 verify_crypto_flagship_v2.py &amp;&amp; make clean &amp;&amp; make test &amp;&amp; make bench</code></pre>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-ok">CAMERA-READY &middot; PREPRINT PENDING</span>
+              <span>Twin Flagship II &middot; 40 pp. &middot; Pure Math Monograph</span>
+            </div>
+            <h3>Beyond the Line and the Exponent: Linear-Field Capacity Proximity, Constant-Alphabet Explicit AG Codes, and the Exact Boundaries of Beyond-Johnson Decoding</h3>
+            <p>
+              Direct Bihomogeneous-Bezout RS syzygy capacity MCA (166.58b / 170.90b / 239.94b lines and 217.44b curves at n = 2^20; 170.58b / 243.76b at 2^24), sharp r = 2^{Theta(1/eps)} multilinear closing &amp; grid-isoperimetric lower bound, minimal Koszul syzygy disproof of zero-slack subspace GM-MDS (n = 8, k = 6, d = 133), explicit deterministic O(N^3) constant-alphabet unfolded AG codes (Two-Field Decoupling + 447.5x..10,014.4x cascade), deterministic poly(N)-time Serre prime-field curves (Hochschild Frobenius lift mod 7^4 &amp; Jacobian lift mod 101^6), strict-O(N) AEL (146.8b sharpening) + butterfly &amp; 2D Cayley walls, rescued full-degree Reed-Muller &amp; exact tensor closure, and complete char-2 V_d decoding + unimodular |det M| = 1 Frobenius-Hasse wall.
+            </p>
+            <div class="links-row">
+              <span>arXiv / ECCC: <code>[ready-to-fill]</code></span>
+              <span>HexagonMath: <code>[ready-to-fill]</code></span>
+            </div>
+            <div class="sha-list">
+              <div><strong>PDF (479,528 B):</strong> 8320d45b3554bad0691c186848183b381bb005431e5eb8ae1a78af1d35067a16</div>
+              <div><strong>verify_pure_math_flagship.py (100,815 B):</strong> 71a72e8909433539b94cea20f5afbdab49dfec7f5006579bddcf2edbf1b02726</div>
+            </div>
+            <pre><code>python3 verify_pure_math_flagship.py</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 Teaser: Public Falsification, Audit & Errata Ledger -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Public Falsification, Audit &amp; Errata Ledger</h2>
+          <p class="section-lead">
+            Independent cryptographic research earns trust by publishing every broken construction, live forgery, and proof tightening caught by its own hostile audits. Below are five headline catches; read the full technical breakdown on the dedicated ledger page.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Audited Claim</th>
+                  <th>Disposition</th>
+                  <th>Adversarial Catch / Witness</th>
+                  <th>Repaired Ground Truth</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Multi-Limb Power2Round in l_2-LaBRADOR</strong></td>
+                  <td><span class="badge badge-danger">FORGED (0 ms)</span></td>
+                  <td>640/640-coeff collision below honest norm (3,083.7 &lt; 3,800); 53.7x to 82.0x overflow; 1D-vs-3D cube norm +10..15.5b overflow</td>
+                  <td>Transparent Q-128 wall stands: 44.28..53.83 KiB (2D-GH), 45.92..57.51 KiB (3D Cube); LUNA+ DV ~5.42 KiB (6.27 GiB CRS)</td>
+                </tr>
+                <tr>
+                  <td><strong>D-RAA(F_{2^8}) Finite-N Certification</strong></td>
+                  <td><span class="badge badge-danger">FAILED 2^-128</span></td>
+                  <td>Weight-1 failure &gt;= 2^-60.4 (ListLigero) &amp; &gt;= 2^-72.4 (ListBlaze); KoalaBear collapse disproved by ISD (47/64 = 0.7344)</td>
+                  <td>Retagged ASYMPTOTIC / UNCERTIFIED-DISTANCE; deterministic MDS RS-ListLigero (37.73 / 40.90 KiB) &amp; 90.1..181.1 KiB O(N) floor certified</td>
+                </tr>
+                <tr>
+                  <td><strong>Elliptic D_Ell_irr Total Kambire Immunity</strong></td>
+                  <td><span class="badge badge-warn">SCOPED</span></td>
+                  <td>Zero-pole defining cubic psi(X) = X^3+AX+B yields 84 3-to-1 fibers &amp; 48,776/50,000 bad lambdas in F_{1009^2} at K + 5</td>
+                  <td>Immune to shifted-coset &amp; linear-gap (eps*N) Kambire; sublinear O(log p) defining-cubic fibrations &amp; r in {2,3} disclosed</td>
+                </tr>
+                <tr>
+                  <td><strong>Char-2 Q_4 Weight-4 vs Weight-2 Jump</strong></td>
+                  <td><span class="badge badge-danger">REFUTED</span></td>
+                  <td>In char 2, Q_4 === P_2^2 is a pure square; weight-2 P_2^{leg} already hits exact K leaves (4, 8, 16, 32)</td>
+                  <td>Reformulated as sharp weight-2 dichotomy on V_d: homogeneous E = 0 gives Theta(sqrt(K)) vs inhomogeneous E != 0 gives Theta(K)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tri-Hybrid-A Strict-O(N) 127.8 KiB Record</strong></td>
+                  <td><span class="badge badge-danger">RETRACTED</span></td>
+                  <td>Broken L_leaf &gt;= 2 theorem (1.46x hypercube violation), 42.4b OOD binding attack, unprovable B = 2048, char-2 fold bug</td>
+                  <td>Retracted entirely; repaired asymptotic O(N) AEL capacity MCA (polynomial a_0) and proved 90.10..181.07 KiB strict-O(N) floor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:0.9rem 0 0;">
+            <a href="ledger.html"><strong>Read the complete Public Falsification, Audit &amp; Errata Ledger (9 documented audits) &rarr;</strong></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Open Problems & Community Challenges -->
+    <section id="open-problems" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Open Problems &amp; Community Challenges</h2>
+          <p class="section-lead">
+            Three concrete mathematical bottlenecks left open by our certified proofs and obstructions. Reproducible counterexamples, partial bounds, or Lean 4 formalizations targeting any of these problems are welcome.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-neutral">OPEN PROBLEM 1</span>
+              <span>Explicit Linear-Field RS</span>
+            </div>
+            <h3>Explicit Linear-Field Plain Reed-Solomon Capacity &amp; MCA (q = O(n))</h3>
+            <p>
+              <strong>Known frontier:</strong> Direct Bihomogeneous-Bezout syzygy analysis proves existentially that random RS evaluation sets achieve 100%-self-contained 128-bit beyond-Johnson line-MCA in laptop-sized linear fields (166.58b at R=1/4, eps=0.20; 170.90b at R=1/8, eps=0.20; 239.94b at R=1/2, eps=0.125 for n = 2^20). Meanwhile, smooth multiplicative subgroups H_N suffer the Extension-Field Kambire Lift collapse (0b near capacity), and elliptic D_Ell_irr admits sublinear defining-cubic psi(X) fibrations.
+            </p>
+            <p>
+              <strong>Challenge:</strong> Construct an explicit, deterministic, fast-evaluable (ideally FFT-compatible) evaluation domain D subset F_q with q = O(n) achieving provable beyond-Johnson plain-RS line-MCA free of Kambire and defining-polynomial fibrations, or prove an unconditional structural trade-off linking O(n log n) evaluation structure to low-degree fibrations.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-neutral">OPEN PROBLEM 2</span>
+              <span>Characteristic-2 Modules</span>
+            </div>
+            <h3>Pure Characteristic-2 deg &gt;= q_0 Linearized Modules for rho &gt;= 1/4</h3>
+            <p>
+              <strong>Known frontier:</strong> On additive binary subspaces V_d = ker(X^{2^d} + X^2 + X) over odd-degree extensions F_{2^M} (d = 2^k + 1, M | d^2 - d + 1), the Trace-Collapse Compositional Gap and backward-Lucas Hensel theorem unconditionally close all-weight Frobenius-Hasse list decoding for rho in (0, 1/4). Below degree q_0, full-space Frobenius-Hasse modules decouple unconditionally via unimodular downward induction (|det M| = 1), while TI ker(D^{(1)}) beats Johnson at J = 2 for all rates.
+            </p>
+            <p>
+              <strong>Challenge:</strong> Construct a genuine pure-characteristic-2 deg &gt;= q_0 linearized or Frobenius-Hasse module that escapes both the rho &lt; 1/4 ceiling and the Q_4 = P_2^2 / inhomogeneous weight-2 Hensel wall, certifying provable beyond-Johnson or capacity proximity gaps on binary additive domains at rates rho &gt;= 1/4 (including rho = 1/2).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="badge badge-neutral">OPEN PROBLEM 3</span>
+              <span>Proximity Prize 76b Bridge</span>
+            </div>
+            <h3>Closing the "Agreement Forces Equation" Bridge for Unrestricted 76-Bit koalaIRS12</h3>
+            <p>
+              <strong>Known frontier:</strong> On literal KoalaBear H_{18} at R = 1/2, tightened hidden derivatives certify up to alpha = 0.6875 (69.19b 128-query koalaIRS12 score, 73.3b single-round KB-E6 line-MCA). Paper II's Lean-verified order-3 (R_6) codimension-2 symbolic-power jet elimination extends through 71.65b, and the analytical order-4 (R_7) extension closes all 53/53 bins at 72.00b. At the 76.00b target (alpha = 0.66262), plain hidden derivatives hit the HKS-Sharp cliff (d_min = 1,928, log2|Bad| &gt; 50,000) and raw 0-pole prolongation shows symbolic-power deficit &lt; 0.692x.
+            </p>
+            <p>
+              <strong>Challenge:</strong> Prove the remaining "agreement forces equation" bridge forcing arbitrary high-agreement koalaIRS12 word or line witnesses into a low-degree codimension-2 jet ideal at 76.00 bits (or construct a concrete structured counterexample ruling out unrestricted 76-bit plain-RS proximity soundness on KoalaBear H_{18}).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>brave.new</strong> &middot; Independent Public-Good Cryptography Research &middot; Jonas Hertner (ORCID 0009-0009-4575-8521)
+      </div>
+      <div>
+        Code &amp; Formal Proofs: MIT OR Apache-2.0 &middot; Papers &amp; Data: CC-BY-4.0 &middot; Zero Cookies &middot; Zero Trackers
+      </div>
+    </div>
+  </footer>
+
+  <script src="auditor.js"></script>
+</body>
+</html>

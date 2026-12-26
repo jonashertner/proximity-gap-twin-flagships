@@ -1,0 +1,29 @@
+# Compiled binaries and build directories
+*.o
+code/ag_whir_cpu/ag_whir_bench
+code/ag_whir_metal_gpu/ag_whir_metal_bench
+code/ag_whir_metal_gpu/build/
+code/lattice_pq_ajtai/ajtai_bench
+
+# Generated benchmark and audit outputs
+benchmark_output_raw.txt
+lattice_security_audit.json
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# LaTeX intermediate artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS metadata
+.DS_Store
