@@ -65,7 +65,7 @@
         <div class="section-head">
           <h2>Interactive ZK Proximity Security Auditor</h2>
           <p class="section-lead">
-            Runs entirely in your browser using exact BigInt arithmetic matching <code>verify_crypto_flagship_v2.py</code> to 0.00 bits across all 27 certified production rows. Compare naive asymptotic hidden-derivative bounds against tightened (S1 to S5) unconditional certificates, Extension-Field Kambire exposure, Consecutive-Power s-Folded FRI, and Sub-Hermitian AG-WHIR.
+            Runs entirely in your browser using exact BigInt arithmetic matching <code>verify_flagship1_v2_revisions.py</code> to 0.00 bits across all 27 certified production rows. Compare naive asymptotic hidden-derivative bounds against tightened (S1 to S5) unconditional certificates, Extension-Field Kambire exposure, Consecutive-Power s-Folded FRI, and Sub-Hermitian AG-WHIR.
           </p>
         </div>
 
@@ -250,20 +250,20 @@
         <div class="cards-grid">
           <article class="card">
             <div class="card-meta">
-              <span class="badge badge-ok">LIVE &middot; v1.0.2</span>
-              <span>Paper I &middot; 35 pp. &middot; Lean 4.36.0</span>
+              <span class="badge badge-ok">LIVE &middot; v1.0.3</span>
+              <span>Paper I &middot; 38 pp. &middot; Lean 4.36.0</span>
             </div>
             <h3>Escaping the Local-Derivative Wall</h3>
             <p>
-              Machine-checked O(1/|K|) curve-explained proximity gaps for Folded Reed-Solomon codes and zero-change Round-0/1 FRI. Includes <code>FRSKernel</code> (11,972 LOC, zero dependencies, 87 audited declarations, 28 zero-axiom zkVM certificates, 0 sorry).
+              Machine-checked O(1/|K|) curve-explained proximity gaps for Folded Reed-Solomon codes and zero-change Round-0/1 FRI, plus revised three-part base-field descent lower bounds (Theorem 4(1)(a)/(b)/(c)) and exhaustive KoalaBear H_16 certificates. Includes <code>FRSKernel</code> (11,972 LOC, zero dependencies, 87 audited declarations, 28 zero-axiom zkVM certificates, 0 sorry).
             </p>
             <div class="links-row">
-              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">GitHub v1.0.2</a>
+              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">GitHub v1.0.3</a>
               <span>IACR ePrint <code>xxxx/114703</code></span>
-              <span>HexagonMath <code>2612.07735</code></span>
+              <span>HexagonMath <code>2612.07735v3</code></span>
             </div>
             <div class="sha-list">
-              <div><strong>PDF (402,320 B):</strong> 33752f1af1576866efea5734b73766779b4e7a02b2918e5be103b5f6db20fe2f</div>
+              <div><strong>PDF (533,904 B):</strong> 8644b15e3ce55e2d236f898efa9e20b20a27c7bb024af7fc1d26f2051775c75a</div>
               <div><strong>FRSKernel_lean4_v1.0.tar.gz (131,352 B):</strong> 0a8e2cbfff36b7eddd90d41f54cdffb9c961ea377732304275ea87f4446334ef</div>
             </div>
             <pre><code>cd FRSKernel &amp;&amp; lake build &amp;&amp; lake env lean AxiomAudit.lean &amp;&amp; lake env leanchecker-paranoid FRSKernel</code></pre>
@@ -271,20 +271,20 @@
 
           <article class="card">
             <div class="card-meta">
-              <span class="badge badge-ok">LIVE &middot; v1.0.2</span>
-              <span>Paper II &middot; 44 pp. &middot; Lean 4.36.0</span>
+              <span class="badge badge-ok">LIVE &middot; v1.0.3</span>
+              <span>Paper II &middot; 48 pp. &middot; Lean 4.36.0</span>
             </div>
-            <h3>The Local-Derivative Wall for Plain Reed-Solomon Proximity</h3>
+            <h3>The Local-Derivative Wall for Plain Reed-Solomon Proximity: Characteristic-2 Collapse, Codimension-2 Jet Bounds, and a 27-Route Obstruction Atlas</h3>
             <p>
-              Characteristic-2 collapse, codimension-2 jet elimination through 71.65b in Lean (and 53/53 analytical order-4 bins at 72.00b), multi-radical RM(2, d) packing, Dickson zero-list theorem, and the synchronized 27-route Obstruction Atlas. Includes <code>PlainRSJetTheorems</code> (16 Lean modules, 17,221 LOC).
+              Characteristic-2 collapse, codimension-2 jet bounds (explicit layer-density hypothesis in O3B2Crack.lean, 24-bin 71.50b discharge in Corollary 1, plus analytical order-4 Proposition 5 at 72.00b), multi-radical RM(2, d) packing, Lemma 1 lifted-vs-base list equivalence, Forbes-Guruswami Prop. 6.2 folded-Wronskian credit, and a 27-route Obstruction Atlas. Includes <code>PlainRSJetTheorems</code> (16 Lean modules, 17,221 LOC).
             </p>
             <div class="links-row">
-              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">GitHub v1.0.2</a>
+              <a href="https://github.com/jonashertner/escaping-local-derivative-wall/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">GitHub v1.0.3</a>
               <span>IACR ePrint <code>xxxx/114704</code></span>
-              <span>HexagonMath <code>2612.07737</code></span>
+              <span>HexagonMath <code>2612.07737v3</code></span>
             </div>
             <div class="sha-list">
-              <div><strong>PDF (510,431 B):</strong> 8771fb637ec409c29b8c25142af0cbfa80eef5571c459e5dd5b47b8086a7cbd5</div>
+              <div><strong>PDF (545,274 B):</strong> 63559978191b5892f365687973f800e0e2f29d03178d7ad7633c79f89acb829e</div>
               <div><strong>PlainRSJetTheorems_lean4_v1.0.tar.gz (212,959 B):</strong> b74413e8e9fe9d710d780af3dc50cbc2e8f20d9b6eb6253cd3972c6d23088b42</div>
             </div>
             <pre><code>python3 audit_thm1_4_and_thm9.py &amp;&amp; python3 deep_audit_thm9.py</code></pre>
@@ -292,40 +292,40 @@
 
           <article class="card">
             <div class="card-meta">
-              <span class="badge badge-ok">CAMERA-READY &middot; PREPRINT PENDING</span>
-              <span>Twin Flagship I &middot; 50 pp. &middot; Systems + Crypto</span>
+              <span class="badge badge-ok">LIVE &middot; v1.1.0</span>
+              <span>Twin Flagship I &middot; 57 pp. &middot; Systems + Crypto</span>
             </div>
-            <h3>When Asymptotics Give Zero Bits: Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR, and the Post-Quantum Laptop Proof-Size Frontier</h3>
+            <h3>When Asymptotics Give Zero Bits: Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR, and Audited Hash- vs. Lattice-Based Laptop Proof Sizes</h3>
             <p>
-              Concrete proximity gaps (S1 to S5, -140.32b tightening, 27 certified production rows), Extension-Field Kambire Lift &amp; D_Ell_irr scope, Consecutive-Power Folded FRI (135.63b), Sub-Hermitian F_{2^{16}} AG-WHIR (H_{256} and T_{28}, 107.23 / 155.94 KiB WC) with live Apple M5 Pro C11/NEON and Metal 4 GPU benchmarks (71.14 ms at 2^28 in 0.77 GiB RAM, 2.81x faster than GPU Binius-32), strict-O(N) butterfly &amp; polylog floors (90.10..181.07 KiB), repaired Q-128 lattice Pareto (44.28..57.51 KiB), non-lattice impossibility theorems, and DV LUNA+ (~5.42 KiB, STOC 2024 Q-OLWE disclosed).
+              Concrete proximity gaps (S1 to S5, -140.32b tightening, 27 certified production rows), Extension-Field Kambire Lift &amp; D_Ell_irr scope, Consecutive-Power Folded FRI (commit 135.63b / overall combined 128.73b), Sub-Hermitian F_{2^{16}} AG-WHIR with live Apple M5 Pro C11/NEON and Metal 4 GPU benchmarks (71.14 ms at 2^28 in 0.77 GiB RAM, 2.81x faster than GPU Binius-32), scoped three-tier strict-O(N) floors across strictly equal message sizes (2^16..2^28), repaired Q-128 Greyhound/LaBRADOR proofs (44.28..57.51 KiB), linear-syndrome impossibility proofs, and DV LUNA+ (~5.42 KiB, STOC 2024 Q-OLWE disclosed).
             </p>
             <div class="links-row">
-              <span>IACR ePrint: <code>[ready-to-fill]</code></span>
-              <span>HexagonMath / arXiv: <code>[ready-to-fill]</code></span>
+              <a href="https://github.com/jonashertner/proximity-gap-twin-flagships/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">GitHub v1.1.0</a>
+              <span>HexagonMath <code>2612.08316v2</code></span>
             </div>
             <div class="sha-list">
-              <div><strong>PDF (586,440 B):</strong> 561158bf3c6f0fd40423303ba85b0f4659b2a97704356e302447bb423970a6a7</div>
-              <div><strong>verify_crypto_flagship_v2.py (171,652 B):</strong> a4f17494e01f3506f3e9d6c6b57e347273e7f77ed533e9e3dad6b3847fd2efb6</div>
+              <div><strong>PDF (625,907 B):</strong> 937ec0f43f4a71f2221c05b7699035b0bf62af109a1b4637aa87e299bf8c6991</div>
+              <div><strong>verify_flagship1_v2_revisions.py (193,570 B):</strong> a167e27cb73157377a04e37a1b7a2c2778262f5190b61586bed9a1d5acbe403b</div>
             </div>
-            <pre><code>python3 verify_crypto_flagship_v2.py &amp;&amp; make clean &amp;&amp; make test &amp;&amp; make bench</code></pre>
+            <pre><code>python3 verify_flagship1_v2_revisions.py &amp;&amp; make clean &amp;&amp; make test-cpu &amp;&amp; make test-gpu</code></pre>
           </article>
 
           <article class="card">
             <div class="card-meta">
-              <span class="badge badge-ok">CAMERA-READY &middot; PREPRINT PENDING</span>
-              <span>Twin Flagship II &middot; 40 pp. &middot; Pure Math Monograph</span>
+              <span class="badge badge-ok">LIVE &middot; v1.1.0</span>
+              <span>Twin Flagship II &middot; 50 pp. &middot; Pure Math Monograph</span>
             </div>
             <h3>Beyond the Line and the Exponent: Linear-Field Capacity Proximity, Constant-Alphabet Explicit AG Codes, and the Exact Boundaries of Beyond-Johnson Decoding</h3>
             <p>
-              Direct Bihomogeneous-Bezout RS syzygy capacity MCA (166.58b / 170.90b / 239.94b lines and 217.44b curves at n = 2^20; 170.58b / 243.76b at 2^24), sharp r = 2^{Theta(1/eps)} multilinear closing &amp; grid-isoperimetric lower bound, minimal Koszul syzygy disproof of zero-slack subspace GM-MDS (n = 8, k = 6, d = 133), explicit deterministic O(N^3) constant-alphabet unfolded AG codes (Two-Field Decoupling + 447.5x..10,014.4x cascade), deterministic poly(N)-time Serre prime-field curves (Hochschild Frobenius lift mod 7^4 &amp; Jacobian lift mod 101^6), strict-O(N) AEL (146.8b sharpening) + butterfly &amp; 2D Cayley walls, rescued full-degree Reed-Muller &amp; exact tensor closure, and complete char-2 V_d decoding + unimodular |det M| = 1 Frobenius-Hasse wall.
+              Direct Bihomogeneous-Bezout RS syzygy capacity MCA (166.58b / 170.90b / 239.94b lines and 217.44b curves at n = 2^20; 170.58b / 243.76b at 2^24), sharp r = 2^{Theta(1/eps)} multilinear closing &amp; grid-isoperimetric lower bound, strictly semistable S_7 Koszul module U_35 (n = 7, k = 5, d = 35, tau = 26/35) refuting zero-slack subspace GM-MDS in every characteristic, explicit deterministic O(N_n^3) constant-alphabet AG subspace-design codes (Two-Field Decoupling over Kummer-GS2 with L | (q-1) + 447.5x..10,014.4x cascade), deterministic poly(N)-time Serre prime-field curves, strict-O(N) AEL + butterfly &amp; 2D Cayley walls, rescued full-degree Reed-Muller &amp; exact tensor closure, and complete char-2 V_d decoding + unimodular |det M| = 1 Frobenius-Hasse wall.
             </p>
             <div class="links-row">
-              <span>arXiv / ECCC: <code>[ready-to-fill]</code></span>
-              <span>HexagonMath: <code>[ready-to-fill]</code></span>
+              <a href="https://github.com/jonashertner/proximity-gap-twin-flagships/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">GitHub v1.1.0</a>
+              <span>HexagonMath <code>2612.08317v2</code></span>
             </div>
             <div class="sha-list">
-              <div><strong>PDF (479,528 B):</strong> 8320d45b3554bad0691c186848183b381bb005431e5eb8ae1a78af1d35067a16</div>
-              <div><strong>verify_pure_math_flagship.py (100,815 B):</strong> 71a72e8909433539b94cea20f5afbdab49dfec7f5006579bddcf2edbf1b02726</div>
+              <div><strong>PDF (625,531 B):</strong> 67086f7cab4602dcf3bcf5805cd8dff367753a721ce9a210c539d15554d23840</div>
+              <div><strong>verify_pure_math_flagship.py (117,950 B):</strong> a24024964d17bb2a8d8eb58d7141d6ce8ec0a4a6f40f72fe0fa6730de92e2684</div>
             </div>
             <pre><code>python3 verify_pure_math_flagship.py</code></pre>
           </article>

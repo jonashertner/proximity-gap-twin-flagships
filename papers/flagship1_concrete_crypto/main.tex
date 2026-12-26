@@ -41,7 +41,7 @@
 % Editorial monochrome headers
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\textsc{When Asymptotics Give Zero Bits: Concrete Proximity Gaps \& PQ Laptop SNARKs}}
+\fancyhead[L]{\footnotesize\textsc{When Asymptotics Give Zero Bits: Concrete Proximity Gaps \& Audited PQ Laptop Proofs}}
 \fancyhead[R]{\footnotesize\textsc{J.~Hertner}}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -141,7 +141,7 @@
 \begin{center}
   {\Large\bfseries When Asymptotics Give Zero Bits:\\[0.24em]
   Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR,\\[0.18em]
-  and the Post-Quantum Laptop Proof-Size Frontier\par}
+  and Audited Hash- vs.\ Lattice-Based Laptop Proof Sizes\par}
   \vspace{0.70em}
   {\normalsize Jonas Hertner\par}
   \vspace{0.18em}
@@ -155,17 +155,15 @@
 
 \begin{abstract}
 \noindent
-Autumn~2026 transformed the asymptotic theory of Reed-Solomon proximity testing: hidden Hasse derivatives~\cite{BCPZZ26,Jer26,HKS26} broke the three-decade Johnson barrier on every prime-field domain, explicit subspace designs~\cite{AGG26a} reached list-decoding capacity in every characteristic, and algebraic-geometry mutual correlated agreement (MCA)~\cite{LXYZ26} delivered linear-in-$n$ error up to the Johnson radius. Evaluated without hidden constants on real zkVM fields, however, all three theorems yield literal zero bits: on rate-$1/8$ \code{KoalaBear} $H_{18}$ ($p \approx 2^{30.99}$, $N = 2^{18}$), raw hidden derivatives demand $p_{\min} \approx 10^{995.2}$ or bad-parameter budgets above $2^{210}$; explicit subspace designs push extension degrees past $2^{1{,}328}$; and naive binary AG-WHIR omits higher-genus out-of-domain checks, violates $m \ge 2g - 1$ over $\F_{2^8}$, or loses to plain interleaved $\F_{2^{16}}$ Reed-Solomon codes at $N = 2^{20}$.
-
-We resolve the concrete, zero-$O(\cdot)$ landscape across all five regimes of post-quantum laptop proving, pairing exact theorems and live Apple-silicon measurements with sharp negative walls and explicit caveats:
+Autumn~2026 transformed the asymptotic theory of Reed-Solomon proximity testing: hidden Hasse derivatives~\cite{BCPZZ26,Jer26,HKS26} broke the three-decade Johnson barrier on every prime-field domain, explicit subspace designs~\cite{AGG26a} reached list-decoding capacity in every characteristic, and algebraic-geometry mutual correlated agreement (MCA)~\cite{LXYZ26} delivered linear-in-$n$ error up to the Johnson radius. Evaluated without hidden constants on real zkVM fields, however, those raw asymptotic theorems yield literal zero bits: on rate-$1/8$ \code{KoalaBear} $H_{18}$ ($p \approx 2^{30.99}$, $N = 2^{18}$), raw hidden derivatives demand $p_{\min} \approx 10^{995.2}$ or bad-parameter budgets above $2^{210}$; explicit subspace designs push extension degrees past $2^{1{,}328}$; and naive binary AG-WHIR omits higher-genus out-of-domain checks, violates $m \ge 2g - 1$ over $\F_{2^8}$, or loses to plain interleaved $\F_{2^{16}}$ Reed-Solomon codes at $N = 2^{20}$. Concurrent quantitative works by Dao, Kominers, and Thaler~\cite{DKT26} and Jia, Xing, Yuan, Zhang, and Zhu~\cite{JXYZZ26} independently sharpen prime-field list-decoding and proof-size bounds; here we establish concrete, zero-$O(\cdot)$ bounds across five audited families of post-quantum laptop proving, pairing explicit theorems and live Apple-silicon measurements with sharp scoped walls and explicit caveats:
 \begin{enumerate}[leftmargin=1.35em, itemsep=0.8pt, topsep=1.5pt, parsep=0pt]
   \item \emph{Prime-field RS, Kambir\'e collapse, and $D_{\mathrm{Ell,irr}}$ (Part~I):} Five exact tightenings (\code{S1} to \code{S5}) cut order-$1$ bad parameters by $140.32$~bits ($1.74 \times 10^{42}\times$), lower $p_{\min}$ to $32{,}768$, and certify beyond-Johnson exact-support line-MCA across \code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, and \code{BLS12-381} ($84.9$b \code{KB-E5}, $115.8$b \code{KB-E6}, $115.9$b \code{GL-E3}, $177.5$b \code{BN254}, $178.8$b \code{BLS} at $R = 1/8, \alpha = 0.35$; $46.8$b at $\alpha = 0.3000$; $73.3$b at $R = 1/2, \alpha = 0.6875$). Near capacity, our \emph{Extension-Field Kambir\'e Lift} saturates $\F_{17^2}$ ($289/289$) and $\F_{37^2}$ ($1{,}368/1{,}369$), collapsing \code{KB-E4/E5/E6} to $0$~bits by $\alpha = 0.12695$ ($R = 1/8$) and $0.50391$ ($R = 1/2$). The elliptic domain $D_{\mathrm{Ell,irr}}$ eliminates shifted-coset attacks for $r \ge 5$ via a zero-exception $\frac{3}{2}\sqrt{p}$ Weil bound ($1{,}013{,}048$ cosets), subject to two explicit caveats: small-$r$ ($r \in \{2, 3\}$) hits and a sublinear $O(\log p)$ defining-cubic $\psi(X) = X^3 + A X + B$ attack ($48{,}776/50{,}000$ bad $\lambda \in \F_{1009^2}$).
-  \item \emph{Subspace-design FRI, folded FRI, and the laptop-field bridge (Part~II):} Single subgroups fail under our Shifted Minkowski-Trace Obstruction; coset unions keep $O(n \log n)$ FFTs and all-round FRI invariance; small extensions hit Punctured-MDS and Galois walls ($\log_2 m \ge 1{,}328.77$). \emph{Consecutive-Power $s$-Folded FRI} delivers $135.63$b ($-33.6\%$ queries) and $135.08$b ($-42.2\%$) on \code{KB-E5}, $128.64$b on \code{KB-E4} ($24$b PoW), and $172.68$b on \code{GL-E3}. Direct $\F_q$ bihomogeneous B\'ezout splitting bridges to an \emph{existential} random-domain capacity RS MCA theorem~\cite{CompTheory26} clearing $128$~bits over $166.58$b to $239.94$b fields at $2^{20}$ ($170.58$b to $243.76$b at $2^{24}$; $217.44$b for quadratic curves).
-  \item \emph{Sub-Hermitian $\F_{2^{16}}$ AG-WHIR on live silicon (Part~III):} Rectangular Artin-Schreier tensor subcodes, zero-quotienting rank-$1$ OOD checks, Subcode-MCA transfer, $\F_{2^{192}}$ quotient splitting, and tower $\cT_{28}$ ($N = 2^{28}$, $g = 1{,}017{,}600$) set the $128$-bit pure-hash frontier at $107.23$~KiB ($2^{24}$) and $155.94$~KiB ($2^{28}$), while genus-$0$ Interleaved $\F_{2^{16}}$ RS wins at $2^{20}$ ($44.69$ / $66.64$~KiB). On a live Apple M5~Pro ($18$ CPU cores, $20$ Metal~4 GPU cores, $64$~GiB RAM) with $9/9$ bit-exact SHA-256 GPU-to-CPU parity, streaming Metal-GPU $\cT_{28}$ proves $268.4$M points in $\mathbf{71.14}$~ms ($14.06$~proofs/s, $2.81\times$ faster than GPU Binius-32) using $\mathbf{0.77}$~GiB unified RAM ($3.82\times$ less than CPU) and $0.585$~ms verification.
-  \item \emph{Strict-$O(N)$ limits and Universal Johnson MCA (Part~IV):} Canonical layered rate-preserving butterflies hit an $\Omega(N \log N)$ gate wall; evaluation-constrained Universal Johnson MCA breaks KTZ26's \code{PG(3,2)} barrier ($131.4$b to $136.2$b over $\F_{2^{160}}$ at $2^{28}$); strict-$O(N)$ polylog schemes hit a $90.10 / 135.38 / 181.07$~KiB floor ($16$b PoW); fair \code{ListBlaze} lands at $140.4 / 194.8 / 253.1$~KiB (\code{D-RAA} tagged asymptotic, uncertified); and deterministic MDS \code{RS-ListLigero} hits $37.73$ and $55.18$~KiB ($N_{\mathrm{code}} = 2^{20}$, $\sim 0.05$~ms verify).
-  \item \emph{The $128$-bit post-quantum laptop proof-size frontier (Part~V):} Under Q-128 MSIS ($\beta \ge 484$), we prove the untruncated wire law ($> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits), binary-tower ramification and Quadratic-Reciprocity walls, an exhaustive Fincke-Pohst rescue for $q = 268{,}435{,}313$, and three $\ell_2$-LaBRADOR rules backed by live multi-limb $r_0$ forgeries. Live M5~Pro NEON benchmarks reach $194.07$~ms / $53.72$~KiB ($64$~MiB); repaired transparent Q-128 lattices reach $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify). Rank-Metric ($r m \ge 2 w \max(m, n)$) and Hamming/LPN commitments cannot compress, Rate-$1$ RGSW FHE costs $256$~MiB/ct, and DV \code{LUNA+} needs $761{,}052$ R1CS, a $6.27$~GiB CRS, and $\sim 5.42$~KiB under the STOC~2024 Q-OLWE caveat.
+  \item \emph{Subspace-design FRI, folded FRI, and the laptop-field bridge (Part~II):} Single subgroups fail under our Shifted Minkowski-Trace Obstruction; coset unions keep $O(n \log n)$ FFTs and all-round FRI invariance; small extensions hit Punctured-MDS and Galois walls ($\log_2 m \ge 1{,}328.77$). \emph{Consecutive-Power $s$-Folded FRI} achieves $135.63$b and $135.08$b commit-phase soundness on \code{KB-E5} ($-33.6\%$ and $-42.2\%$ queries; $128.73$b and $128.53$b overall combined soundness), $130.33$b geometric-sum ($128.64$b uniform) commit-phase soundness on \code{KB-E4} with $24$b PoW ($128.33$b overall), and $172.68$b commit-phase ($128.74$b overall) on \code{GL-E3}. Direct $\F_q$ bihomogeneous B\'ezout splitting bridges to an \emph{existential} random-domain capacity RS MCA theorem~\cite{CompTheory26} clearing $128$~bits over $166.58$b to $239.94$b fields at $2^{20}$ ($170.58$b to $243.76$b at $2^{24}$; $217.44$b for quadratic curves).
+  \item \emph{Sub-Hermitian $\F_{2^{16}}$ AG-WHIR on live silicon (Part~III):} Rectangular Artin-Schreier tensor subcodes, zero-quotienting rank-$1$ OOD checks, Subcode-MCA transfer, $\F_{2^{192}}$ quotient splitting, and tower $\cT_{28}$ ($N = 2^{28}$ evaluations, $K = 2^{25}$ message symbols [$64$~MiB], $g = 1{,}017{,}600$) achieve $128$-bit unconditional pure-hash proofs of $107.23$~KiB on $\cH_{256}$ ($N = 2^{24}, K = 2^{21}$ [$4$~MiB]) and $155.94$~KiB on $\cT_{28}$ ($102.08$ and $149.51$~KiB serialized; $127.36$~KiB on $\cT_{28}$ at $R_0 = 1/16, K = 2^{24}$; $194.94$~KiB for $8{\times}$-interleaved $\cT_{28}$ at $K = 2^{28}$), while genus-$0$ Interleaved $\F_{2^{16}}$ RS wins at $N = 2^{20}, K = 2^{16}$ ($44.69$ / $46.19$~KiB). On a live Apple M5~Pro ($18$ CPU cores, $20$ Metal~4 GPU cores, $64$~GiB RAM) with $9/9$ bit-exact SHA-256 GPU-to-CPU parity, streaming Metal-GPU $\cT_{28}$ proves $268.4$M points in $\mathbf{71.14}$~ms ($14.06$~proofs/s, $2.81\times$ faster than GPU Binius-32~\cite{DP24}) using $\mathbf{0.77}$~GiB unified RAM ($3.82\times$ less than CPU) and $0.585$~ms verification.
+  \item \emph{Scoped strict-$O(N)$ limits and Universal Johnson MCA (Part~IV):} Canonical layered rate-preserving butterflies hit an $\Omega(N \log N)$ gate wall; evaluation-constrained Universal Johnson MCA breaks KTZ26's~\cite{KTZ26} \code{PG(3,2)} barrier ($131.4$b to $136.2$b over $\F_{2^{160}}$ at $2^{28}$). Within the two-level Merkle-committed interleaved strict-$O(N)$ PCS architecture ($\F_{2^{16}}$ base leaves, $\F_{2^{192}}$ challenges, $32$-byte hashes, Level-$1$ witness $S_{\mathrm{enc}} \ge 8k$), Proposition~\ref{prop:strict-on-floor} proves a three-tier architectural floor over all $m \in [1, K/64]$ at equal message sizes $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ ($16$b PoW, expected Merkle): $20.43$ to $39.93$~KiB for any Merkle-IOPP Level-$1$ even with rounds $\ge 1$ free, $37.16$ to $109.10$~KiB for a full-capacity Level-$1$ WHIR oracle, and $54.88$, $104.59$, $135.38$, $146.03$, and $181.07$~KiB ($R_0 = 1/16$ oracle) or $57.89$, $110.86$, $144.30$, $152.91$, and $189.73$~KiB (rate-matched $R_0 = 1/8$ oracle) with Johnson-sound Level-$1$ WHIR. Concrete repaired fair \code{ListBlaze} ($R_0 = 1/8$) lands at $93.69$, $154.12$, $194.78$, $211.40$, and $253.07$~KiB (\code{D-RAA} tagged asymptotic, uncertified), exceeding equal-message AG-WHIR at every matched scale, while deterministic MDS \code{RS-ListLigero} hits $37.73$ and $55.18$~KiB at $K = 2^{16}, 2^{17}$ ($N_{\mathrm{code}} = 2^{20}$) before scaling as $\Omega(\sqrt{K})$.
+  \item \emph{Audited lattice, linear-syndrome, and DV trade-offs (Part~V):} Scoped to the post-quantum families audited in Section~\ref{sec:pq-frontier} under Q-128 MSIS ($\beta \ge 484$), we prove the untruncated Ajtai wire law ($> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits), binary-tower ramification and Quadratic-Reciprocity walls, an exhaustive Fincke-Pohst rescue for $q = 268{,}435{,}313$, and three $\ell_2$-LaBRADOR rules backed by live multi-limb $r_0$ forgeries. Live M5~Pro NEON benchmarks reach $194.07$~ms / $53.72$~KiB ($K = 2^{25}$, $64$~MiB); repaired transparent Q-128 Greyhound/LaBRADOR lattices~\cite{NS24,BS23} reach $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify) across $K = 2^{16}$ to $2^{28}$. Linear syndrome commitments in the rank metric ($k \ge 2 w \max(m, n)$) and Hamming/LPN cyclic-ring folding cannot compress, audited direct \code{VOLEitH} ($32$~MiB at $2^{24}$), $k$-SIS ($\sim 17$~MiB), and Rate-$1$ RGSW FHE ($256$~MiB/ct) remain multi-megabyte, and designated-verifier \code{LUNA+}~\cite{LUNAplus26} wrapping our verifier needs $761{,}052$ R1CS, a $6.27$~GiB CRS, and $\sim 5.42$~KiB under the STOC~2024 Q-OLWE caveat~\cite{DFS24} (while standard-MSIS DV~\cite{Ahm25} yields $\sim 42$ to $45$~KiB).
 \end{enumerate}
-A standalone zero-dependency Python~3 suite (\code{verify\_crypto\_flagship\_v2.py}) independently verifies all $39$ check groups.
+A standalone zero-dependency Python~3 suite (\code{verify\_flagship1\_v2\_revisions.py}) independently verifies all $43$ check groups.
 \end{abstract}
 
 % =============================================================================
@@ -173,15 +171,23 @@ A standalone zero-dependency Python~3 suite (\code{verify\_crypto\_flagship\_v2.
 \label{sec:intro}
 % =============================================================================
 
-Between April and November~2026, seven landmark papers rewrote the asymptotic theory of hash-based SNARKs. Kambir\'e~\cite{Kam26} refuted the Reed-Solomon proximity-gaps conjecture near capacity over prime-field subgroups. Brakensiek, Chen, Putterman, Zhang, and Zheng~\cite{BCPZZ26}, Jeronimo~\cite{Jer26}, and Harsha, Kumar, and Saptharishi~\cite{HKS26} broke the thirty-year Guruswami-Sudan Johnson barrier $\alpha_J = \sqrt{\rho}$~\cite{GS99,BCIKS20} on every prime-field evaluation set using hidden Hasse derivatives. Alrabiah, Goyal, and Guruswami~\cite{AGG26a} constructed explicit capacity-achieving Reed-Solomon subspace designs in every characteristic and mapped their combinatorial obstructions~\cite{AGG26b}. Li, Xing, Yuan, and Zhu~\cite{LXYZ26} proved linear-in-$n$ mutual correlated agreement (MCA) for algebraic-geometry codes up to the Johnson radius. Yet plug real zkVM parameters into those asymptotic theorems and the security evaporates to literal zero bits. On rate-$1/8$ \code{KoalaBear} $H_{18}$ ($p = 2^{31} - 2^{24} + 1 \approx 2^{30.99}$, $N = 2^{18}$, $K = 2^{15}$) at agreement $\alpha = 0.35$, raw~\cite{BCPZZ26} requires $p_{\min} \approx 10^{995.2}$, raw~\cite{Jer26} demands degree $B \approx 10^{61.2}$, raw~\cite{HKS26} needs $B \approx 8.5 \times 10^{13}$, and even feeding our optimal order-$1$ interpolant into Jeronimo's geometry forfeits $210.40$~bits ($0$~bits on every \code{KoalaBear} and \code{Goldilocks} extension). Meanwhile, explicit subspace designs~\cite{AGG26a} drive extension degrees past $2^{1{,}328}$, and naive binary AG-WHIR protocols omit higher-genus out-of-domain checks, break~\cite{LXYZ26}'s $m \ge 2g - 1$ hypothesis over $\F_{2^8}$, or lose to plain interleaved $\F_{2^{16}}$ Reed-Solomon codes at $N = 2^{20}$.
+Between April and December~2026, a wave of landmark papers rewrote the theory of hash-based SNARKs (building on FRI~\cite{BBHR18} and~\cite{BCIKS20,BCHKS25}). Kambir\'e~\cite{Kam26} refuted the Reed-Solomon proximity-gaps conjecture near capacity over prime-field subgroups. Brakensiek, Chen, Putterman, Zhang, and Zheng~\cite{BCPZZ26}, Jeronimo~\cite{Jer26}, and Harsha, Kumar, and Saptharishi~\cite{HKS26} broke the thirty-year Guruswami-Sudan Johnson barrier $\alpha_J = \sqrt{\rho}$~\cite{GS99,BCIKS20} on every prime-field evaluation set using hidden Hasse derivatives. Alrabiah, Goyal, and Guruswami~\cite{AGG26a} constructed explicit capacity-achieving Reed-Solomon subspace designs in every characteristic and mapped their combinatorial obstructions~\cite{AGG26b}. Li, Xing, Yuan, and Zhu~\cite{LXYZ26} proved linear-in-$n$ mutual correlated agreement (MCA) for one-point algebraic-geometry codes up to the Johnson radius. Yet plug real zkVM parameters into those raw asymptotic theorems and the security evaporates to literal zero bits. On rate-$1/8$ \code{KoalaBear} $H_{18}$ ($p = 2^{31} - 2^{24} + 1 \approx 2^{30.99}$, $N = 2^{18}$, $K = 2^{15}$) at agreement $\alpha = 0.35$, raw~\cite{BCPZZ26} requires $p_{\min} \approx 10^{995.2}$, raw~\cite{Jer26} demands degree $B \approx 10^{61.2}$, raw~\cite{HKS26} needs $B \approx 8.5 \times 10^{13}$, and even feeding our optimal order-$1$ interpolant into Jeronimo's geometry forfeits $210.40$~bits ($0$~bits on every \code{KoalaBear} and \code{Goldilocks} extension). Meanwhile, explicit subspace designs~\cite{AGG26a} drive extension degrees past $2^{1{,}328}$, and naive binary AG-WHIR protocols omit higher-genus out-of-domain checks, break~\cite{LXYZ26}'s $m \ge 2g - 1$ hypothesis over $\F_{2^8}$, or lose to plain interleaved $\F_{2^{16}}$ Reed-Solomon codes at $N = 2^{20}$.
 
-Repairing those asymptotic gaps reveals three deeper structural laws governing real silicon. First, smooth multiplicative FFT domains collapse near capacity even over large extension fields: our Extension-Field Kambir\'e Lift floods all $e$ coordinates of $\F_{p^e}$ at once (driving \code{KB-E4/E5/E6} to $0$~bits), while our Shifted Minkowski-Trace Obstruction shatters single-subgroup subspace designs across every characteristic. Second, dropping the base alphabet from $4$-byte fields to $2$-byte $\F_{2^{16}}$ on a $3$-variable Artin-Schreier tower $\cT_{28}$ unlocks unified-memory hardware physics: fitting nibble-LUT arithmetic in GPU SRAM and streaming $268.4$M points through $16$ slabs lets a laptop Apple M5~Pro prove $2^{28}$ evaluations at $14.06$~proofs/s ($\mathbf{71.14}$~ms, $2.81\times$ faster than GPU Binius-32) inside $\mathbf{0.77}$~GiB of unified RAM with $9/9$ bit-exact SHA-256 parity and $0.585$~ms verification. Third, strict-$O(N)$ linear-time codes cannot beat AG-WHIR in polylogarithmic proof size: canonical layered rate-preserving butterflies pay $\Omega(N \log N)$ additions, and non-butterfly linear-time schemes hit an unavoidable $90.10 / 135.38 / 181.07$~KiB polylog floor even with an impossible-capacity oracle.
+Repairing those asymptotic gaps reveals three deeper structural laws governing real silicon. First, smooth multiplicative FFT domains collapse near capacity even over large extension fields: our Extension-Field Kambir\'e Lift floods all $e$ coordinates of $\F_{p^e}$ at once (driving \code{KB-E4/E5/E6} to $0$~bits), while our Shifted Minkowski-Trace Obstruction shatters single-subgroup subspace designs across every characteristic. Second, dropping the base alphabet from $4$-byte fields to $2$-byte $\F_{2^{16}}$ on a $3$-variable Artin-Schreier tower $\cT_{28}$ unlocks unified-memory hardware physics: fitting nibble-LUT arithmetic in GPU SRAM and streaming $268.4$M points ($K = 2^{25}$ message symbols, $64$~MiB) through $16$ slabs lets a laptop Apple M5~Pro prove $2^{28}$ evaluations at $14.06$~proofs/s ($\mathbf{71.14}$~ms, $2.81\times$ faster than GPU Binius-32~\cite{DP24}) inside $\mathbf{0.77}$~GiB of unified RAM with $9/9$ bit-exact SHA-256 parity and $0.585$~ms verification. Third, within canonical layered butterflies and two-level Merkle-committed interleaved architectures (\code{Blaze}/\code{ListBlaze}), strict-$O(N)$ linear-time codes hit quantitative structural floors: canonical layered rate-preserving butterflies pay $\Omega(N \log N)$ additions, and two-level interleaved strict-$O(N)$ schemes with Level-$1$ Johnson-WHIR encoding proofs hit an architecture-scoped floor ($57.89$ to $189.73$~KiB at $R_0 = 1/8$, $16$b PoW across $K = 2^{16}$ to $2^{28}$ message symbols) while concrete repaired \code{ListBlaze} ($93.69$ to $253.07$~KiB) stays strictly above equal-message AG-WHIR.
 
-Across the full cryptographic design space, one final question confronts every system architect: \emph{where does every $128$-bit post-quantum proof-size wall truly lie on a $64$~GiB laptop?} This monograph answers all five questions without hidden constants, hand-waving, or un-audited shortcuts. Every positive bound is an exact closed form or integer certificate; every wall is backed by a live algebraic witness or $0$-ms forgery; every hardware number is measured end-to-end on an Apple M5~Pro; and all $39$ check groups are independently verified in \code{verify\_crypto\_flagship\_v2.py}. Together with its companion pure-mathematics monograph~\cite{CompTheory26} (which proves the underlying coding-theory, algebraic-geometry, and characteristic-$2$ boundaries in full generality), this work gives practitioners a complete, honest map of $2026$ post-quantum proving. Table~\ref{tab:master-overview} summarizes all five parts at a glance.
+Across the audited hash-based, lattice-based, linear-syndrome, and designated-verifier families, one final systems question confronts practitioners: \emph{where do concrete $128$-bit post-quantum laptop proof sizes actually sit across these approaches once every shortcut is removed?} This monograph answers all five questions without hidden constants, hand-waving, or un-audited shortcuts. Every positive bound is an exact closed form or integer certificate; every scoped wall is backed by a formal proof, live algebraic witness, or $0$-ms forgery; every hardware number is measured end-to-end on an Apple M5~Pro; and all $43$ check groups are independently verified in \code{verify\_flagship1\_v2\_revisions.py}. Together with its companion pure-mathematics monograph~\cite{CompTheory26} (which proves the underlying coding-theory, algebraic-geometry, and characteristic-$2$ boundaries in full generality), this work provides an audited, scope-explicit map of concrete $2026$ post-quantum proving.
+
+\paragraph{Relation to concurrent concrete beyond-Johnson works.}
+Two concurrent late-2026 preprints also derive quantitative beyond-Johnson bounds for prime-field Reed-Solomon codes and apply them to cryptographic proofs, and we distinguish their scope from ours explicitly:
+\begin{itemize}[leftmargin=1.35em, itemsep=1.0pt, topsep=1.5pt, parsep=0pt]
+  \item \emph{Dao, Kominers, and Thaler~\cite{DKT26} (ePrint~2026/2056, Nov~2026):} Independently refines the hidden-derivative method of~\cite{BCPZZ26} to give explicit quantitative Reed-Solomon list-decoding and MCA bounds over arbitrary evaluation domains (in large characteristic), including a sharp first-derivative curve $a_1(\rho) < \sqrt{\rho}$ with list size $O_\rho(n/\eta_1^2)$ and MCA error $O_\rho(n^2/(q\eta_1^4))$, higher-derivative capacity bounds, an improved above-Johnson MCA bound $O_\rho(n/(q\eta_0^3))$ tightening~\cite{BCHKS25}, deterministic polynomial-time decoders ($\widetilde{O}(n^3 \log q)$ above $a_1(\rho)$), Lean formalization in ArkLib, and concrete proof-size savings in implemented systems ($79.4$~KB in ProveKit, $13.2$~KB in ZisK, $59.8$~KB in LambdaVM). Our Part~I does not construct decoding algorithms or Lean proofs; instead, it gives a zero-$O(\cdot)$ finite-field certificate (Corollary~\ref{cor:master}) with a $-140.32$-bit ablation across $d \in \{1, 2, 3\}$ on five zkVM prime fields, pairs it with the Extension-Field Kambir\'e Lift (Theorem~\ref{thm:ext-kambire}) and audited elliptic domain $D_{\mathrm{Ell,irr}}$ (Theorem~\ref{thm:ell-irr}), and extends into folded FRI, binary $\F_{2^{16}}$ Metal-GPU AG-WHIR, scoped strict-$O(N)$ limits, and audited lattice/syndrome trade-offs.
+  \item \emph{Jia, Xing, Yuan, Zhang, and Zhu~\cite{JXYZZ26} (ePrint~2026/3544, Dec~2026):} Establishes explicit finite-length beyond-Johnson list-size bounds for Reed-Solomon and interleaved RS codes (improving the list-decoding radius at $n = 2^{24}$ by $1.17$ to $7.23$ percentage points over their instantiations of~\cite{DKT26} and improving first-order~\cite{DKT26} uniformly over a rate interval) and builds \code{Sift}, a transparent multilinear PCS adopting WHIR-style rate reduction that avoids MCA and list-decoding algorithms while achieving $O(N \log N)$ commit/open and $O(\lambda \log N \log\log N)$ proof size and verification ($135.90$~KiB proof, $78.10$~s commit+open, $2.60$~ms verify on $32$ threads for $100$-bit security over Goldilocks at $m = 24$, rate $1/2$). Unlike~\cite{JXYZZ26}'s prime-field beyond-Johnson list-size PCS without MCA, our Part~I proves exact-support line-MCA bounds and subgroup obstructions, while Part~III operates in characteristic~$2$ over $2$-byte $\F_{2^{16}}$ Artin-Schreier AG curves at unconditional $128$-bit security via Johnson-regime AG-MCA~\cite{LXYZ26} ($10.04$ / $71.14$~ms on Metal GPU; $0.354$ / $0.585$~ms verify). Moreover, \code{Sift} exemplifies a prime-field beyond-Johnson multilinear PCS outside the lattice and linear-syndrome families bounded in Part~V.
+\end{itemize}
+Table~\ref{tab:master-overview} summarizes all five parts at a glance.
 
 \begin{table}[htbp]
 \centering
-\caption{Master five-part landscape of concrete proximity gaps, live Apple-silicon AG-WHIR proving, strict-$O(N)$ limits, and the $128$-bit post-quantum laptop proof-size frontier. Every theoretical row is independently verified in \code{verify\_crypto\_flagship\_v2.py}; every hardware row is measured live on an Apple M5~Pro.}
+\caption{Master five-part landscape of concrete proximity gaps, live Apple-silicon AG-WHIR proving, scoped strict-$O(N)$ limits, and audited $128$-bit hash- vs.\ lattice-based laptop proof sizes. Every theoretical row is independently verified in \code{verify\_flagship1\_v2\_revisions.py}; every hardware row is measured live on an Apple M5~Pro.}
 \label{tab:master-overview}
 \scriptsize
 \renewcommand{\arraystretch}{1.12}
@@ -190,15 +196,15 @@ Across the full cryptographic design space, one final question confronts every s
 \toprule
 \textbf{Part \& Regime} & \textbf{Core Positive Result} & \textbf{Sharp Wall / Caveat} & \textbf{Headline Concrete Numbers} & \textbf{Assumption \& Scope} \\
 \midrule
-\textbf{Part~I} (Secs.~\ref{sec:prelims} to~\ref{sec:kambire-lift}): Prime-field RS & \code{S1} to \code{S5} tightenings ($-140.32$b, $p_{\min}{=}32{,}768$); $D_{\mathrm{Ell,irr}}$ antidote (Thm.~\ref{thm:ell-irr}) & Ext-Field Kambir\'e Lift ($0$b on \code{KB-E4/E5/E6}); $D_{\mathrm{Ell,irr}}$ small-$r$ \& sublinear $\psi(X)$ cubic & $R{=}1/8, \alpha{=}0.35$: \textbf{84.9b} \code{KB-E5}, \textbf{115.8b} \code{KB-E6}, \textbf{115.9b} \code{GL-E3}, \textbf{178.8b} \code{BLS}; $\alpha{=}0.30$: \textbf{46.8b}; $D_{\mathrm{Ell,irr}}$: $0$ shifted-coset hits ($r \ge 5$) & Pure alg.\ / RO; single-round exact-support line-MCA \\
+\textbf{Part~I} (Secs.~\ref{sec:prelims} to~\ref{sec:kambire-lift}): Prime-field RS & \code{S1} to \code{S5} tightenings ($-140.32$b, $p_{\min}{=}32{,}768$); $D_{\mathrm{Ell,irr}}$ antidote (Thm.~\ref{thm:ell-irr}) & Ext-Field Kambir\'e Lift ($0$b on \code{KB-E4/E5/E6}); $D_{\mathrm{Ell,irr}}$ small-$r$ \& sublinear $\psi(X)$ cubic & $R{=}1/8, \alpha{=}0.35$: \textbf{84.9b} \code{KB-E5}, \textbf{115.8b} \code{KB-E6}, \textbf{115.9b} \code{GL-E3}, \textbf{178.8b} \code{BLS}; $\alpha{=}0.30$: \textbf{46.8b}; $D_{\mathrm{Ell,irr}}$: $0$ shifted-coset hits ($r \ge 5$) & Pure alg.\ / RO; single-round exact-support line-MCA; cf.~\cite{DKT26,JXYZZ26} \\
 \addlinespace[2.5pt]
-\textbf{Part~II} (Secs.~\ref{sec:fft-sd-fri} to~\ref{sec:laptop-mca-bridge}): Subspace FRI \& bridge & Coset-union FRI; Consec.-Power $s$-Folded FRI; Existential laptop MCA (Thm.~\ref{thm:laptop-mca-bridge}) & Minkowski-Trace wall; Punctured-MDS \& Galois wall ($\log_2 m \ge 1{,}328.8$); random-domain only & Folded FRI ($2^{20}$): \textbf{135.63b} / \textbf{135.08b} \code{KB-E5} ($-33.6\%$/$-42.2\%$ qrys); \textbf{172.68b} \code{GL-E3}; Existential capacity MCA: \textbf{166.58b} to \textbf{239.94b} ($2^{20}$) & Pure hash/RO; Thm.~\ref{thm:laptop-mca-bridge} explicitly existential (random $E$) \\
+\textbf{Part~II} (Secs.~\ref{sec:fft-sd-fri} to~\ref{sec:laptop-mca-bridge}): Subspace FRI \& bridge & Coset-union FRI; Consec.-Power $s$-Folded FRI; Existential laptop MCA (Thm.~\ref{thm:laptop-mca-bridge}) & Minkowski-Trace wall; Punctured-MDS \& Galois wall ($\log_2 m \ge 1{,}328.8$); random-domain only & Folded FRI ($2^{20}$): \textbf{135.63b}/\textbf{135.08b} commit (\textbf{128.73b}/\textbf{128.53b} overall) \code{KB-E5}; \textbf{172.68b} commit (\textbf{128.74b} overall) \code{GL-E3}; Exist.\ MCA: \textbf{166.58b} to \textbf{239.94b} & Pure hash/RO; Table~\ref{tab:consec-fri} separates commit vs.\ overall; Thm.~\ref{thm:laptop-mca-bridge} random $E$ \\
 \addlinespace[2.5pt]
-\textbf{Part~III} (Secs.~\ref{sec:ag-whir-arch} to~\ref{sec:apple-silicon-bench}): $\F_{2^{16}}$ AG-WHIR \& Metal GPU & Tensor subcode, zero-quotient OOD, $\cT_{28}$ tower; live M5~Pro Metal-GPU streaming & Int-RS wins at $2^{20}$ ($44.69$ KiB); $\F_{2^8}$ GS-5 violates $m \ge 2g{-}1$; \code{KB} dies at $2^{28}$ & Uncond.\ 128b WHIR: \textbf{107.23~KiB} ($2^{24}$), \textbf{155.94~KiB} ($2^{28}$); Live Metal GPU $2^{28}$: \textbf{71.14~ms} ($2.81\times$ vs.\ Binius), \textbf{0.77~GiB} RAM, $0.585$~ms ver., $9/9$ SHA-256 parity & Pure hash/RO (BLAKE3); live hardware + exact~\cite{LXYZ26} proofs \\
+\textbf{Part~III} (Secs.~\ref{sec:ag-whir-arch} to~\ref{sec:apple-silicon-bench}): $\F_{2^{16}}$ AG-WHIR \& Metal GPU & Tensor subcode, zero-quotient OOD, $\cT_{28}$ tower; live M5~Pro Metal-GPU streaming & Int-RS wins at $N{=}2^{20}$ ($44.69$ KiB); $\F_{2^8}$ GS-5 violates $m \ge 2g{-}1$; \code{KB} dies at $2^{28}$ & Uncond.\ 128b WHIR: \textbf{107.23~KiB} ($K{=}2^{21}$), \textbf{155.94~KiB} ($K{=}2^{25}$); Live Metal GPU $2^{28}$: \textbf{71.14~ms} ($2.81\times$ vs.\ Binius), \textbf{0.77~GiB} RAM, $0.585$~ms ver., $9/9$ SHA-256 & Pure hash/RO (BLAKE3); live hardware + exact~\cite{LXYZ26} proofs \\
 \addlinespace[2.5pt]
-\textbf{Part~IV} (Sec.~\ref{sec:strict-on-limits}): Strict-$O(N)$ \& Universal MCA & Constrained Univ.\ Johnson MCA (Thm.~\ref{thm:constrained-mca}); det.\ MDS \code{RS-ListLigero} & Butterfly $\Omega(N \log N)$ wall (Thm.~\ref{thm:butterfly-wall}); polylog floor; \code{D-RAA} uncertified at finite $N$ & Strict-$O(N)$ floor (16b PoW): \textbf{90.10 / 135.38 / 181.07~KiB}; fair \code{ListBlaze}: \textbf{140.4 / 194.8 / 253.1~KiB}; \code{RS-ListLigero} ($2^{20}$): \textbf{37.73 / 55.18~KiB} & Pure hash/RO; scoped to canonical butterflies; \code{D-RAA} tagged asymp. \\
+\textbf{Part~IV} (Sec.~\ref{sec:strict-on-limits}): Scoped strict-$O(N)$ \& Univ.\ MCA & Constrained Univ.\ Johnson MCA (Thm.~\ref{thm:constrained-mca}); det.\ MDS \code{RS-ListLigero} & Butterfly $\Omega(N \log N)$ wall; scoped 2-level Blaze-WHIR floor; \code{D-RAA} uncertified at finite $N$ & Equal-msg $K{=}2^{16}/2^{21}/2^{24}/2^{25}/2^{28}$ (16b): $R_0{=}1/8$ floor \textbf{57.9/110.9/144.3/152.9/189.7}; \code{ListBlaze} \textbf{93.7/154.1/194.8/211.4/253.1}; \code{RS-ListLigero} \textbf{37.7} ($2^{16}$) & Pure hash/RO; scoped to canonical butterflies \& 2-level Merkle-IOPPs \\
 \addlinespace[2.5pt]
-\textbf{Part~V} (Sec.~\ref{sec:pq-frontier}): PQ Laptop Proof-Size Frontier & Live NEON lattice ($194$~ms / $53.7$~KiB); repaired \code{2D-GH} \& \code{3D Norm-Reset} & Q-128 wire law; binary-tower wall; multi-limb $r_0$ break; Rank/Hamming/FHE walls; STOC~24 Q-OLWE & Transparent Q-128: \textbf{44.28 to 53.83~KiB} (\code{2D-GH}), \textbf{45.92 to 57.51~KiB} (\code{3D-NR}, $0.9$ to $2.5$~ms ver.); Rank/Hamming: zero compression; DV \code{LUNA+}: \textbf{$\sim 5.42$~KiB} ($761$k R1CS, $6.27$~GiB CRS) & Standard Q-128 MSIS ($\beta \ge 484$); DV \code{LUNA+} STOC~2024 Q-OLWE caveated \\
+\textbf{Part~V} (Sec.~\ref{sec:pq-frontier}): Audited Lattice, Syndrome \& DV & Live NEON lattice ($194$~ms / $53.7$~KiB @ $2^{25}$); repaired \code{2D-GH} \& \code{3D Norm-Reset} & Q-128 wire law; binary-tower wall; multi-limb $r_0$ break; linear syndrome/FHE walls; STOC~24 Q-OLWE & Transparent Q-128 ($K{=}2^{16}$ to $2^{28}$): \textbf{44.28 to 53.83~KiB} (\code{2D-GH}), \textbf{45.92 to 57.51~KiB} (\code{3D-NR}, $0.9$ to $2.5$~ms ver.); DV \code{LUNA+}: \textbf{$\sim 5.42$~KiB} ($761$k R1CS, $6.27$~GiB CRS) & Scoped to audited MSIS, linear syndrome, VOLE/FHE, \& DV models \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -233,8 +239,8 @@ Across the full cryptographic design space, one final question confronts every s
   % Lane 2 (y ~ 2.48): Folded FRI at alpha = 0.225 (x = 6.30)
   \draw[black!85, line width=0.75pt, densely dotted] (6.30, 2.23) -- (6.30, 2.73);
   \fill[black!85] (6.30, 2.48) ++(-1.8pt, -1.8pt) rectangle +(3.6pt, 3.6pt);
-  \node[left, align=right, font=\tiny, inner sep=2pt] at (6.16, 2.48)
-    {\textbf{Folded FRI} ($s{=}256$, Thm.~\ref{thm:consec-folded-fri}):\\\textbf{135.55b} \code{KB-E5} ($\alpha{=}0.225$)};
+  \node[right, align=left, font=\tiny, inner sep=2pt] at (6.44, 2.48)
+    {\textbf{Folded FRI} ($s{=}256$, Thm.~\ref{thm:consec-folded-fri}):\\\textbf{135.55b} comm.\ / \textbf{129.12b} ov.\ (\code{KB-E5})};
 
   % Lane 3 (y ~ 1.72): Existential random-E MCA at alpha = 0.275 (x = 9.30)
   \draw[black!85, line width=0.75pt, densely dotted] (9.30, 1.47) -- (9.30, 1.97);
@@ -273,7 +279,7 @@ Across the full cryptographic design space, one final question confronts every s
   \node[rotate=90, font=\tiny\bfseries] at (14.36, 1.92) {Johnson Zone};
   \node[below, font=\scriptsize\itshape] at (7.50, -0.52) {Agreement fraction $\alpha = A/N$ at rate $\rho = 1/8$ (plain \code{KoalaBear} $H_{18}$, folded FRI, and existential random-$E$ bridge)};
 \end{tikzpicture}
-\caption{The concrete Reed-Solomon security landscape at rate $\rho = 1/8$. Raw published hidden-derivative bounds give $0$~bits across the entire interval. Five exact tightenings (\code{S1} to \code{S5}) certify plain-RS line-MCA on $\alpha \in [0.3000, 0.3535)$ ($84.9$b \code{KB-E5}, $115.8$b \code{KB-E6}, $178.8$b \code{BLS}); Consecutive-Power $s$-Folded FRI reaches $135.55$b at $\alpha = 0.225$; existential random-domain capacity RS MCA clears $128$~bits over $170.90$b to $264.02$b fields; and near capacity the Extension-Field Kambir\'e Lift drives subgroup domains to $0$~bits while $D_{\mathrm{Ell,irr}}$ eliminates shifted-coset attacks for $r \ge 5$.}
+\caption{The concrete Reed-Solomon security landscape at rate $\rho = 1/8$. Raw published hidden-derivative bounds give $0$~bits across the entire interval. Five exact tightenings (\code{S1} to \code{S5}) certify plain-RS line-MCA on $\alpha \in [0.3000, 0.3535)$ ($84.9$b \code{KB-E5}, $115.8$b \code{KB-E6}, $178.8$b \code{BLS}); Consecutive-Power $s$-Folded FRI reaches $135.55$b commit-phase ($129.12$b overall combined) soundness at $\alpha = 0.225$; existential random-domain capacity RS MCA clears $128$~bits over $170.90$b to $264.02$b fields; and near capacity the Extension-Field Kambir\'e Lift drives subgroup domains to $0$~bits while $D_{\mathrm{Ell,irr}}$ eliminates shifted-coset attacks for $r \ge 5$.}
 \label{fig:security-map}
 \end{figure}
 
@@ -286,24 +292,24 @@ Beneath the algebraic geometry, lattice reduction, and GPU kernels, this entire 
 Hidden-derivative proofs~\cite{BCPZZ26,Jer26,HKS26} interpolate a differential equation $Q(Z, X, Y_0, \dots, Y_d) = 0$ over $K_{\mathrm{ext}}[Z]$, lift solutions by Kopparty's Taylor operator, and count intersections with evaluation hyperplanes. Published bounds give $0$~bits because they stack five avoidable losses: Cramer's rule inflates $\deg_Z Q$ linearly in $N$ ($4.18 \times 10^8$ instead of $178$); covering the infinite algebraic-closure locus sums over $1.23 \times 10^6$ anchors when a finite witness set needs just $1$; keeping $X$ symbolic squares $K$ in Taylor lifting ($4 K^2$ instead of $2 K - 3$); total-degree B\'ezout raises $D_Z$ to power $d + 2$ instead of $1$; and naive hyperplane counting pays $N^{d+1}$. Removing all five slashes $\log_2|\Bad|$ from $210.40$~bits to $70.08$~bits at $d = 1$. On the negative side, lifting Kambir\'e's subgroup counterexample~\cite{Kam26} over an $\F_p$-basis of $\F_{p^e}$ extracts the complete homogeneous symmetric tuple $(h_1(S), \dots, h_e(S)) \in \F_p^e$, lighting up all $e$ coordinates at once and driving \code{KB-E4/E5/E6} to $0$~bits near capacity. Moving evaluation points off $H_N$ onto the irreducible-cubic elliptic domain $D_{\mathrm{Ell,irr}} = \{x : \chi(x^3 + Ax + B) = 1\}$ kills every $\F_p$-rational M\"obius involution and satisfies a zero-exception $\frac{3}{2}\sqrt{p}$ shifted-coset Weil bound, eliminating shifted-coset Kambir\'e attacks for $r \ge 5$, yet leaves open both small-$r$ ($r \in \{2, 3\}$) hits and a sublinear $O(\log p)$ polynomial Kambir\'e attack mounted by the zero-pole defining cubic $\psi(X) = X^3 + A X + B$ itself.
 
 \paragraph{2. Subspace-design FRI, folded FRI, and direct $\F_q$ bihomogeneous B\'ezout splitting.}
-A single multiplicative subgroup $H = \mu_N \subset \F_{q_0^m}^*$ can never be a capacity subspace design over $\F_{q_0}$ because Frobenius preserves $H$ and packs disjoint trace polynomials into $1$-dimensional lines, forcing $\tau(r) \ge 1 - 1/r$. Coset unions inside Galois-fixed cosets~\cite{AGG26a} restore both $O(n \log n)$ FFTs and all-round 2-to-1 FRI invariance, yet Punctured-MDS and Galois-movement walls bar unfolded subspace designs from small extensions ($\log_2 m \ge 1{,}328.77$). Bundling consecutive powers $B_i = (\omega^{is}, \dots, \omega^{is+s-1})$ skips the subfield lift entirely, delivering $135.63$~bits of unconditional FRI security on \code{KB-E5} today. In parallel, working directly over $\F_q$ via a bihomogeneous B\'ezout splitting tree avoids subfield grid isoperimetry altogether, establishing an existential random-domain capacity RS MCA bridge over $166.58$b to $239.94$b laptop fields.
+A single multiplicative subgroup $H = \mu_N \subset \F_{q_0^m}^*$ can never be a capacity subspace design over $\F_{q_0}$ because Frobenius preserves $H$ and packs disjoint trace polynomials into $1$-dimensional lines, forcing $\tau(r) \ge 1 - 1/r$. Coset unions inside Galois-fixed cosets~\cite{AGG26a} restore both $O(n \log n)$ FFTs and all-round 2-to-1 FRI invariance, yet Punctured-MDS and Galois-movement walls bar unfolded subspace designs from small extensions ($\log_2 m \ge 1{,}328.77$). Bundling consecutive powers $B_i = (\omega^{is}, \dots, \omega^{is+s-1})$ skips the subfield lift entirely, delivering $135.63$b commit-phase soundness ($128.73$b overall combined FRI soundness at $85$ queries) on \code{KB-E5} today. In parallel, working directly over $\F_q$ via a bihomogeneous B\'ezout splitting tree avoids subfield grid isoperimetry altogether, establishing an existential random-domain capacity RS MCA bridge over $166.58$b to $239.94$b laptop fields.
 
 \paragraph{3. Sub-Hermitian $\F_{2^{16}}$ AG-WHIR and why $2$-byte streaming crushes the laptop unified-memory wall.}
-WHIR~\cite{ACFY25} shrinks proofs by folding aggressively in Round~$0$ over a tiny base field ($2$-byte $\F_{2^{16}}$ vs.\ $4$-byte $\F_{2^{32}}$ or \code{KoalaBear}). At $N = 2^{20}$, interleaving $16$ plain genus-$0$ $\F_{2^{16}}$ RS rows already wins ($44.69$ / $66.64$~KiB). At $N = 2^{24}$ and $2^{28}$, interleaving blows up leaf size to $512$~B and $8$~KiB while \code{KoalaBear} hits its $2^{24} \parallel p - 1$ FFT wall. Our rectangular Artin-Schreier tensor subcodes on $\cH_{256}$ ($2^{24}$) and $\cT_{28}$ ($2^{28}$) retain $2$-byte leaves, exact $\frac{1}{2} N \log_2 N$ additive FFTs, zero-quotienting rank-$1$ OOD checks, and linear-in-$n$ unconditional MCA~\cite{LXYZ26} ($107.23$ and $155.94$~KiB). On live Apple M5~Pro silicon, half-width $\F_{2^{16}}$ symbols fit their nibble-LUT arithmetic inside GPU SRAM ($325.57$~Gmul/s) and stream through $16$ slabs in $\mathbf{0.77}$~GiB unified RAM, proving $2^{28}$ evaluations in $\mathbf{71.14}$~ms ($2.81\times$ faster than GPU Binius-32) with $9/9$ bit-exact SHA-256 parity against deterministic $1$-thread CPU.
+WHIR~\cite{ACFY25} shrinks proofs by folding aggressively in Round~$0$ over a tiny base field ($2$-byte $\F_{2^{16}}$ vs.\ $4$-byte $\F_{2^{32}}$ or \code{KoalaBear}). At $N = 2^{20}$ ($K = 2^{16}$ at $R_0 = 1/16$), interleaving $16$ plain genus-$0$ $\F_{2^{16}}$ RS rows already wins ($44.69$ / $66.64$~KiB). At $N = 2^{24}$ ($K = 2^{21}$, $4$~MiB) and $2^{28}$ ($K = 2^{25}$, $64$~MiB), interleaving blows up leaf size to $512$~B and $8$~KiB while \code{KoalaBear} hits its $2^{24} \parallel p - 1$ FFT wall. Our rectangular Artin-Schreier tensor subcodes on $\cH_{256}$ ($2^{24}$) and $\cT_{28}$ ($2^{28}$) retain $2$-byte leaves, exact $\frac{1}{2} N \log_2 N$ additive FFTs, zero-quotienting rank-$1$ OOD checks, and linear-in-$n$ unconditional MCA~\cite{LXYZ26} ($107.23$ and $155.94$~KiB worst-case; $102.08$ and $149.51$~KiB serialized). On live Apple M5~Pro silicon, half-width $\F_{2^{16}}$ symbols fit their nibble-LUT arithmetic inside GPU SRAM ($325.57$~Gmul/s) and stream through $16$ slabs in $\mathbf{0.77}$~GiB unified RAM, proving $2^{28}$ evaluations in $\mathbf{71.14}$~ms ($2.81\times$ faster than GPU Binius-32~\cite{DP24}) with $9/9$ bit-exact SHA-256 parity against deterministic $1$-thread CPU.
 
-\paragraph{4. Strict-$O(N)$ prover limits and breaking the unconstrained KTZ26 \code{PG(3,2)} wall.}
-Why can linear-time codes not beat AG-WHIR in proof size? For canonical layered rate-preserving butterflies, sparsity accumulates linearly across layers, proving $G_{\mathrm{add}} = \Omega(N \log N)$ (Theorem~\ref{thm:butterfly-wall}). Non-butterfly linear-time codes (\code{ListBlaze}, RAA) require a Level-$1$ encoding-verification proof imposing a $90.10 / 135.38 / 181.07$~KiB polylog floor ($16$b PoW) even for an impossible-capacity oracle. Binding $t = 3 + k$ evaluations at commitment time breaks KTZ26's \code{PG(3,2)} threshold ($\delta^* = 3 - \sqrt{5}$), clearing $131.4$b to $136.2$b over $\F_{2^{160}}$, shrinking fair \code{ListBlaze} by $2.2\times$ ($140.4 / 194.8 / 253.1$~KiB), and certifying deterministic MDS \code{RS-ListLigero} at $37.73 / 55.18$~KiB ($N_{\mathrm{code}} = 2^{20}$).
+\paragraph{4. Scoped strict-$O(N)$ prover limits and breaking the unconstrained KTZ26 \code{PG(3,2)} wall.}
+Why do linear-time interleaved codes struggle to beat AG-WHIR in polylogarithmic proof size at equal message sizes? For canonical layered rate-preserving butterflies, sparsity accumulates linearly across layers, proving $G_{\mathrm{add}} = \Omega(N \log N)$ (Theorem~\ref{thm:butterfly-wall}). Non-butterfly two-level interleaved linear-time codes (\code{ListBlaze}, RAA) split proof bytes between outer column openings and a Level-$1$ encoding-verification proof on $S_{\mathrm{enc}} \ge 8k$ wires, imposing an architecture-scoped three-tier floor (Proposition~\ref{prop:strict-on-floor}) across all unrestricted $m \in [1, K/64]$: $57.89$, $110.86$, $144.30$, $152.91$, and $189.73$~KiB at $R_0 = 1/8$ ($54.88$, $104.59$, $135.38$, $146.03$, and $181.07$~KiB at $R_0 = 1/16$, $16$b PoW, expected Merkle) with Johnson-WHIR Level-$1$ across equal message sizes $K = 2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}$. Binding $t = 3 + k$ evaluations at commitment time breaks KTZ26's~\cite{KTZ26} \code{PG(3,2)} threshold ($\delta^* = 3 - \sqrt{5}$), clearing $131.4$b to $136.2$b over $\F_{2^{160}}$, shrinking fair \code{ListBlaze} to $93.69$, $154.12$, $194.78$, $211.40$, and $253.07$~KiB (still strictly above equal-message AG-WHIR), and certifying deterministic MDS \code{RS-ListLigero} at $37.73$ and $55.18$~KiB ($K = 2^{16}, 2^{17}$, $N_{\mathrm{code}} = 2^{20}$).
 
-\paragraph{5. The $128$-bit post-quantum laptop proof-size wall: why transparent lattices stop near $44$ to $57$~KiB and non-lattices fail.}
-Under standard Quantum-128 MSIS ($\beta \ge 484$), each untruncated Ajtai commitment costs $> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits. Binary towers ramify completely modulo~$2$ ($X^{64} + 1 \equiv (X+1)^{64}$), barring carry-free extraction; inside $\ell_2$-LaBRADOR, multi-limb remainders $r_0$ invite $0$-ms forgeries and rounded Gram entries $g_{ij}$ break quadratic verification. Enforcing every sound rule leaves repaired transparent Q-128 lattices at $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}, $O(\sqrt{N})$ verify) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify). Escaping lattices hits hard walls: Rank-Metric commitments suffer zero-compression linear-algebra forgeries ($r m \ge 2 w \max(m, n)$), Hamming/LPN commitments explode under Prange's algorithm, and Rate-$1$ RGSW FHE needs $256$~MiB/ct. Only designated-verifier \code{LUNA+} drops near $\sim 5.42$~KiB, paying $761{,}052$ R1CS, a $6.27$~GiB CRS, and the STOC~2024 Q-OLWE break of linear-only LWE knowledge soundness.
+\paragraph{5. Audited lattice, linear-syndrome, and DV trade-offs: why transparent Greyhound/LaBRADOR lattices settle near $44$ to $57$~KiB.}
+Under standard Quantum-128 MSIS ($\beta \ge 484$), each untruncated Ajtai commitment costs $> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits. Binary towers ramify completely modulo~$2$ ($X^{64} + 1 \equiv (X+1)^{64}$), barring carry-free embedding; inside $\ell_2$-LaBRADOR~\cite{BS23}, multi-limb remainders $r_0$ invite $0$-ms forgeries and rounded Gram entries $g_{ij}$ break quadratic verification. Enforcing every sound rule leaves repaired transparent Q-128 Greyhound/LaBRADOR lattices~\cite{NS24,BS23} at $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}, $O(\sqrt{N})$ verify) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify) across $K = 2^{16}$ to $2^{28}$. Within the specific non-lattice families audited in Section~\ref{sec:pq-frontier}, linear Rank-Metric commitments suffer zero-compression Gaussian-elimination forgeries ($k \ge 2 w \max(m, n)$), linear Hamming/LPN commitments expand under Prange's bound, and Rate-$1$ RGSW FHE needs $256$~MiB/ct. Among the audited approaches, only designated-verifier \code{LUNA+}~\cite{LUNAplus26} drops near $\sim 5.42$~KiB, paying $761{,}052$ R1CS, a $6.27$~GiB CRS, and the STOC~2024 Q-OLWE break~\cite{DFS24} of linear-only LWE knowledge soundness.
 
 \begin{summarybox}{Notation, Evidence Taxonomy, and Reader's Roadmap}
 \textbf{Evidence Taxonomy (Strictly Distinguished Throughout):}
 \begin{itemize}[leftmargin=1.3em, itemsep=0.4pt, topsep=1.0pt, parsep=0pt]
-  \item \emph{Proved explicit theorems (Pure Hash / Random Oracle):} Theorems~\ref{thm:s1-siegel} to~\ref{thm:consec-folded-fri}, \ref{thm:tensor-whir} to~\ref{thm:tower-t28}, \ref{thm:butterfly-wall}, \ref{thm:constrained-mca}, and Proposition~\ref{prop:strict-on-floor}. Every constant is explicit and verified in \code{verify\_crypto\_flagship\_v2.py}.
+  \item \emph{Proved explicit theorems (Pure Hash / Random Oracle):} Theorems~\ref{thm:s1-siegel} to~\ref{thm:consec-folded-fri}, \ref{thm:tensor-whir} to~\ref{thm:tower-t28}, \ref{thm:butterfly-wall}, \ref{thm:constrained-mca}, and scoped architectural Proposition~\ref{prop:strict-on-floor}. Every constant is explicit and verified in \code{verify\_flagship1\_v2\_revisions.py}.
   \item \emph{Proved existential random-domain theorem:} Theorem~\ref{thm:laptop-mca-bridge} (uniform random $E \in \binom{\F_q}{n}$, matching Theorem~2.3 of~\cite{CompTheory26}; explicitly distinguished from deterministic FFT domains).
   \item \emph{Live empirical hardware benchmarks:} Section~\ref{sec:apple-silicon-bench} (Apple M5~Pro CPU/Metal-GPU AG-WHIR, $9/9$ SHA-256 parity) and Section~\ref{sec:pq-frontier} (C11/NEON lattice proving, $12/12$ verify).
-  \item \emph{Standard vs.\ caveated post-quantum assumptions:} Part~V cleanly separates Pure Hash/RO, Standard Quantum-128 MSIS ($\beta \ge 484$), Non-Lattice Impossibility (Theorem~\ref{thm:non-lattice-impossibility}), and STOC~2024 Q-OLWE-caveated Linear-Only LWE (\code{LUNA+} DV).
+  \item \emph{Scoped post-quantum assumptions (Part~V):} Part~V cleanly separates Pure Hash/RO, Standard Quantum-128 MSIS ($\beta \ge 484$) for Greyhound/LaBRADOR lattices, Linear-Syndrome Non-Lattice Impossibility (Theorem~\ref{thm:non-lattice-impossibility}), and STOC~2024 Q-OLWE-caveated Linear-Only LWE (\code{LUNA+} DV) vs.\ standard-MSIS DV~\cite{Ahm25}.
 \end{itemize}
 \vspace{2pt}
 \textbf{Core Notation:} $p, q_0, e, m, K_{\mathrm{ext}} = \F_{p^e}, F = \overline{\F_p}$ (fields); $D, N, K, \rho = R = K/N, A, \alpha = A/N, \delta = 1 - \alpha, \alpha_J = \sqrt{\rho}$ (codes); $d, m, \cB, \cQ, B, R_{\mathrm{loc}}, R_{\mathrm{BM}}, D_Z, M_1$ (Part~I); $\tau(r), s, n, L$ (Part~II); $\cC, g, V, L_J, B_e, s_i$ (Part~III); $G_{\mathrm{add}}, \Delta, S_{\mathrm{enc}}$ (Part~IV); $\beta, \delta_0(\beta), B_{\mathrm{ext}}, \kappa, d_{\mathrm{drop}}, T_{\mathrm{op}}, q$ (Part~V).
@@ -333,7 +339,7 @@ with rate $\rho = R = K/N$. For $P(X) = \sum_{r=0}^{K-1} c_r X^r$, its $j$-th \e
 Fix $f_0, f_1 \in K_{\mathrm{ext}}^N$ and an agreement threshold $A \in \{K + 1, \dots, N\}$. Set $y(z) := f_0 + z f_1$ for $z \in K_{\mathrm{ext}}$, and write $\Agr(u, v) := \{i \in [N] : u_i = v_i\}$. A subset $S \subseteq [N]$ is a \emph{jointly explained agreement support} of $(f_0, f_1)$ if there exist $P_0, P_1 \in K_{\mathrm{ext}}[X]_{< K}$ with $S \subseteq \Agr(f_0, P_0) \cap \Agr(f_1, P_1)$; let $\cA_{\max}(f_0, f_1)$ denote the family of inclusion-maximal jointly explained supports of size at least $A$. A scalar $z \in K_{\mathrm{ext}}$ is \emph{exact-support MCA-bad} for $(f_0, f_1, A)$ if some $P_z \in K_{\mathrm{ext}}[X]_{< K}$ satisfies $|\Agr(y(z), P_z)| \ge A$ while $\Agr(y(z), P_z) \notin \cA_{\max}(f_0, f_1)$. Let $\Bad(f_0, f_1, A) \subseteq K_{\mathrm{ext}}$ be the set of all exact-support MCA-bad parameters.
 \end{definition}
 
-Exact-support MCA immediately implies zero-loss correlated agreement and supplies the exact single-round hypothesis needed by WHIR~\cite{ACFY25} and Hab\"ock's FRI analysis~\cite{Hab24}.
+Exact-support MCA immediately implies zero-loss correlated agreement and supplies the exact single-round hypothesis needed by WHIR~\cite{ACFY25} and Hab\"ock's FRI analysis~\cite{Hab22}.
 
 \mechanism{To constrain unknown Hasse derivatives $P^{[1]}, \dots, P^{[d]}$ using only zeroth-order evaluations $y_i = P(\alpha_i)$, reverse the Taylor expansion by substituting $X \mapsto X + T$ and $T \mapsto -T$. The resulting identity expresses $P(\alpha + T)$ in terms of $P(\alpha)$, shifted derivatives $P^{[j]}(\alpha + T)$ weighted by $T^j$, and a remainder divisible by $T^{d+1}$.}
 
@@ -383,7 +389,7 @@ Let $\Psi_{\alpha, y(Z)} : \cQ[Z] \to K_{\mathrm{ext}}[Z] \otimes_{\F_p} \cV_{\m
 For every site $\alpha \in K_{\mathrm{ext}}$ and every $y(Z) \in K_{\mathrm{ext}}[Z]$ of degree at most $\ell$:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
   \item $\Phi_{\alpha, y(Z)} = (\mathrm{id}_{K_{\mathrm{ext}}[Z]} \otimes_{\F_p} \Gamma) \circ \Psi_{\alpha, y(Z)}$, and for every monomial $\mu = X^a Y_0^{b_0} Y^{\mathbf{b}} \in \cQ$, every coordinate of $\Psi_{\alpha, y(Z)}(\mu)$ in the monomial basis of $\cV_{\mathrm{tight}}(\cB, m)$ has $Z$-degree at most $\ell b_0$.
-  \item Let $\Gamma_{\mathrm{FJ}}$ denote the full-jet substitution $Y_0 = y + \sum_{k=1}^{m-1} c_k T^k$, $Y_j = \sum_{k=j}^{m-1+j} \binom{k}{j} c_k T^{k-j} \pmod{T^m}$ on $\cV_{\mathrm{tight}}(\cB, m)$, which enforces all inter-derivative compatibilities $Y_j = \frac{1}{j} Y'_{j-1}$. Across all tested configurations ($8/8$ checks across $d \in \{1, 2, 3, 4\}$ in \code{verify\_crypto\_flagship\_v2.py}), exact finite-field RREF gives $\rank_{\F_p}(\Gamma|_{\cV_{\mathrm{tight}}}) = \rank_{\F_p}(\Gamma_{\mathrm{FJ}}|_{\cV_{\mathrm{tight}}})$ identically (ratio $1.0000\times$).
+  \item Let $\Gamma_{\mathrm{FJ}}$ denote the full-jet substitution $Y_0 = y + \sum_{k=1}^{m-1} c_k T^k$, $Y_j = \sum_{k=j}^{m-1+j} \binom{k}{j} c_k T^{k-j} \pmod{T^m}$ on $\cV_{\mathrm{tight}}(\cB, m)$, which enforces all inter-derivative compatibilities $Y_j = \frac{1}{j} Y'_{j-1}$. Across all tested configurations ($8/8$ checks across $d \in \{1, 2, 3, 4\}$ in \code{verify\_flagship1\_v2\_revisions.py}), exact finite-field RREF gives $\rank_{\F_p}(\Gamma|_{\cV_{\mathrm{tight}}}) = \rank_{\F_p}(\Gamma_{\mathrm{FJ}}|_{\cV_{\mathrm{tight}}})$ identically (ratio $1.0000\times$).
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -391,7 +397,7 @@ Expanding $(\alpha + T)^a (y(Z) + T U)^{b_0} Y^{\mathbf{b}} \bmod T^m$ gives
 \[
   \sum_{t=0}^{\min(a, m-1)} \sum_{r=0}^{\min(b_0, m-1-t)} \binom{a}{t} \alpha^{a-t} \binom{b_0}{r} y(Z)^{b_0 - r} T^{t+r} U^r Y^{\mathbf{b}}.
 \]
-Each term has $\rho = t + r$ with $0 \le r \le \rho < m$ and $\mathbf{b} \in \cB$, so it belongs to $\cV_{\mathrm{tight}}(\cB, m)$. Because $Z$ enters solely through $y(Z)^{b_0 - r}$, every entry has $Z$-degree at most $\ell(b_0 - r) \le \ell b_0$. Applying $\Gamma$ replaces $T U$ by $\sum_{j=1}^d (-1)^{j+1} T^j Y_j + T E$, proving~(1). Part~(2) is confirmed by exact sparse RREF in \code{verify\_crypto\_flagship\_v2.py}.
+Each term has $\rho = t + r$ with $0 \le r \le \rho < m$ and $\mathbf{b} \in \cB$, so it belongs to $\cV_{\mathrm{tight}}(\cB, m)$. Because $Z$ enters solely through $y(Z)^{b_0 - r}$, every entry has $Z$-degree at most $\ell(b_0 - r) \le \ell b_0$. Applying $\Gamma$ replaces $T U$ by $\sum_{j=1}^d (-1)^{j+1} T^j Y_j + T E$, proving~(1). Part~(2) is confirmed by exact sparse RREF in \code{verify\_flagship1\_v2\_revisions.py}.
 \end{proof}
 
 Ignoring inter-derivative compatibility relations thus loses zero local equations on $\cV_{\mathrm{tight}}$, while keeping $\Gamma$ doubly graded and block-diagonal (Theorem~\ref{thm:s5-blockmin}).
@@ -419,6 +425,11 @@ $0.15$ ($0.20$) & $d \approx 10^{1229.9}$, $p_{\min} \approx 10^{3689.7}$ & $r >
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\begin{remark}[Overlap with Concurrent Quantitative Beyond-Johnson Studies~{\cite{DKT26,JXYZZ26}}]
+\label{rem:dkt-jxyzz}
+Table~\ref{tab:raw-audit} audits the original asymptotic formulations~\cite{BCPZZ26,Jer26,HKS26}. Independently of our five tightenings (\code{S1} to \code{S5}), Dao, Kominers, and Thaler~\cite{DKT26} sharpened~\cite{BCPZZ26} via first- and higher-order hidden derivatives to obtain explicit quantitative list-decoding ($O_\rho(n/\eta_1^2)$) and MCA ($O_\rho(n^2/(q\eta_1^4))$) bounds, deterministic decoders, ArkLib Lean proofs, and concrete size reductions in ProveKit, ZisK, and LambdaVM (alongside tighter above-Johnson MCA over~\cite{BCHKS25}). Subsequently, Jia, Xing, Yuan, Zhang, and Zhu~\cite{JXYZZ26} proved sharper finite-length beyond-Johnson list-size bounds for RS and interleaved RS codes (improving the $n = 2^{24}$ radius by $1.17$ to $7.23$ percentage points over their instantiations of~\cite{DKT26}) and built the MCA-free multilinear PCS \code{Sift}. Our Part~I complements~\cite{DKT26,JXYZZ26} by providing a self-contained zero-$O(\cdot)$ exact-support line-MCA certificate across $d \in \{1, 2, 3\}$ with explicit step-by-step ablation (Section~\ref{sec:master-ablation}), exact $p_{\min}$ thresholds on five production fields (Section~\ref{sec:tables}), and matching negative subgroup boundaries (Section~\ref{sec:kambire-lift}).
+\end{remark}
 
 % =============================================================================
 \section{Five Exact Non-Asymptotic Tightenings (\code{S1} to \code{S5})}
@@ -600,7 +611,7 @@ For each block $(S, \Omega)$ with $n_{\mathrm{row}}(S, \Omega)$ input generators
 Every term of $L = E + \sum_{j=1}^d (-1)^{j+1} T^{j-1} Y_j$ has $\deg_{E, Y} = 1$ and $\wt = 0$. Hence $T^\rho L^r Y^{\mathbf{b}}$ preserves $(S, \Omega)$ identically and produces only terms with $c_j \ge b_j \ge b_{j, \min}$, $i \ge \rho \ge \rho_{\min}$, $0 \le e \le r \le r_{\max}$, and $i + d e < m$. Each disjoint block has rank at most $\min(n_{\mathrm{row}}, n_{\mathrm{col}})$.
 \end{proof}
 
-Direct RREF checks over literal \code{KoalaBear} $\F_{p_{\mathrm{KB}}}$, together with $36$ adversarial shapes across $p \in \{2, 3, 5, 101, p_{\mathrm{KB}}\}$ in \code{verify\_crypto\_flagship\_v2.py}, confirm zero violations and near-exactness: $84 = 84$ ($d = 1, m = 7$), $100 = 100$ ($d = 2, m = 6$), $204 \le 205$ ($d = 3, m = 6$), $286 = 286$ ($d = 1, m = 11$), and $300 = 300$ ($d = 1, m = 13$). Pairing $R_{\mathrm{BM}}$ with \emph{anisotropic simplices} $A(w_1, \dots, w_d; W) := \{\mathbf{b} \in \Z_{\ge 0}^d : \sum w_j b_j \le W\}$ (specifically $A(2, 5), A(3, 7)$ for $d = 2$ and $A(3, 7, 12)$ for $d = 3$) penalizes higher derivatives proportionally to their local-rank cost, compressing $\alpha = 0.3000$ ($R = 1/8$) from raw HKS's $d = 25{,}700$ down to $d = 3$.
+Direct RREF checks over literal \code{KoalaBear} $\F_{p_{\mathrm{KB}}}$, together with $36$ adversarial shapes across $p \in \{2, 3, 5, 101, p_{\mathrm{KB}}\}$ in \code{verify\_flagship1\_v2\_revisions.py}, confirm zero violations and near-exactness: $84 = 84$ ($d = 1, m = 7$), $100 = 100$ ($d = 2, m = 6$), $204 \le 205$ ($d = 3, m = 6$), $286 = 286$ ($d = 1, m = 11$), and $300 = 300$ ($d = 1, m = 13$). Pairing $R_{\mathrm{BM}}$ with \emph{anisotropic simplices} $A(w_1, \dots, w_d; W) := \{\mathbf{b} \in \Z_{\ge 0}^d : \sum w_j b_j \le W\}$ (specifically $A(2, 5), A(3, 7)$ for $d = 2$ and $A(3, 7, 12)$ for $d = 3$) penalizes higher derivatives proportionally to their local-rank cost, compressing $\alpha = 0.3000$ ($R = 1/8$) from raw HKS's $d = 25{,}700$ down to $d = 3$.
 
 \subsection{Master Assembly and Exact \texorpdfstring{$-140.32$}{-140.32}-Bit Ablation}
 \label{sec:master-ablation}
@@ -789,7 +800,7 @@ Each unit increase in $d$ multiplies $|\Bad|$ by roughly $2 K B / (\alpha - R)$ 
 \subsection{Worked Walkthrough: Live Beyond-Johnson Interpolation and Singular Descent}
 \label{sec:part1-walkthrough}
 
-To make Theorems~\ref{thm:s1-siegel} to~\ref{thm:s5-blockmin} tangible, we trace three live finite-field witnesses executed end-to-end in \code{verify\_crypto\_flagship\_v2.py}.
+To make Theorems~\ref{thm:s1-siegel} to~\ref{thm:s5-blockmin} tangible, we trace three live finite-field witnesses executed end-to-end in \code{verify\_flagship1\_v2\_revisions.py}.
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
   \item \emph{Live symbolic $Z$-primitive line-MCA over $\F_{101}$ $H_{10}$:} Set $N = 10, K = 2, A = 4 < \sqrt{NK} = 4.472$, $m = 3, b_1 \le 1$. Here $\Gamma$ has exact rank $R_{\mathrm{loc}} = 10$, giving $u = 100$ constraints inside a $v = 132$-dimensional space $\cQ$ ($B_0 = 11$). Cramer's bound gives $u B_0 = 1{,}100$, whereas Theorem~\ref{thm:s1-siegel} gives $D_Z = 11$ ($100\times$ tighter). Planting two distinct beyond-Johnson linear codewords $P_7(X) = 3 + 5 X$ (at $z = 7$) and $P_{19}(X) = 11 + 13 X$ (at $z = 19$) on disjoint $4$-element subsets and solving the column-graded scalar system yields a $Z$-primitive $Q(Z, X, Y_0, Y_1)$ of exact $Z$-degree $11$ that is nonzero at all $101/101$ scalars $z \in \F_{101}$, annihilates both $(7, P_7)$ and $(19, P_{19})$ identically, and rejects a non-witness.
@@ -910,12 +921,12 @@ Part~(1) decomposes $\mathbf{1}_{D_{\mathrm{Ell,irr}}}(x) = \frac{1}{2}(1 + \chi
 \[
   \bigl|(-a + \alpha \mu_m) \cap D_{\mathrm{Ell,irr}}\bigr| - \frac{m}{2} \;=\; \frac{1}{2 d} \sum_{\eta : \eta^d = 1} \overline{\eta(\alpha)} \sum_{x \in \F_p \setminus \{-a\}} \eta(x + a)\, \chi(f(x)) \;+\; O(1).
 \]
-Since $f(x)$ is irreducible of degree~$3$, $f(x)$ never shares a linear factor with $x + a$, so the Weil character-sum bound gives $\bigl|\sum_x \eta(x + a) \chi(f(x))\bigr| \le 3 \sqrt{p}$ for every $\eta \neq 1$ and $\le 2\sqrt{p}$ for $\eta = 1$, yielding $\le \frac{3}{2}\sqrt{p}$ uniformly across all $a, \alpha, m$. Part~(2) applies the same Weil bound to the $k = 3$ chord count $m(v)$ (degree-$4$ double cover), notes $[2] : E(\F_p) \to E(\F_p)$ is an automorphism because $|E(\F_p)|$ is odd, and observes that clearing denominators in $N_\ell^r - \lambda N_\ell^{r-1} D_\ell \equiv R_S \pmod{T_S}$ leaves $\deg R_S \le r \ell - 2$, capping $|H_S| - \deg R_S$ at $2$. Part~(3) compares $\frac{r m}{2} + \frac{3}{2} r \sqrt{p} < (r - 2) m \iff (r - 4) m > 3 r \sqrt{p}$. Part~(4) is verified constructively in exact finite-field arithmetic in Table~\ref{tab:ell-irr} and \code{verify\_crypto\_flagship\_v2.py}.
+Since $f(x)$ is irreducible of degree~$3$, $f(x)$ never shares a linear factor with $x + a$, so the Weil character-sum bound gives $\bigl|\sum_x \eta(x + a) \chi(f(x))\bigr| \le 3 \sqrt{p}$ for every $\eta \neq 1$ and $\le 2\sqrt{p}$ for $\eta = 1$, yielding $\le \frac{3}{2}\sqrt{p}$ uniformly across all $a, \alpha, m$. Part~(2) applies the same Weil bound to the $k = 3$ chord count $m(v)$ (degree-$4$ double cover), notes $[2] : E(\F_p) \to E(\F_p)$ is an automorphism because $|E(\F_p)|$ is odd, and observes that clearing denominators in $N_\ell^r - \lambda N_\ell^{r-1} D_\ell \equiv R_S \pmod{T_S}$ leaves $\deg R_S \le r \ell - 2$, capping $|H_S| - \deg R_S$ at $2$. Part~(3) compares $\frac{r m}{2} + \frac{3}{2} r \sqrt{p} < (r - 2) m \iff (r - 4) m > 3 r \sqrt{p}$. Part~(4) is verified constructively in exact finite-field arithmetic in Table~\ref{tab:ell-irr} and \code{verify\_flagship1\_v2\_revisions.py}.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
-\caption{Audited $D_{\mathrm{Ell,irr}}$ verification across primes $p \in \{101, 257, 509, 1{,}009\}$ (zero Weil violations across $274{,}844$ shifted cosets reproduced live in \code{verify\_crypto\_flagship\_v2.py}, plus $750{,}021$ at $p \in \{101, 241, 541\}$), alongside the live defining-cubic $\psi(X) = X^3 + A X + B$ sublinear attack.}
+\caption{Audited $D_{\mathrm{Ell,irr}}$ verification across primes $p \in \{101, 257, 509, 1{,}009\}$ (zero Weil violations across $274{,}844$ shifted cosets reproduced live in \code{verify\_flagship1\_v2\_revisions.py}, plus $750{,}021$ at $p \in \{101, 241, 541\}$), alongside the live defining-cubic $\psi(X) = X^3 + A X + B$ sublinear attack.}
 \label{tab:ell-irr}
 \scriptsize
 \renewcommand{\arraystretch}{1.10}
@@ -1001,7 +1012,7 @@ Table~\ref{tab:minkowski} confirms Theorem~\ref{thm:minkowski-trace} in exact fi
 
 \begin{table}[htbp]
 \centering
-\caption{Live exact finite-field witnesses of the Shifted Minkowski-Trace Obstruction (Theorem~\ref{thm:minkowski-trace}; verified in \code{verify\_crypto\_flagship\_v2.py}). Even when $\gcd(N, q_0 - 1) = 1$, $\tau_W(r) = 1 - 1/r$ vastly exceeds rate $R$.}
+\caption{Live exact finite-field witnesses of the Shifted Minkowski-Trace Obstruction (Theorem~\ref{thm:minkowski-trace}; verified in \code{verify\_flagship1\_v2\_revisions.py}). Even when $\gcd(N, q_0 - 1) = 1$, $\tau_W(r) = 1 - 1/r$ vastly exceeds rate $R$.}
 \label{tab:minkowski}
 \scriptsize
 \renewcommand{\arraystretch}{1.10}
@@ -1063,7 +1074,7 @@ Let $\K = \F_{2^a}$ and let $W_0 \subset \K$ be an $\ell$-dimensional $\F_2$-sub
 Part~(1) follows immediately from~\cite[Theorem~7.2]{AGG26a} since $V_0 \subset \K^*$ and sparse reduction modulo $L_{W_0}(X) + L_{W_0}(c_0)$ takes $O(k \log N_0)$ operations per coset. For~(2), $L_{U_j} \in \K[X]$ is $\F_2$-linear and commutes with $\Gal(\F/\K)$. If $\beta_i^{(j)} = L_{U_j}(\beta_i) \in \K$, letting $\sigma$ generate $\Gal(\K(\beta_i)/\K)$ gives $L_{U_j}(\sigma(\beta_i) + \beta_i) = 0$, so $u := \sigma(\beta_i) + \beta_i \in U_j \subset \K$. Applying $\sigma$ again gives $\sigma^2(\beta_i) = (\beta_i + u) + u = \beta_i$ in characteristic~$2$, contradicting odd prime degree $p_i \ge 3$. Inter-coset collisions are impossible because $\K_{p_i} \cap \K_{p_{i'}} = \K$, and intra-coset non-conjugacy holds since $\Tr_{\F/\K}(v_1 + v_2) = (v_1 + v_2) \prod_u p_u \neq 0$ (as $2 \nmid \prod_u p_u$).
 \end{proof}
 
-Both Theorem~\ref{thm:mult-coset-fri} (all $4$ rounds on $\K = \F_{17}, H_0 = \mu_8, d_1 = 3, d_2 = 5$, checking exact 3-sparse power independence up to $24, 12, 6, 3$) and Theorem~\ref{thm:add-coset-fri} (all $4$ rounds on $\K = \F_{16}, |V_0| = 8, d_1 = 3, d_2 = 5$) are verified live in \code{verify\_crypto\_flagship\_v2.py}.
+Both Theorem~\ref{thm:mult-coset-fri} (all $4$ rounds on $\K = \F_{17}, H_0 = \mu_8, d_1 = 3, d_2 = 5$, checking exact 3-sparse power independence up to $24, 12, 6, 3$) and Theorem~\ref{thm:add-coset-fri} (all $4$ rounds on $\K = \F_{16}, |V_0| = 8, d_1 = 3, d_2 = 5$) are verified live in \code{verify\_flagship1\_v2\_revisions.py}.
 
 \subsection{Why Unfolded Subspace Designs Cannot Fit Small Production Extensions}
 
@@ -1134,36 +1145,36 @@ Part~(1) is immediate: $\gamma_j^{N_j/2} = -1$ and $N_j/2 = (n_j/2) s$, so $-\ga
 
 For~(2), let $A \subseteq \F[X]_{< k_j}$ be any $r$-dimensional $\F$-subspace ($1 \le r \le s$) with an echelon basis $f_1, \dots, f_r$ of strictly increasing degrees $0 \le d_1 < \dots < d_r < k_j$. Define the $\gamma_j$-Wronskian $W(X) := \det(f_b(\gamma_j^{a-1} X))_{1 \le a, b \le r}$. Its leading term is $X^{d_1 + \dots + d_r}$ times the Vandermonde determinant $\prod_{b < b'}(\gamma_j^{d_{b'}} - \gamma_j^{d_b})$, which is nonzero because $\ord(\gamma_j) = N_j > k_j > d_r$. Thus $W(X) \not\equiv 0$ has $\deg W \le r(k_j - 1) - \binom{r}{2} < r k_j$. At each bundle $B_i^{(j)}$ with $t_i := \dim_{\F} A_i$, adapting the basis so $f_1, \dots, f_{t_i} \in A_i$ makes $t_i$ columns of the matrix vanish at $X = \gamma_j^{i s + m}$ for every shift $0 \le m \le s - r$. By multilinearity of the determinant, $(X - \gamma_j^{i s + m})^{t_i} \mid W(X)$ at all $n_j(s - r + 1)$ distinct points $\gamma_j^{i s + m}$. Hence $(s - r + 1) \sum_{i=1}^{n_j} t_i \le \deg W < r k_j$, giving $\frac{1}{n_j r} \sum t_i < \frac{k_j}{n_j(s - r + 1)} = \frac{s}{s - r + 1} R$.
 
-For~(3), at round $j$, decomposing $f^{(j)}$ on twin bundles $(B_i^{(j)}, B_{i + n_j/2}^{(j)})$ produces $u_0, u_1 \in (\F^s)^{n_{j+1}}$ whose agreement set $S \subseteq [n_{j+1}]$ lifts to $2 |S|$ agreeing bundles out of $n_j = 2 n_{j+1}$ (identical relative bundle distance). By~\cite[Theorem~2.4]{AGG26a}~\cite{CZ25}, $C^{(j+1)}$ is $(\delta(1 + \frac{1}{b_0 - 1}), L)$-list-decodable; by~\cite[Theorem~2.9]{AGG26a}~\cite{GG25}, since $\eta \ge 2/r$ and $\lfloor \eta a_0 / (r + \eta) \rfloor \ge b_0$, $C^{(j+1)}$ is $(1, \delta, a_0, b_0)$-$\F$-line-decodable; and by~\cite[Theorem~2.13]{AGG26a}, $C^{(j+1)}$ has $(1, \delta, (n_{j+1} L + a_0)/|\F|)$-MCA. Composing exact-support MCA across all $\log_2 n$ commit rounds and $q_{\mathrm{qry}}$ queries via Hab\"ock's round-by-round induction~\cite{Hab24} yields~\eqref{eq:folded-fri-err}.
+For~(3), at round $j$, decomposing $f^{(j)}$ on twin bundles $(B_i^{(j)}, B_{i + n_j/2}^{(j)})$ produces $u_0, u_1 \in (\F^s)^{n_{j+1}}$ whose agreement set $S \subseteq [n_{j+1}]$ lifts to $2 |S|$ agreeing bundles out of $n_j = 2 n_{j+1}$ (identical relative bundle distance). By~\cite[Theorem~2.4]{AGG26a}~\cite{CZ25}, $C^{(j+1)}$ is $(\delta(1 + \frac{1}{b_0 - 1}), L)$-list-decodable; by~\cite[Theorem~2.9]{AGG26a}~\cite{GG25}, since $\eta \ge 2/r$ and $\lfloor \eta a_0 / (r + \eta) \rfloor \ge b_0$, $C^{(j+1)}$ is $(1, \delta, a_0, b_0)$-$\F$-line-decodable; and by~\cite[Theorem~2.13]{AGG26a}, $C^{(j+1)}$ has $(1, \delta, (n_{j+1} L + a_0)/|\F|)$-MCA. Composing exact-support MCA across all $\log_2 n$ commit rounds and $q_{\mathrm{qry}}$ queries via Hab\"ock's round-by-round induction~\cite{Hab22} yields~\eqref{eq:folded-fri-err}.
 \end{proof}
 
-Table~\ref{tab:consec-fri} reports exact 128-bit unconditional parameters at $N = 2^{20}$ across \code{KoalaBear.Ext5}, \code{KoalaBear.Ext4}, and \code{Goldilocks.Ext3} (reproduced in \code{verify\_crypto\_flagship\_v2.py}, where live 3-round twin-bundle folding over $\F_{257}$ is also confirmed). On \code{KoalaBear.Ext5} ($R = 1/4$), Consecutive-Power $s$-Folded FRI delivers $135.63$~bits of conservative commit soundness at $\delta = 0.65, s = 256$ (cutting 128-bit queries from $128$ to $85$, $-33.6\%$) and $135.08$~bits at $\delta = 0.70, s = 1024$ ($74$ queries, $-42.2\%$).
+Table~\ref{tab:consec-fri} reports exact parameters at $N = 2^{20}$ across \code{KoalaBear.Ext5}, \code{KoalaBear.Ext4}, and \code{Goldilocks.Ext3} (reproduced in \code{verify\_flagship1\_v2\_revisions.py}, where live 3-round twin-bundle folding over $\F_{257}$ is also confirmed), explicitly separating \emph{commit-phase soundness} from \emph{query-phase} and \emph{overall combined FRI soundness} $-\log_2(\varepsilon_{\mathrm{commit}} + (1 - \delta)^{q_{\mathrm{qry}}})$. On \code{KoalaBear.Ext5} ($R = 1/4$), Consecutive-Power $s$-Folded FRI delivers $135.63$~bits uniform ($137.32$~bits geometric-sum) commit-phase soundness at $\delta = 0.65, s = 256$ ($85$ queries, $-33.6\%$ vs.\ Johnson, $128.74$b query-phase, $\mathbf{128.73}$b overall) and $135.08$~bits uniform ($135.89$b geometric) commit-phase soundness at $\delta = 0.70, s = 1024$ ($74$ queries, $-42.2\%$, $128.54$b query-phase, $\mathbf{128.53}$b overall).
 
 \begin{table}[htbp]
 \centering
-\caption{Concrete 128-bit unconditional Consecutive-Power $s$-Folded FRI parameters at $N = 2^{20}$ (Theorem~\ref{thm:consec-folded-fri}). Commit bits report the conservative $(\log_2 n)(n L + a_0)/|\F|$ bound; combined commit plus query error is strictly below $2^{-128}$ on every row (using $24$-bit per-round grinding on \code{KB-E4}, where the exact geometric sum reaches $106.40 + 24 = 130.40$b).}
+\caption{Concrete unconditional Consecutive-Power $s$-Folded FRI parameters at $N = 2^{20}$ (Theorem~\ref{thm:consec-folded-fri}), explicitly distinguishing \emph{commit-phase} soundness (conservative uniform bound / exact geometric sum $\sum_{j=1}^{\log_2 n}((n/2^j)L + a_0)/|\F|$) from \emph{query-phase} soundness ($-q_{\mathrm{qry}}\log_2(1 - \delta)$) and \emph{overall combined FRI soundness} $-\log_2(\varepsilon_{\mathrm{commit}} + \varepsilon_{\mathrm{query}})$.}
 \label{tab:consec-fri}
 \scriptsize
-\renewcommand{\arraystretch}{1.04}
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}l c c c c r r l@{}}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}l c c c c r@{\hspace{5pt}} r@{\hspace{5pt}} r@{}}
 \toprule
-\textbf{Field ($\log_2|\F|$)} & \textbf{$R$ (J)} & \textbf{$\delta$ ($\varepsilon$)} & \textbf{$s$ ($n$)} & \textbf{$(r, L, b_0, a_0)$} & \textbf{MCA/Rnd} & \textbf{Commit} & \textbf{128b Qry (vs.\ J)} \\
+\textbf{Field (bits)} & \textbf{$R$ (J)} & \textbf{$\delta$ ($\varepsilon$)} & \textbf{$s$ ($n$)} & \textbf{$(r, L, b_0, a_0)$} & \textbf{Commit (U/G)} & \textbf{Qry ($q$, vs.\ J)} & \textbf{Overall} \\
 \midrule
-\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.600$ ($0.15$) & $128$ ($8192$) & $(18, 5, 48, 7783)$ & $139.37$b & $\mathbf{135.67}$b & $\mathbf{97}$ (vs.\ $128$, $-24.2\%$) \\
-\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29, 10, 32, 13424)$ & $139.21$b & $\mathbf{135.63}$b & $\mathbf{85}$ (vs.\ $128$, $-33.6\%$) \\
-\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.700$ ($0.05$) & $1024$ ($1024$) & $(56, 44, 32, 50074)$ & $138.41$b & $\mathbf{135.08}$b & $\mathbf{74}$ (vs.\ $128$, $-42.2\%$) \\
-\code{KB-E5} ($154.94$) & $1/8$ ($0.646$) & $0.775$ ($0.10$) & $256$ ($4096$) & $(23, 12, 32, 8373)$ & $139.13$b & $\mathbf{135.55}$b & $\mathbf{60}$ (vs.\ $86$, $-30.2\%$) \\
-\code{KB-E5} ($154.94$) & $1/8$ ($0.646$) & $0.825$ ($0.05$) & $512$ ($2048$) & $(59, 37, 48, 83267)$ & $137.66$b & $\mathbf{134.20}$b & $\mathbf{51}$ (vs.\ $86$, $-40.7\%$) \\
-\code{KB-E5} ($154.94$) & $1/2$ ($0.293$) & $0.400$ ($0.10$) & $512$ ($2048$) & $(28, 7, 16, 6225)$ & $140.62$b & $\mathbf{137.16}$b & $\mathbf{174}$ (vs.\ $257$, $-32.3\%$) \\
-\code{KB-E4} ($123.95$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29, 10, 32, 13424)$ & $108.22$b & $104.64$b* & $\mathbf{85}$ (vs.\ $128$, $-33.6\%$) \\
-\code{GL-E3} ($192.00$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29, 10, 32, 13424)$ & $176.27$b & $\mathbf{172.68}$b & $\mathbf{85}$ (vs.\ $128$, $-33.6\%$) \\
-\code{GL-E3} ($192.00$) & $1/4$ ($0.500$) & $0.700$ ($0.05$) & $1024$ ($1024$) & $(56, 44, 32, 50074)$ & $175.46$b & $\mathbf{172.14}$b & $\mathbf{74}$ (vs.\ $128$, $-42.2\%$) \\
+\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.600$ ($0.15$) & $128$ ($8192$) & $(18,5,48,7783)$ & $135.67$/$137.83$b & $128.23$b ($97$, $-24.2\%$) & $\mathbf{128.23}$b \\
+\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29,10,32,13424)$ & $135.63$/$137.32$b & $128.74$b ($85$, $-33.6\%$) & $\mathbf{128.73}$b \\
+\code{KB-E5} ($154.94$) & $1/4$ ($0.500$) & $0.700$ ($0.05$) & $1024$ ($1024$) & $(56,44,32,50074)$ & $135.08$/$135.89$b & $128.54$b ($74$, $-42.2\%$) & $\mathbf{128.53}$b \\
+\code{KB-E5} ($154.94$) & $1/8$ ($0.646$) & $0.775$ ($0.10$) & $256$ ($4096$) & $(23,12,32,8373)$ & $135.55$/$137.75$b & $129.12$b ($60$, $-30.2\%$) & $\mathbf{129.12}$b \\
+\code{KB-E5} ($154.94$) & $1/8$ ($0.646$) & $0.825$ ($0.05$) & $512$ ($2048$) & $(59,37,48,83267)$ & $134.20$/$135.02$b & $128.24$b ($51$, $-40.7\%$) & $\mathbf{128.23}$b \\
+\code{KB-E5} ($154.94$) & $1/2$ ($0.293$) & $0.400$ ($0.10$) & $512$ ($2048$) & $(28,7,16,6225)$ & $137.16$/$138.61$b & $128.23$b ($174$, $-32.3\%$) & $\mathbf{128.23}$b \\
+\code{KB-E4} ($123.95$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29,10,32,13424)$ & $128.64$/$130.33$b* & $128.74$b ($85$, $-33.6\%$) & $\mathbf{128.33}$b* \\
+\code{GL-E3} ($192.00$) & $1/4$ ($0.500$) & $0.650$ ($0.10$) & $256$ ($4096$) & $(29,10,32,13424)$ & $172.68$/$174.38$b & $128.74$b ($85$, $-33.6\%$) & $\mathbf{128.74}$b \\
+\code{GL-E3} ($192.00$) & $1/4$ ($0.500$) & $0.700$ ($0.05$) & $1024$ ($1024$) & $(56,44,32,50074)$ & $172.14$/$172.94$b & $128.54$b ($74$, $-42.2\%$) & $\mathbf{128.54}$b \\
 \bottomrule
 \end{tabular}
 
 \smallskip
-{\footnotesize *Adding $24$-bit per-round proof-of-work grinding on \code{KB-E4} boosts conservative commit soundness from $104.64$b to $\mathbf{128.64}$b (and tight geometric-sum commit soundness to $130.40$b), yielding combined commit plus query error $< 2^{-128}$.}
+{\footnotesize *Without PoW, \code{KB-E4} has $104.64$b uniform ($106.33$b geometric) commit soundness. Adding $24$-bit per-round PoW grinding raises commit soundness to $128.64$b uniform ($130.33$b geometric); combining the exact geometric commit error with $85$ queries yields $\mathbf{128.33}$b overall FRI soundness ($< 2^{-128}$), whereas using the looser uniform commit bound gives $127.69$b overall unless one adds $1$ query ($q = 86 \implies 128.14$b overall). On all other rows, uniform and geometric overall figures agree within $0.02$~bits.}
 \end{table}
 
 \vspace{-0.35em}
@@ -1173,7 +1184,7 @@ Table~\ref{tab:consec-fri} reports exact 128-bit unconditional parameters at $N 
 Tracing a concrete $N = 2^{20}, R = 1/4, s = 256$ execution on \code{KoalaBear.Ext5} illustrates both the algebraic elegance and the physical bandwidth cost of Consecutive-Power $s$-Folded FRI:
 \begin{itemize}[leftmargin=1.5em, itemsep=0.8pt, topsep=1.5pt, parsep=0pt]
   \item \emph{Zero-overhead prover FFT layout:} The prover evaluates $f \in \F_{p^5}[X]_{< 2^{18}}$ on $H = \langle \omega \rangle$ ($|H| = 2^{20}$) using a standard radix-$2$ NTT in natural generator order $(\omega^0, \omega^1, \dots, \omega^{N-1})$, then slices the output array contiguously into $n = 4{,}096$ leaves of $256$ elements each ($B_i^{(0)}$). Because $-1 = \omega^{N/2}$, twin bundles $(B_i^{(0)}, B_{i + 2048}^{(0)})$ sit exactly half an array apart, matching standard FRI memory access patterns.
-  \item \emph{Tight vs.\ conservative commit budget:} Over the $12$ commit rounds ($n_j = 4{,}096 \to 2{,}048 \to \dots \to 2$, finishing at a single bundle $n_{12} = 1$ with $k_{12} = 64$ sent in the clear), the conservative uniform bound $12 \cdot (4{,}096 \cdot 10 + 13{,}424)/p^5$ yields $135.63$~bits, while the exact geometric sum $\sum_{j=1}^{12}((4{,}096/2^j) \cdot 10 + 13{,}424)/p^5 = (4{,}095 \cdot 10 + 12 \cdot 13{,}424)/p^5$ tightens commit soundness further to $137.40$~bits (and $106.40 + 24 = 130.40$~bits on \code{KB-E4}).
+  \item \emph{Commit-phase vs.\ overall soundness budget:} Over the $12$ commit rounds ($n_j = 4{,}096 \to 2{,}048 \to \dots \to 2$, finishing at a single bundle $n_{12} = 1$ with $k_{12} = 64$ sent in the clear), the conservative uniform commit bound $12 \cdot (4{,}096 \cdot 10 + 13{,}424)/p^5$ yields $135.63$~bits, while the exact geometric sum $\sum_{j=1}^{12}((4{,}096/2^j) \cdot 10 + 13{,}424)/p^5 = (4{,}095 \cdot 10 + 12 \cdot 13{,}424)/p^5$ tightens commit-phase soundness to $137.32$~bits (and $106.33 + 24 = 130.33$~bits on \code{KB-E4}). Because $85$ bundle queries contribute $(0.35)^{85} = 2^{-128.74}$ query-phase error, the \emph{overall} combined FRI soundness is $128.73$~bits on \code{KB-E5} ($128.33$~bits on \code{KB-E4} under the geometric sum; $128.74$~bits on \code{GL-E3}), matching the $128$-bit target cleanly.
   \item \emph{The $\sim 5$~KiB bundle-opening trade-off:} Query soundness drops from $128$ queries to $85$ ($-33.6\%$) and Merkle tree height drops from $20$ to $12$, yet each queried bundle opens $s = 256$ elements of $\F_{p^5}$ ($256 \times 20\text{ B} = 5{,}120\text{ B} = 5.0$~KiB per bundle per round). Naive all-round $s$-bundle opening therefore enlarges raw leaf payloads relative to standard FRI. Confining aggressive folding strictly to Round~$0$ over a $2$-byte base field, then folding lightly ($s_1 = 8$) over $\F_{2^{192}}$, solves that exact bottleneck in Part~III.
 \end{itemize}
 
@@ -1182,7 +1193,7 @@ Tracing a concrete $N = 2^{20}, R = 1/4, s = 256$ execution on \code{KoalaBear.E
 \label{sec:laptop-mca-bridge}
 % =============================================================================
 
-Part~I established concrete beyond-Johnson MCA on deterministic prime subgroups up to order~$3$, while Sections~\ref{sec:fft-sd-fri} and~\ref{sec:consec-folded-fri} proved why explicit subfield subspace designs~\cite{AGG26a} force astronomical extension degrees ($\log_2 m \ge 1{,}328.77$). A natural question bridges Parts~I and~II to the broader coding theory of~\cite{AGL24,AGG26a}: \emph{if one abandons deterministic FFT subgroups in favor of a uniformly random public-coin evaluation set $E \in \binom{\F_q}{n}$, how small can $\log_2 q$ be for $128$-bit unconditional capacity MCA?}
+Part~I established concrete beyond-Johnson MCA on deterministic prime subgroups up to order~$3$, while Sections~\ref{sec:fft-sd-fri} and~\ref{sec:consec-folded-fri} proved why explicit subfield subspace designs~\cite{AGG26a} force astronomical extension degrees ($\log_2 m \ge 1{,}328.77$). A natural question bridges Parts~I and~II to the broader coding theory of~\cite{BGM23,GZ23,AGL24,AGG26a}: \emph{if one abandons deterministic FFT subgroups in favor of a uniformly random public-coin evaluation set $E \in \binom{\F_q}{n}$, how small can $\log_2 q$ be for $128$-bit unconditional capacity MCA?}
 
 \mechanism{Working over a subfield $\K \subsetneq \F_q$ imposes an unconditional grid-isoperimetric lower bound $r = 2^{\Omega(R(1 - R)/\varepsilon)}$ on the subspace-design order (Theorem~2.2 of~\cite{CompTheory26}). Working \emph{directly over $\F_q$} with a uniform random domain $E \in \binom{\F_q}{n}$ eliminates the subfield entirely: the $\ell$-degree curve zero-syzygy space $Z(\boldsymbol{\beta}) \subset \F_q^{s_0}$ has dimension $d_Z = s_0 - (\ell + 1)$, an extremal semistable subspace $W^* \le Z(\boldsymbol{\beta})$ satisfies a bihomogeneous B\'ezout splitting-tree count over $\F_q$ with zero subfield blowup, and a tilted Chernoff bound over the $s_0$ curve evaluations brings $128$-bit capacity MCA all the way down to $166.58$ to $239.94$~bits.}
 
@@ -1205,7 +1216,7 @@ Table~\ref{tab:laptop-mca-bridge} reports the exact audited field widths certifi
 
 \begin{table}[htbp]
 \centering
-\caption{Audited existential laptop-field capacity RS MCA bridge highlights (Theorem~\ref{thm:laptop-mca-bridge}, matching Theorem~2.3 of~\cite{CompTheory26} verbatim; uniform random $E \in \binom{\F_q}{n}$, simultaneous failure $\le 2^{-100}$, $B_{\mathrm{fail}} = 101$; independently verified in \code{verify\_crypto\_flagship\_v2.py}). Note the explicit scope: random domains only, not structured FFT subgroups.}
+\caption{Audited existential laptop-field capacity RS MCA bridge highlights (Theorem~\ref{thm:laptop-mca-bridge}, matching Theorem~2.3 of~\cite{CompTheory26} verbatim; uniform random $E \in \binom{\F_q}{n}$, simultaneous failure $\le 2^{-100}$, $B_{\mathrm{fail}} = 101$; independently verified in \code{verify\_flagship1\_v2\_revisions.py}). Note the explicit scope: random domains only, not structured FFT subgroups.}
 \label{tab:laptop-mca-bridge}
 \scriptsize
 \renewcommand{\arraystretch}{1.10}
@@ -1244,7 +1255,7 @@ $n = 2^{20}, \ell = 2$ & $(0.500, 0.150)$ & $0.350 > 0.293$ & $18$ & $\mathbf{23
 
 In WHIR~\cite{ACFY25}, Round~$0$ commits to base-field evaluations folded aggressively by $s_0 \in \{64, 128\}$, while Rounds $\ge 1$ commit to rate-halved extension-field evaluations folded lightly by $s_1 \in \{4, 8, 16\}$. Shrinking the base field from $4$~bytes (\code{KoalaBear} or $\F_{2^{32}}$) to $2$~bytes ($\F_{2^{16}}$) immediately cuts Round-$0$ leaf bytes and prover hashing roughly in half. The catch is domain size: $\F_{2^{16}}$ has only $2^{16}$ elements, whereas large zkVM circuits require $N = 2^{20}, 2^{24}$, or $2^{28}$.
 
-Three obstacles block naive binary AG-WHIR designs: (1)~STIR-style single-point quotienting breaks on genus-$g$ curves because single points are not principal divisors; (2)~folding a Hermitian curve over $\F_{2^{16}}$ runs out of $\F_{2^{16}}$-rational points in Round~$1$; and (3)~Garcia-Stichtenoth towers over $\F_{2^8}$ ($g/N = 1/15$) violate~\cite[Theorem~4.1]{LXYZ26}'s $m \ge 2g - 1$ hypothesis in later WHIR rounds, while punctured towers over $\F_{2^{16}}$ lose exact power-of-two domains and $\frac{1}{2} N \log_2 N$ FFTs. Theorems~\ref{thm:tensor-whir} to~\ref{thm:tower-t28} solve all three obstacles completely.
+Three obstacles block naive binary AG-WHIR designs: (1)~STIR-style~\cite{ACFY24} single-point quotienting breaks on genus-$g$ curves because single points are not principal divisors; (2)~folding a Hermitian curve over $\F_{2^{16}}$ runs out of $\F_{2^{16}}$-rational points in Round~$1$; and (3)~Garcia-Stichtenoth towers over $\F_{2^8}$ ($g/N = 1/15$) violate~\cite[Theorem~4.1]{LXYZ26}'s $m \ge 2g - 1$ hypothesis in later WHIR rounds, while punctured towers over $\F_{2^{16}}$ lose exact power-of-two domains and $\frac{1}{2} N \log_2 N$ FFTs. Theorems~\ref{thm:tensor-whir} to~\ref{thm:tower-t28} solve all three obstacles completely.
 
 \subsection{Artin-Schreier Subspace-Flag Tensor Subcodes and Zero-Quotienting WHIR}
 
@@ -1464,7 +1475,7 @@ Every entry in Figure~\ref{fig:whir-crossover} and Table~\ref{tab:whir-leaderboa
 
 \begin{table}[htbp]
 \centering
-\caption{Complete fair 128-bit unconditional WHIR leaderboard across $N \in \{2^{20}, 2^{24}, 2^{28}\}$ (exact~\cite[Theorem~4.1]{LXYZ26} + Subcode-MCA $+\ell L_J$ + OOD/SC/Shift, exact intermediate genera, unrestricted $s_0$, all over $\F_{2^{192}}$ except \code{KoalaBear} $\F_{p^6}$; reproduced in \code{verify\_crypto\_flagship\_v2.py}).}
+\caption{Complete fair 128-bit unconditional WHIR leaderboard across $N \in \{2^{20}, 2^{24}, 2^{28}\}$ (exact~\cite[Theorem~4.1]{LXYZ26} + Subcode-MCA $+\ell L_J$ + OOD/SC/Shift, exact intermediate genera, unrestricted $s_0$, all over $\F_{2^{192}}$ except \code{KoalaBear} $\F_{p^6}$; reproduced in \code{verify\_flagship1\_v2\_revisions.py}).}
 \label{tab:whir-leaderboard}
 \scriptsize
 \renewcommand{\arraystretch}{1.12}
@@ -1502,7 +1513,7 @@ $2^{28}, R_0{=}1/8$ & \code{KoalaBear} RS-WHIR ($\F_{p^6}$) & N/A & \emph{Infeas
 {\footnotesize *All proof sizes in KiB. At $2^{20}, R_0 = 1/16$ with $20$-bit PoW: Interleaved $\F_{2^{16}}$ RS hits $\mathbf{44.69}$~KiB ($22.44 + 20.12$~KiB, $101$ queries), Sub-Hermitian AG-WHIR hits $45.12$~KiB ($22.69 + 20.31$~KiB, $102$ queries), Packed $\F_{2^{24}}$ hits $51.38$~KiB, and Fair Binius/\code{KoalaBear} hit $54.88$~KiB. At $2^{20}, R_0 = 1/8$, $0$-bit PoW uses optimal $s_0/s_1 = 128/4$ for Interleaved RS and AG-WHIR.}
 \end{table}
 
-\takeaway{Three clean engineering lessons follow from Table~\ref{tab:whir-leaderboard}: (1)~at $N = 2^{20}$, do \emph{not} pay any algebraic-geometry complexity: plain Interleaved $\F_{2^{16}}$ RS-WHIR already clears $< 50$~KiB unconditionally ($46.19$~KiB at $16\text{b}$ PoW; $44.69$~KiB at $20\text{b}$ PoW) with $20\%$ fewer FFT operations than AG; (2)~at $N = 2^{24}$, Sub-Hermitian $\cH_{256}$ AG-WHIR ($107.23$~KiB) beats every fair baseline ($-4.0\%$ vs.\ Packed $\F_{2^{24}}$, $-8.0\%$ vs.\ Binius $\F_{2^{32}}$, $-8.4\%$ vs.\ \code{KoalaBear}, $-11.4\%$ vs.\ Interleaved $\F_{2^{16}}$ RS) while cutting Round-$0$ prover hashing $1.66\times$ below $4$-byte baselines; and (3)~at $N = 2^{28}$, our 3-variable tower $\cT_{28}$ ($155.94$~KiB) beats Packed $\F_{2^{24}}$ by $-4.6\%$ ($1.40\times$ less hashing) and Fair Binius $\F_{2^{32}}$ by $-9.6\%$ ($2.40\times$ less hashing), without even needing a $224$-bit extension field!}
+\takeaway{Three clean engineering lessons follow from Table~\ref{tab:whir-leaderboard}: (1)~at $N = 2^{20}$ ($K = 2^{16}$ at $R_0 = 1/16$, $128$~KiB), do \emph{not} pay any algebraic-geometry complexity: plain Interleaved $\F_{2^{16}}$ RS-WHIR already clears $< 50$~KiB unconditionally ($46.19$~KiB at $16\text{b}$ PoW; $44.69$~KiB at $20\text{b}$ PoW) with $20\%$ fewer FFT operations than AG; (2)~at $N = 2^{24}$ ($K = 2^{21}$ symbols, $4$~MiB in $\F_{2^{16}}$), Sub-Hermitian $\cH_{256}$ AG-WHIR ($107.23$~KiB) beats every equal-domain baseline ($-4.0\%$ vs.\ Packed $\F_{2^{24}}$, $-8.0\%$ vs.\ Binius $\F_{2^{32}}$~\cite{DP24}, $-8.4\%$ vs.\ \code{KoalaBear}, $-11.4\%$ vs.\ Interleaved $\F_{2^{16}}$ RS) while cutting Round-$0$ prover hashing $1.66\times$ below $4$-byte baselines; and (3)~at $N = 2^{28}$ ($K = 2^{25}$ symbols, $64$~MiB in $\F_{2^{16}}$), our 3-variable tower $\cT_{28}$ ($155.94$~KiB) beats Packed $\F_{2^{24}}$ by $-4.6\%$ ($1.40\times$ less hashing) and Fair Binius $\F_{2^{32}}$ by $-9.6\%$ ($2.40\times$ less hashing), without needing a $224$-bit extension field. Note carefully the symbol-count versus byte-payload distinction: Table~\ref{tab:whir-leaderboard} matches evaluation domain $N$ and symbol count $M = R_0 N$ across fields; if Binius-32 instead packs two $16$-bit symbols into each $32$-bit element to match equal message bytes ($N = 2^{23}$ for $4$~MiB; $N = 2^{27}$ for $64$~MiB), its worst-case proof sizes drop to $106.75$ and $153.52$~KiB (within $0.5$ to $2.4$~KiB of $\cH_{256}$ and $\cT_{28}$), while Part~III's live GPU benchmarks measure native $2$-byte versus $4$-byte execution at matched $N$. For comparison with prime-field beyond-Johnson multilinear PCSs, \code{Sift}~\cite{JXYZZ26} reports $135.90$~KiB at $100$-bit security over Goldilocks ($m = 24$, $R_0 = 1/2$, $78.10$~s on $32$ CPU threads). Equal-message-size AG-WHIR scaling at $K = 2^{24}$ ($32$~MiB) and $K = 2^{28}$ ($512$~MiB) is evaluated directly in Sections~\ref{sec:strict-on-limits} and~\ref{sec:pq-frontier}.}
 
 % =============================================================================
 \section{Live Apple-Silicon CPU and Streaming Metal-GPU Proving on Unified Memory}
@@ -1673,7 +1684,7 @@ $2^{28}, \frac{1}{8}$ & \code{KoalaBear} ($\F_{p^6}$) & \multicolumn{7}{c}{\emph
 \label{sec:strict-on-limits}
 % =============================================================================
 
-Part~III proves that $O(N \log N)$ Sub-Hermitian AG-WHIR hits $71.14$~ms and $155.94$~KiB at $2^{28}$. A natural systems question immediately arises: \emph{can a strict-$O(N)$ linear-time-encodable code (such as Blaze, Brakedown, or Repeat-Accumulate-Accumulate) undercut AG-WHIR in proof size while eliminating the $\log N$ FFT factor?} We answer this question completely through three results: an exact $\Omega(N \log N)$ gate wall for canonical layered rate-preserving butterflies, a repaired evaluation-constrained Universal Johnson MCA theorem breaking the KTZ26 \code{PG(3,2)} threshold over $20$-byte $\F_{2^{160}}$, and an exact $90.10 / 135.38 / 181.07$~KiB polylogarithmic floor proving that strict-$O(N)$ schemes cannot beat AG-WHIR at $2^{20}$ to $2^{28}$ without surrendering polylogarithmic verification.
+Part~III proves that $O(N \log N)$ Sub-Hermitian AG-WHIR hits $71.14$~ms and $155.94$~KiB worst-case ($149.51$~KiB serialized) at $N = 2^{28}$ ($K = 2^{25}$ message symbols, $64$~MiB). A natural systems question immediately arises: \emph{can a strict-$O(N)$ linear-time-encodable code (such as Blaze, Brakedown, or Repeat-Accumulate-Accumulate) undercut AG-WHIR in proof size at equal message sizes while eliminating the $\log N$ FFT factor?} We answer this question within the canonical butterfly and two-level Merkle-committed interleaved architectures through three results: an exact $\Omega(N \log N)$ gate wall for canonical layered rate-preserving butterflies, a repaired evaluation-constrained Universal Johnson MCA theorem breaking the KTZ26~\cite{KTZ26} \code{PG(3,2)} threshold over $20$-byte $\F_{2^{160}}$, and a fully proved three-tier architectural floor (Proposition~\ref{prop:strict-on-floor}) compared against AG-WHIR at strictly equal message sizes $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$.
 
 \subsection{The Canonical Layered Butterfly \texorpdfstring{$\Omega(N \log N)$}{Omega(N log N)} Wall}
 
@@ -1688,7 +1699,7 @@ Let $C_0 \subseteq \F^{n_0}$ have relative minimum distance $\Delta_0 = d_0 / n_
 \end{equation}
 In particular, maintaining constant relative distance $\Delta(C_r) \ge \Delta^* > 0$ over full depth $r = \Theta(\log N)$ forces $G_{\mathrm{add}} \ge \frac{\Delta^* - \Delta_0 2^{-r}}{1 - 2^{-r}} r N = \Omega(N \log N)$. Moreover:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.2pt, topsep=2pt]
-  \item \emph{Exact tightness:} Inequality~\eqref{eq:butterfly-wall} is tight to $0.00000$ on $50\%$ coordinate-concentrated butterflies, and holds across arbitrary irregular mixes of invertible $2 \times 2$ gates ($5/5$ adversarial topologies verified in \code{verify\_crypto\_flagship\_v2.py}).
+  \item \emph{Exact tightness:} Inequality~\eqref{eq:butterfly-wall} is tight to $0.00000$ on $50\%$ coordinate-concentrated butterflies, and holds across arbitrary irregular mixes of invertible $2 \times 2$ gates ($5/5$ adversarial topologies verified in \code{verify\_flagship1\_v2\_revisions.py}).
   \item \emph{Shared-addition $b$-to-$1$ collapse:} Replacing $2 \times 2$ gates by dense $b \times b$ shared-addition matrices $A_b = J_b + \mathrm{diag}(\alpha)$ (costing only $(2b - 1)/b < 2$ additions per coordinate per layer) evades the single-branch bound ($\wt(V_s)/N = \Delta_0$), yet the two-branch difference $e_0 - e_1$ cancels the shared sum $J_b$ identically at every layer, collapsing relative distance exponentially to $(2/b)^r$.
   \item \emph{Explicit scope boundaries:} Theorem~\ref{thm:butterfly-wall} bounds the \emph{canonical layered rate-preserving butterfly circuit}. It does \emph{not} claim an $\Omega(N \log N)$ lower bound for arbitrary non-butterfly linear circuits (Valiant's~1977 open problem~\cite{Val77}), nor for rate-shrinking strict subcodes $C_r \subsetneq B_r(C_0^{2^r})$ (such as outer-coded tensor products $C_{\mathrm{out}} \otimes C_0$, where single-branch vectors $V_s$ leave the code).
 \end{enumerate}
@@ -1723,117 +1734,173 @@ where $n_{\mathrm{eff}} = n$ for halving butterflies and $n_{\mathrm{eff}} = k n
 By the Johnson bound, every single-step folded word has at most $L_J$ codewords within distance $\theta$. Any bad event not explained by a single correlated list codeword corresponds either to a collinear pair or a non-collinear triple of list codewords agreeing with the commitment's $t$-point evaluation claim on a random subspace of codimension $b \in \{1, \dots, k\}$. Because the evaluation polynomial has degree $\le \mu$ in each variable, Schwartz-Zippel bounds the single-draw probability of a fixed bad triple by $(\mu/|\F|)^t$ (count $\le \binom{L_J}{3} \le L_J^3 / 6$) and a bad pair by $(\mu/|\F|)^t$ (count $\le L_J^2/2$). Applying Markov's inequality iteratively over $b$ coordinates takes the exact $1/b$-th root on \emph{both} $X_b$ and $Y_b$ (crucially avoiding the omitted-$1/b$-root flaw on $Y_b$), and union-bounding across all $k + 1$ challenges, $n_{\mathrm{eff}}/|\F|$ support shifts, $(t - 1) L_J / |\F|$ batching, and $\binom{L_J}{2}(\mu/|\F|)^t$ OOD collisions yields~\eqref{eq:thm-a2-err}.
 \end{proof}
 
-\subsection{The Strict-\texorpdfstring{$O(N)$}{O(N)} Polylog Floor, Repaired \code{ListBlaze}, and Deterministic \code{RS-ListLigero}}
+\subsection{Scoped Two-Level Strict-\texorpdfstring{$O(N)$}{O(N)} Floors, Equal-Message Comparisons, Repaired \code{ListBlaze}, and \code{RS-ListLigero}}
 
-Theorem~\ref{thm:constrained-mca} lets us calculate both the \emph{absolute physical floor} of any strict-$O(N)$ polylogarithmic-verifier PCS and the exact repaired wire sizes of concrete linear-time and $O(\sqrt{N})$-verifier competitors.
+Theorem~\ref{thm:constrained-mca} lets us derive both a proved multi-tier architectural floor for two-level Merkle-committed interleaved PCSs and an apples-to-apples, strictly equal-message-size comparison against AG-WHIR across all five canonical message sizes $K = N_{\mathrm{msg}} \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ ($2$-byte $\F_{2^{16}}$ symbols: $128$~KiB, $4$~MiB, $32$~MiB, $64$~MiB, and $512$~MiB).
 
-\mechanism{Why can no strict-$O(N)$ interleaved protocol with polylogarithmic verification undercut AG-WHIR at $2^{24}$ or $2^{28}$? Choosing $m$ interleaved rows splits total proof bytes across two opposing costs: increasing $m$ inflates each outer column opening linearly in $m$, whereas shrinking $m$ widens each folded row ($k = N_{\mathrm{msg}}/m$) and inflates the inner Level-$1$ WHIR encoding-verification proof of length $S_{\mathrm{enc}}$. Minimizing the resulting convex U-curve over $m$ hits an irreducible floor of $90.10 / 135.38 / 181.07$~KiB even for an impossible-capacity oracle, while random \code{D-RAA} codes suffer two-stage weight-$1$ pair cancellations that defeat $2^{-128}$ finite-$N$ certification across every laptop block length.}
+\mechanism{Arrange a message of $K$ base symbols of width $b_{\mathrm{base}}$ into an $m \times k$ matrix ($m k = K$), encode each row by a linear code $C_0$ of rate $R_0 = k / n_0$, and commit to the $n_0$ columns in a binary Merkle tree of $H$-byte digests. Choosing $m$ creates an exact convex trade-off between two opposing costs: raising $m$ inflates each Level-$0$ column opening linearly as $q_e m b_{\mathrm{base}}$, whereas lowering $m$ widens the folded row $k = K/m$ and enlarges either the direct folded-row payload ($k b_{\mathrm{ext}}$, giving an unconditional $\Omega(\sqrt{K})$ AM-GM floor) or the Level-$1$ Merkle-IOPP proof verifying an encoding circuit of size $S_{\mathrm{enc}} \ge c_{\mathrm{enc}} k$. Minimizing over all unrestricted power-of-two $m \in [1, K/64]$ yields exact architecture-scoped lower bounds without overclaiming against non-interleaved or non-Merkle proof systems.}
 
-\begin{proposition}[Strict-$O(N)$ Polylog Physical Floor and \code{D-RAA} Finite-$N$ Uncertification]
+\begin{proposition}[Scoped Two-Level Interleaved PCS Floors and \code{D-RAA} Finite-$N$ Uncertification]
 \label{prop:strict-on-floor}
-Consider any strict-$O(N)$ interleaved PCS over $2$-byte $\F_{2^{16}}$ base symbols and $24$-byte $\F_{2^{192}}$ challenges with a polylogarithmic Level-$1$ WHIR proof verifying the length-$S_{\mathrm{enc}}$ encoding circuit of a single folded row of width $k = N_{\mathrm{msg}}/m$:
-\begin{enumerate}[leftmargin=1.5em, itemsep=1.2pt, topsep=2pt]
-  \item \emph{Impossible-capacity polylog floor:} Even granting an impossible-capacity oracle at $\theta = 0.9375$ ($R_0 = 1/16$) and minimal Level-$1$ witness $S_{\mathrm{enc}} = 8 k$, optimizing over all $m \in [32, 2048]$ imposes a hard proof-size floor of $\mathbf{100.83 / 152.16 / 203.82}$~KiB (Track~A, $0$b PoW) and $\mathbf{90.10 / 135.38 / 181.07}$~KiB (Track~B, $16$b PoW) at $N_{\mathrm{msg}} = 2^{20}, 2^{24}, 2^{28}$.
-  \item \emph{Finite-$N$ uncertification of random \code{D-RAA} (and refutation of the \code{KoalaBear} collapse myth):} For Diagonal Repeat-Accumulate-Accumulate (\code{D-RAA}) over $\F_{2^8}$ at $R = 1/8$ and claimed distance $\Delta = 0.77$, an exact two-stage weight-$1$ pair-cancellation lower bound proves that the probability of a low-weight codeword is at least $2^{-60.4}$ at $k_0 = 1{,}024$, $2^{-72.4}$ at $k_0 = 16{,}384$, and $2^{-84.4}$ at $k_0 = 262{,}144$, failing $2^{-128}$ certification across every practical block length. Consequently, all \code{D-RAA} rows in Table~\ref{tab:strict-on-leaderboard} are explicitly tagged \textbf{ASYMPTOTIC / UNCERTIFIED-DISTANCE}. Conversely, earlier first-moment IOWE calculations claiming that native \code{KoalaBear} \code{D-RAA} collapses to $\Delta \approx 0.10$ are a pure expectation-divergence artifact: live $300$-trial Information-Set Decoding at $n = 64, k = 16$ measures $\Delta = 47/64 = 0.7344$ identically on both $\F_{2^8}$ and \code{KoalaBear} ($48/64$ in our $120$-trial check).
+Let $\Pi = (\mathrm{L0}, \mathrm{L1})$ be any two-level interleaved Merkle-committed PCS encoding $K = m k$ base symbols ($m, k$ powers of two, $1 \le m \le K/64$) of byte-width $b_{\mathrm{base}} = 2$ ($\F_{2^{16}}$) over $b_{\mathrm{ext}} = 24$-byte challenges ($\F_{2^{192}}$) with $H = 32$-byte binary Merkle trees and query-phase soundness $\lambda_{\mathrm{qry}} \in \{131, 115\}$ bits (Track~A $0$b PoW; Track~B $16$b PoW). Suppose Level-$0$ encodes each row by a linear code of rate $R_0 = k/n_0$ queried at $q_0 \ge \lceil \lambda_{\mathrm{qry}} / (-\log_2(1 - \theta_0)) \rceil$ uniform random columns ($\theta_0 \le 1 - R_0$), producing expected distinct column openings $q_e = n_0(1 - (1 - 1/n_0)^{q_0})$ and expected deduplicated Merkle siblings $E_{\mathrm{sib}}(n_0, q_0) = \sum_{\ell=1}^{\lceil \log_2 n_0 \rceil} 2^\ell \bigl((1 - 2^{-\ell})^{q_0} - \mathbf{1}_{\ell > 1}(1 - 2^{-\ell+1})^{q_0}\bigr)$ (or worst-case deduplicated count $H_{\mathrm{dedup}}(\log_2 n_0, q_0)$). Then:
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.3pt, topsep=2pt]
+  \item \emph{Direct-verifier unconditional $\Omega(\sqrt{K})$ AM-GM floor (zero Level-$1$ IOPP):} If the verifier receives the folded row directly ($k b_{\mathrm{ext}}$ bytes, as in \code{Ligero}/\code{ListLigero}/\code{Brakedown}), writing $E_{\mathrm{sib}} := E_{\mathrm{sib}}(n_0, q_0)$ gives
+  \begin{equation}
+    \label{eq:direct-amgm}
+    \mathrm{Size}_{\mathrm{direct}}(K) \;\ge\; \min_{m \ge 1}\!\left(q_e m b_{\mathrm{base}} + \frac{K}{m} b_{\mathrm{ext}} + E_{\mathrm{sib}} H\right) \;\ge\; 2\sqrt{q_e b_{\mathrm{base}} b_{\mathrm{ext}} K} + E_{\mathrm{sib}} H \;=\; \Omega(\sqrt{K}).
+  \end{equation}
+  \item \emph{Three-tier floor for two-level Merkle-IOPP architectures ($S_{\mathrm{enc}} \ge \max(2^{12}, 8k)$):} Suppose Level-$1$ verifies an encoding-circuit witness of length $S_{\mathrm{enc}} = \max(2^{12}, 8 k)$ over $\F_{2^{192}}$ using binary Merkle trees ($H = 32$). Minimizing over \emph{all} unrestricted power-of-two $m \in [1, K/64]$ at equal message sizes $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ ($16$b PoW, expected Merkle) establishes three progressively tighter architectural floors:
+  \begin{enumerate}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
+    \item \emph{Any Merkle-IOPP Level-$1$ (Round-$0$ only, all later Level-$1$ rounds free):} Even granting full Singleton capacity $\theta_0 = 1 - R_0$ ($R_0 = 1/16$) at Level-$0$, full capacity $\theta_1 = 1 - R_1$ ($R_1 \in \{1/2, \dots, 1/32\}$) and arbitrary folding arity $a_1 = 2^j$ in Level-$1$ Round~$0$, and setting all Level-$1$ rounds $\ge 1$ and sumcheck messages to $0$~bytes forces at least $\mathbf{20.43}$, $\mathbf{28.55}$, $\mathbf{33.43}$, $\mathbf{35.05}$, and $\mathbf{39.93}$~KiB.
+    \item \emph{Full-capacity-oracle Level-$1$ WHIR:} Granting an unproved capacity oracle ($\theta_i = 1 - R_i$) at every round of both Level-$0$ ($R_0 = 1/16$) and Level-$1$ WHIR forces at least $\mathbf{37.16}$, $\mathbf{66.22}$, $\mathbf{84.46}$, $\mathbf{89.44}$, and $\mathbf{109.10}$~KiB.
+    \item \emph{Concrete Johnson-sound Level-$1$ WHIR:} Pairing an impossible-capacity Level-$0$ oracle ($\theta_0 = 1 - R_0$) with proved Johnson-regime Level-$1$ RS-WHIR forces, at $R_0 = 1/16$ ($\theta_0 = 0.9375$), $\mathbf{54.88}$, $\mathbf{104.59}$, $\mathbf{135.38}$, $\mathbf{146.03}$, and $\mathbf{181.07}$~KiB expected Merkle ($\mathbf{58.43}$, $\mathbf{109.09}$, $\mathbf{140.74}$, $\mathbf{152.17}$, and $\mathbf{187.89}$~KiB worst-case; $0$b PoW expected: $61.22$, $117.33$, $152.16$, $164.08$, and $203.82$~KiB), and at rate-matched $R_0 = 1/8$ ($\theta_0 = 0.875$), $\mathbf{57.89}$, $\mathbf{110.86}$, $\mathbf{144.30}$, $\mathbf{152.91}$, and $\mathbf{189.73}$~KiB expected ($\mathbf{61.68}$, $\mathbf{116.45}$, $\mathbf{150.67}$, $\mathbf{159.27}$, and $\mathbf{196.77}$~KiB worst-case; $0$b PoW expected: $64.43$, $124.09$, $161.81$, $171.48$, and $213.22$~KiB). (At $K = 2^{20}$, the $R_0 = 1/16$ and $R_0 = 1/8$ $16$b expected floors are $90.10$ and $96.55$~KiB.)
+  \end{enumerate}
+  \emph{Scope boundary:} Parts~(2a) to~(2c) bound the specified two-level Merkle-committed interleaved PCS class ($b_{\mathrm{base}} = 2, b_{\mathrm{ext}} = 24, H = 32, S_{\mathrm{enc}} \ge 8k$); they do \emph{not} constitute universal lower bounds over all conceivable proof systems (such as non-interleaved linear-time IOPs, non-Merkle Level-$1$ proofs, or smaller-digest parameterizations).
+  \item \emph{Finite-$N$ uncertification of random \code{D-RAA} (and refutation of the \code{KoalaBear} collapse myth):} For Diagonal Repeat-Accumulate-Accumulate (\code{D-RAA}) over $\F_{2^8}$ at $R = 1/8$ and claimed distance $\Delta = 0.77$, an exact two-stage weight-$1$ pair-cancellation lower bound proves that the probability of a low-weight codeword is at least $2^{-60.4}$ at $k_0 = 1{,}024$, $2^{-72.4}$ at $k_0 = 16{,}384$, and $2^{-84.4}$ at $k_0 = 262{,}144$, failing $2^{-128}$ certification across every practical block length. Consequently, all \code{D-RAA} rows in Table~\ref{tab:strict-on-leaderboard} are explicitly tagged \textbf{ASYMPTOTIC / UNCERTIFIED}. Conversely, earlier first-moment IOWE calculations claiming that native \code{KoalaBear} \code{D-RAA} collapses to $\Delta \approx 0.10$ are an expectation-divergence artifact: live Information-Set Decoding at $n = 64, k = 16$ measures $\Delta = 48/64 = 0.7500$ ($47/64$ in $300$-trial sweeps) on both $\F_{2^8}$ and \code{KoalaBear}.
 \end{enumerate}
 \end{proposition}
 
+\begin{proof}
+For the Merkle identity, an internal node $v$ at depth $\ell \in \{1, \dots, h\}$ ($h = \lceil \log_2 n_0 \rceil$) appears in the deduplicated authentication set $\mathrm{Auth}(Q)$ of $q_0$ i.i.d.\ uniform queries $Q$ if and only if $v$'s subtree contains $0$ queries while its parent's subtree contains at least $1$ query; these events have exact probability $(1 - 2^{-\ell})^{q_0} - \mathbf{1}_{\ell > 1}(1 - 2^{-\ell+1})^{q_0}$. Linearity of expectation over all $2^\ell$ nodes at depth $\ell$ yields $E_{\mathrm{sib}}(n_0, q_0)$ identically, while any non-colliding query set at level $d_0 = \lceil \log_2 q_0 \rceil$ uses $H_{\mathrm{dedup}}(h, q_0) = q_0(h - d_0) + (2^{d_0} - q_0)$ siblings. Rejecting a $\theta_0$-far word with error $\le 2^{-\lambda_{\mathrm{qry}}}$ forces $(1 - \theta_0)^{q_0} \le 2^{-\lambda_{\mathrm{qry}}}$, hence $q_0 \ge \lceil \lambda_{\mathrm{qry}} / (-\log_2(1 - \theta_0)) \rceil$.
+
+Part~(1) then applies AM-GM directly to $q_e m b_{\mathrm{base}} + (K/m) b_{\mathrm{ext}} \ge 2\sqrt{q_e b_{\mathrm{base}} b_{\mathrm{ext}} K}$. For Part~(2), every choice of $m = 2^j \in [1, K/64]$ pays Level-$0$ root ($H$), column openings ($q_e m b_{\mathrm{base}}$), and Merkle siblings ($E_{\mathrm{sib}}(n_0, q_0) H$), plus Level-$1$ proof bytes on $S_{\mathrm{enc}} = \max(2^{12}, 8 K/m)$. For~(2a), any Merkle-committed Level-$1$ IOPP at rate $R_1$ and arity $a_1$ must commit to $n_1 = S_{\mathrm{enc}}/R_1$ symbols ($n_1/a_1$ leaves) and open $q_1 \ge \lceil \lambda_{\mathrm{qry}} / (-\log_2 R_1) \rceil$ leaves even at full capacity $\theta_1 = 1 - R_1$ with all rounds $\ge 1$ free; minimizing over all $m = 2^j \in [1, K/64]$, $R_1$, and $a_1$ yields the exact values of~(2a). Replacing the Round-$0$-only term by multi-round capacity-oracle WHIR or Johnson-regime WHIR (plus the $3\lceil \log_2 S_{\mathrm{enc}}\rceil b_{\mathrm{ext}}$ sumcheck messages) and sweeping every unrestricted $m = 2^j \in [1, K/64]$ (verified in \code{verify\_flagship1\_v2\_revisions.py}, where the unrestricted minimum always falls inside $m \in \{128, 256, 512\}$) proves~(2b) and~(2c). For Part~(3), a weight-$1$ input to an $r = 8$ \code{D-RAA} encoder replicates $8$ nonzero entries; choosing any span $L_1$ in which $4$ pairs cancel across the first accumulator and the resulting weight-$\le L_1$ vector lands inside the last $d = \lfloor 0.77 n_0 \rfloor$ coordinates of the second permutation occurs with probability at least $k_0 \binom{L_1 - 1}{3}\binom{n_0 - L_1 + 1}{4} \binom{n_0}{8}^{-1} 255^{-4} \binom{d}{L_1}\binom{n_0}{L_1}^{-1}$ (union-bounded over $k_0$ disjoint weight-$1$ inputs), evaluating to $> 2^{-60.4}, 2^{-72.4}, 2^{-84.4}$ across the three block lengths.
+\end{proof}
+
+\paragraph{Strict equal-message-size comparison against AG-WHIR (Table~\ref{tab:strict-on-leaderboard}).}
+Crucially, evaluating AG-WHIR at domain size $N = 2^{24}$ or $2^{28}$ with initial rate $R_0 = 1/8$ encodes $K = 2^{21}$ ($4$~MiB) or $K = 2^{25}$ ($64$~MiB) message symbols, \emph{not} $2^{24}$ or $2^{28}$ message symbols. To guarantee a strictly apples-to-apples comparison, Table~\ref{tab:strict-on-leaderboard} matches \emph{every} protocol at identical message sizes across all five scales $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ (and reports both expected and worst-case Merkle figures). To cover $K = 2^{24}$ ($32$~MiB) and $K = 2^{28}$ ($512$~MiB) directly with AG-WHIR over $\F_{2^{16}}$, we use three zero-new-theory instantiations of Theorem~\ref{thm:tower-t28}:
+\begin{itemize}[leftmargin=1.5em, itemsep=1.0pt, topsep=1.5pt, parsep=0pt]
+  \item \emph{$K = 2^{24}$ ($32$~MiB) at $R_0 = 1/8$:} the $1$-step $y_2$-quotient curve $\cT_{27}$ of $\cT_{28}$ ($N = 2^{27}$ $\F_{2^{16}}$-rational points, exact genus $g(1) = 492{,}288$), reaching $\mathbf{139.06}$~KiB expected ($\mathbf{145.77}$~KiB worst-case, $16$b PoW);
+  \item \emph{$K = 2^{24}$ ($32$~MiB) at $R_0 = 1/16$:} our already-benchmarked tower $\cT_{28}$ ($N = 2^{28}$, $g = 1{,}017{,}600$) run at initial rate $R_0 = 1/16$, reaching $\mathbf{121.82}$~KiB expected ($\mathbf{127.36}$~KiB worst-case); and
+  \item \emph{$K = 2^{28}$ ($512$~MiB) at $R_0 = 1/8$:} $8$-row interleaved $\cT_{28}$ ($N = 8 \cdot 2^{28} = 2^{31}$ evaluations, folding the $8$ rows plus all $4$ steps of $y_2$ in Round~$0$ with $s_0 = 128$ down to $\cH_{256}$ over $U_{17} \subset \F_{2^{96}}$ in Round~$1$), reaching $\mathbf{187.45}$~KiB expected ($\mathbf{194.94}$~KiB worst-case).
+\end{itemize}
+
 \begin{table}[htbp]
 \centering
-\caption{Strict-$O(N)$ polylog floor, repaired fair \code{ListBlaze} ($S_{\mathrm{enc}} = 2 n_0$, Theorem~\ref{thm:constrained-mca}), and deterministic MDS \code{RS-ListLigero} ($O(\sqrt{N})$ verify $\approx 0.05$~ms, $\F_{2^{160}}$) across $128$-bit Track~A ($0$b PoW) and Track~B ($16$b PoW). All rows verified in \code{verify\_crypto\_flagship\_v2.py}.}
+\caption{Strictly equal-message-size comparison ($K = N_{\mathrm{msg}}$ in $2$-byte $\F_{2^{16}}$ symbols, $16$-bit PoW, $128$-bit soundness) across all five canonical message sizes: scoped two-level strict-$O(N)$ floors (Proposition~\ref{prop:strict-on-floor}), repaired fair \code{ListBlaze} ($S_{\mathrm{enc}} = 2 n_0$, Theorem~\ref{thm:constrained-mca}), unique-decoding \code{Blaze-RAA} ($\theta = \Delta/3 = 0.26$), deterministic MDS \code{RS-ListLigero}, and equal-message AG-WHIR. Entries report Expected (Worst-Case) Merkle KiB where both are computed; all entries verified in \code{verify\_flagship1\_v2\_revisions.py}.}
 \label{tab:strict-on-leaderboard}
 \scriptsize
-\renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} l c c c >{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} r r r r r@{\hspace{6pt}} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Protocol Architecture} & \textbf{Prover / Verify} & \textbf{Scale} & \textbf{Track~A (0b)} & \textbf{Track~B (16b)} & \textbf{Distance Certification} \\
+\textbf{Protocol ($16$b PoW, Exp / [WC])} & \textbf{$2^{16}$ ($128$K)} & \textbf{$2^{21}$ ($4$M)} & \textbf{$2^{24}$ ($32$M)} & \textbf{$2^{25}$ ($64$M)} & \textbf{$2^{28}$ ($512$M)} & \textbf{Certification / Scope} \\
 \midrule
-\textbf{Impossible-Capacity Floor} ($\theta{=}0.9375, S{=}8k$) & Strict-$O(N)$ / Polylog & $2^{20}/2^{24}/2^{28}$ & $\mathbf{100.8 / 152.2 / 203.8}$ & $\mathbf{90.10 / 135.38 / 181.07}$ & Absolute lower bound (oracle) \\
-Repaired Fair \code{ListBlaze} ($\F_{2^{16}}, R{=}1/8, \Delta{=}0.78$) & Strict-$O(N)$ / Polylog & $2^{20}/2^{24}/2^{28}$ & $156.9 / 218.3 / 284.6$ & $\mathbf{140.4 / 194.8 / 253.1}$ & \textbf{ASYMPTOTIC /}\newline\textbf{UNCERTIFIED} (\code{D-RAA}) \\
-Baseline \code{Blaze-RAA}~\cite{Blaze24} & Strict-$O(N)$ / Polylog & $2^{20}/2^{24}/2^{28}$ & $348.0 / 485.1 / 628.7$ & $304.7 / 421.8 / 543.9$ & \textbf{ASYMPTOTIC /}\newline\textbf{UNCERTIFIED} (\code{D-RAA}) \\
+Prop.~\ref{prop:strict-on-floor}(2a): L1 R0-Only Floor & $20.43$ & $28.55$ & $33.43$ & $35.05$ & $39.93$ & Any Merkle-IOPP L1 (rnds ${\ge}1$ free) \\
+Prop.~\ref{prop:strict-on-floor}(2b): Cap.-Oracle WHIR & $37.16$ & $66.22$ & $84.46$ & $89.44$ & $109.10$ & Unproved capacity L1 WHIR \\
+Prop.~\ref{prop:strict-on-floor}(2c): Floor ($R_0{=}1/16$) & $54.88$ \tiny{($58.4$)} & $104.59$ \tiny{($109.1$)} & $135.38$ \tiny{($140.7$)} & $146.03$ \tiny{($152.2$)} & $181.07$ \tiny{($187.9$)} & Oracle L0 ($1/16$) + J-WHIR L1 \\
+\textbf{Prop.~\ref{prop:strict-on-floor}(2c): Floor ($R_0{=}1/8$)} & $57.89$ \tiny{($61.7$)} & $110.86$ \tiny{($116.5$)} & $144.30$ \tiny{($150.7$)} & $152.91$ \tiny{($159.3$)} & $189.73$ \tiny{($196.8$)} & Rate-matched L0 ($1/8$) + J-WHIR \\
 \midrule
-\textbf{\code{RS-ListLigero}} ($R_0{=}1/16$, $\F_{2^{160}}$) & $O(N \log N)$ / $O(\sqrt{N})$ & $N_{\mathrm{code}}{=}2^{20}$ & $40.90$~KiB & $\mathbf{37.73}$~KiB & \textbf{CERTIFIED DET.\ MDS} \\
-\textbf{\code{RS-ListLigero}} ($R_0{=}1/8$, $\F_{2^{160}}$) & $O(N \log N)$ / $O(\sqrt{N})$ & $N_{\mathrm{code}}{=}2^{20}$ & $59.40$~KiB & $\mathbf{55.18}$~KiB & \textbf{CERTIFIED DET.\ MDS} \\
+\textbf{Fair \code{ListBlaze}} ($R_0{=}1/8, \Delta{=}0.78$) & $93.69$ \tiny{($100.2$)} & $154.12$ \tiny{($161.5$)} & $194.78$ \tiny{($202.9$)} & $211.40$ \tiny{($218.7$)} & $253.07$ \tiny{($261.2$)} & \textbf{ASYMP./UNCERT.} (\code{D-RAA}) \\
+UD \code{Blaze-RAA}~\cite{Blaze24} ($R_0{=}1/8, \theta{=}0.26$) & $126.18$ & $218.91$ & $273.12$ & $292.59$ & $348.36$ & \textbf{ASYMP./UNCERT.} (\code{D-RAA}) \\
+\textbf{\code{RS-ListLigero}} ($R_0{=}1/16, O(\sqrt{K})$) & $\mathbf{37.73}$* & $157.53$ & $414.34$ & $576.17$ & $1{,}595.1$ & \textbf{CERT.\ DET.\ MDS} (AM-GM) \\
 \midrule
-\emph{Ref.: AG-WHIR $\cH_{256} / \cT_{28}$} & $O(N \log N)$ / Polylog & $2^{24} / 2^{28}$ & $120.20 / 174.59$ & $\mathbf{107.23 / 155.94}$ & \textbf{CERTIFIED DET.\ AG} \\
+\textbf{Ref.: AG-WHIR} ($R_0{=}1/8$; $1/16$@$2^{16}$) & $\mathbf{43.82}$ \tiny{($46.6$)} & $\mathbf{101.53}$ \tiny{($107.2$)} & $\mathbf{139.06}$ \tiny{($145.8$)} & $\mathbf{149.23}$ \tiny{($155.9$)} & $\mathbf{187.45}$ \tiny{($194.9$)} & \textbf{CERT.\ DET.\ AG} ($\cC_{20}/\cH_{256}/\cT_{27}/\cT_{28}/8{\times}\cT_{28}$) \\
+\emph{Ref.: AG-WHIR $\cT_{28}$ ($R_0{=}1/16$)} & N/A & N/A & $\mathbf{121.82}$ \tiny{($127.4$)} & N/A & N/A & \textbf{CERT.\ DET.\ AG} ($R_0{=}1/16$ match) \\
 \bottomrule
 \end{tabularx}
+
+\smallskip
+{\footnotesize *At $K = 2^{17}$ ($N_{\mathrm{code}} = 2^{20}, R_0 = 1/8$), \code{RS-ListLigero} is $55.18$~KiB ($16$b) / $59.40$~KiB ($0$b). Track~A ($0$b PoW) expected figures for $R_0 = 1/8$ Floor: $64.43 / 124.09 / 161.81 / 171.48 / 213.22$~KiB; for Fair \code{ListBlaze}: $104.13 / 172.37 / 218.28 / 237.42 / 284.56$~KiB.}
 \end{table}
 
-\takeaway{Part~IV settles the linear-time debate cleanly. Even granting an unachievable capacity oracle, strict-$O(N)$ polylog protocols cannot go below $135.38$~KiB ($2^{24}$) and $181.07$~KiB ($2^{28}$), leaving them strictly larger than our live Metal-GPU AG-WHIR ($107.23$ and $155.94$~KiB) while relying on uncertified random-code distances. Conversely, trading polylogarithmic verification for $O(\sqrt{N})$ ($\approx 0.05$~ms) verification at $N_{\mathrm{code}} = 2^{20}$ lets Theorem~\ref{thm:constrained-mca} power deterministic MDS \code{RS-ListLigero} down to $\mathbf{37.73}$~KiB ($R_0 = 1/16, 16$b PoW), beating every polylog hash PCS at $2^{20}$.}
+\takeaway{Evaluating every scheme at strictly equal message size and equal rate makes the architectural trade-off sharper and completely transparent. At matched rate $R_0 = 1/8$ (and identical Merkle accounting), certified deterministic AG-WHIR ($\mathbf{101.53}$, $\mathbf{139.06}$, $\mathbf{149.23}$, and $\mathbf{187.45}$~KiB expected at $K = 2^{21}, 2^{24}, 2^{25}, 2^{28}$) beats both the rate-$1/8$ impossible-capacity Blaze-WHIR floor ($110.86$, $144.30$, $152.91$, and $189.73$~KiB) and concrete repaired fair \code{ListBlaze} ($154.12$, $194.78$, $211.40$, and $253.07$~KiB, $35\%$ to $52\%$ larger while relying on uncertified \code{D-RAA} distance). At matched rate $R_0 = 1/16$, AG-WHIR ($\cC_{20}$: $43.82$~KiB at $2^{16}$; $\cT_{28}$: $121.82$~KiB at $2^{24}$) likewise beats the $R_0 = 1/16$ oracle floor ($54.88$ and $135.38$~KiB) by $11$ to $14$~KiB. Only across mismatched rates does the $R_0 = 1/16$ oracle floor ($146.03$~KiB at $2^{25}$; $181.07$~KiB at $2^{28}$) sit $3.2$ to $6.4$~KiB below rate-$1/8$ AG-WHIR, and Proposition~\ref{prop:strict-on-floor}(2a) and~(2b) explicitly mark the headroom that would remain if a future protocol replaced Johnson-WHIR Level-$1$ with a capacity-achieving or non-Merkle inner proof. Finally, trading polylogarithmic verification for $O(\sqrt{K})$ ($\approx 0.05$~ms) verification at $K = 2^{16}$ lets \code{RS-ListLigero} reach $\mathbf{37.73}$~KiB before scaling as $\Omega(\sqrt{K})$ by~\eqref{eq:direct-amgm}.}
 
 \FloatBarrier
 
 % =============================================================================
-\partbanner{Part V}{The Complete 128-Bit Post-Quantum Laptop Proof-Size Frontier}
+\partbanner{Part V}{Audited 128-Bit Post-Quantum Lattice, Syndrome, and DV Proof-Size Trade-Offs}
 % =============================================================================
 
 % =============================================================================
-\section{Post-Quantum Lattices, Non-Lattice Impossibility, and the Designated-Verifier Trade-Off}
+\section{Post-Quantum Lattices, Linear-Syndrome Impossibility, and the Designated-Verifier Trade-Off}
 \label{sec:pq-frontier}
 % =============================================================================
 
-Pure hash-based SNARKs (Parts~I to~IV) hit $37.73$ to $46.19$~KiB at $2^{20}$, $107.23$~KiB at $2^{24}$, and $155.94$~KiB at $2^{28}$ under minimal random-oracle assumptions. Can structured post-quantum assumptions push $128$-bit laptop proofs below $50$~KiB at $2^{24}$ and $2^{28}$? We map the entire post-quantum design space under uniform Quantum-128 security (BKZ blocksize $\beta \ge 484$, Chen-Nguyen root-Hermite factor $\delta_0(484) = 1.00348364$, alongside Classical-128 $\beta \ge 439$), auditing every algebraic shortcut, proving hard impossibility theorems for every non-lattice compression family, and reporting live Apple M5~Pro C11/NEON benchmarks.
+Pure hash-based SNARKs (Parts~I to~IV) reach $37.73$ to $46.62$~KiB at $K = 2^{16}$ ($128$~KiB), $101.53$ to $107.23$~KiB at $K = 2^{21}$ ($4$~MiB), $121.82$ to $145.77$~KiB at $K = 2^{24}$ ($32$~MiB), $149.23$ to $155.94$~KiB at $K = 2^{25}$ ($64$~MiB), and $187.45$ to $194.94$~KiB at $K = 2^{28}$ ($512$~MiB) under minimal random-oracle assumptions. Can structured post-quantum assumptions push $128$-bit laptop proofs below $50$~KiB at large message sizes? Here we audit four concrete post-quantum families under uniform Quantum-128 security (BKZ blocksize $\beta \ge 484$, Chen-Nguyen root-Hermite factor $\delta_0(484) = 1.00348364$, alongside Classical-128 $\beta \ge 439$): (i)~transparent Module-SIS Greyhound/LaBRADOR-family constructions~\cite{NS24,BS23} (backed by live Apple M5~Pro C11/NEON benchmarks); (ii)~linear syndrome commitments in the rank and Hamming/LPN metrics; (iii)~audited direct \code{VOLEitH}, $k$-SIS, and Rate-$1$ Ring-GSW FHE BARG parameterizations; and (iv)~designated-verifier \code{LUNA+}~\cite{LUNAplus26} versus standard-MSIS DV~\cite{Ahm25}. All conclusions in Part~V are strictly scoped to these audited architectures and assumptions; they do \emph{not} purport to bound untested future paradigms (such as non-LaBRADOR $\ell_\infty$ lattice foldings or prime-field beyond-Johnson PCSs like \code{Sift}~\cite{JXYZZ26}).
 
 \subsection{The Q-128 MSIS Wire Law, Binary-Tower Obstruction, Octic Sphere Proof, and Three Protocol Walls}
 
-\mechanism{Why do transparent lattice proofs stall near $44$ to $57$~KiB instead of dropping to $10$~KiB? Every Module-SIS commitment must conceal a short vector of extraction norm $B_{\mathrm{ext}}$ against BKZ-$484$, forcing its uncompressed wire size to grow quadratically as $> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits. Worse, inside $\ell_2$-LaBRADOR~\cite{BS23}, three tempting compression shortcuts break soundness catastrophically: splitting a \code{Power2Round} truncation remainder $r_0$ across multiple base-$b$ limbs enables a $0$-ms exact mod-$q$ forgery (because $\ell_2$-LaBRADOR checks only a global Euclidean norm, never per-limb $\ell_\infty$ bounds); rounding inner-product Gram entries $g_{ij}$ destroys the random mod-$q$ quadratic verification check; and $2$-transcript cross-multiplication inflates final commitment rounding slack by $122\times$ to $820\times$.}
+\mechanism{Why do transparent Greyhound/LaBRADOR lattice proofs settle near $44$ to $57$~KiB instead of dropping to $10$~KiB? Every untruncated Module-SIS commitment must conceal a short vector of extraction norm $B_{\mathrm{ext}}$ against BKZ-$484$, forcing its uncompressed wire size to grow quadratically as $> 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits. Worse, inside $\ell_2$-LaBRADOR~\cite{BS23}, three tempting compression shortcuts break soundness catastrophically: splitting a \code{Power2Round} truncation remainder $r_0$ across multiple base-$b$ limbs enables a $0$-ms exact mod-$q$ forgery (because $\ell_2$-LaBRADOR checks only a global Euclidean norm, never per-limb $\ell_\infty$ bounds); rounding inner-product Gram entries $g_{ij}$ destroys the random mod-$q$ quadratic verification check; and $2$-transcript cross-multiplication inflates final commitment rounding slack by $122\times$ to $820\times$.}
 
 \begin{theorem}[Q-128 MSIS Commitment Law, Binary-Tower Wall, Octic Rescue, and $\ell_2$-LaBRADOR Rules]
 \label{thm:msis-wire-law}
 Over cyclotomic rings $R_q = \Z_q[X]/(\Phi_m(X))$ under standard Quantum-128 Module-SIS ($\beta \ge 484$, $\delta_0(484) = 1.00348364$):
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.3pt, topsep=2pt]
-  \item \emph{Untruncated vs.\ standalone \code{Power2Round} wire law:} Optimizing BKZ-$484$ over lattice sub-dimension forces every untruncated Ajtai commitment to occupy strictly more than $\frac{1}{4 \log_2 \delta_0(484)} (\log_2 B_{\mathrm{ext}})^2 \approx 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits ($2.43$ to $4.77$~KiB per commitment for $\log_2 B_{\mathrm{ext}} \in [20, 28]$). Standalone \code{Power2Round} HNF-MSIS truncation compresses a single commitment to $1.09$~KiB at $\log_2 B_{\mathrm{ext}} = 26$ ($\kappa = 10, d = 128, q = 28$b, $d_{\mathrm{drop}} = 21$, $\beta \ge 484$, non-degenerate $q_{\mathrm{hi}}/\sqrt{D} \ge 1.5$).
-  \item \emph{Binary-tower ramification and Quadratic-Reciprocity obstruction:} Because $X^{64} + 1 \equiv (X + 1)^{64} \pmod 2$ ramifies totally over $\F_2$, carry-free embedding of binary-tower elements into power-of-two cyclotomics is algebraically impossible; moreover, by Quadratic Reciprocity, $16 \mid \varphi(p^k) \implies p \equiv 1 \pmod 8 \implies (2/p) = +1$, so $2$ is never inert in any prime-power cyclotomic of degree divisible by $16$. Embedding $\F_{2^{16}}$ natively therefore requires non-power-of-two cyclotomics such as LaBinius ($\Phi_{243}, d = 162$, reaching $75.9$ to $85.3$~KiB at Q-128).
+  \item \emph{Untruncated vs.\ standalone \code{Power2Round} wire law:} Optimizing BKZ-$484$ over lattice sub-dimension forces every untruncated Ajtai commitment to occupy strictly more than $\frac{1}{4 \log_2 \delta_0(484)} (\log_2 B_{\mathrm{ext}})^2 \approx 49.83 (\log_2 B_{\mathrm{ext}})^2$~bits ($2.43$ to $4.77$~KiB per commitment for $\log_2 B_{\mathrm{ext}} \in [20, 28]$), independently of ring degree $d$, rank $\kappa$, and modulus $q$. Standalone \code{Power2Round} HNF-MSIS truncation compresses a single commitment to $1.09$~KiB at $\log_2 B_{\mathrm{ext}} = 26$ ($\kappa = 10, d = 128, q = 28$b, $d_{\mathrm{drop}} = 21$, $\beta \ge 484$, non-degenerate $q_{\mathrm{hi}}/\sqrt{D} \ge 1.5$).
+  \item \emph{Binary-tower ramification and Quadratic-Reciprocity obstruction:} Because $X^{2^r} + 1 \equiv (X + 1)^{2^r} \pmod 2$ ramifies totally over $\F_2$, carry-free embedding of binary-tower elements into power-of-two cyclotomics is algebraically impossible; moreover, by Quadratic Reciprocity, $16 \mid \varphi(p^k) \implies p \equiv 1 \pmod 8 \implies (2/p) = +1$, so $2$ is never inert in any prime-power cyclotomic of degree divisible by $16$. Embedding binary fields natively with $2$ inert therefore requires non-power-of-two cyclotomics such as \code{LaBinius} ($\Phi_{243}, d = 162$, where $\ord_{243}(2) = 162$ yields $R/2R \cong \F_{2^{162}}$, reaching $75.9$ to $85.3$~KiB at Q-128; native $\F_{2^{16}}$ subfields further require a composite conductor $m$ with $16 \mid \ord_m(2)$).
   \item \emph{Octic prime $q = 268{,}435{,}313$ Fincke-Pohst sphere rescue:} Over $R_q = \Z_q[X]/(X^{64} + 1)$ with the single $28$-bit prime $q = 268{,}435{,}313 \equiv 17 \pmod{32}$, all $8$ octic factors $X^8 - \omega_j$ are Rabin-irreducible over $\F_q$. Although the theoretical Lyubashevsky-Seiler~\cite{LS18} bound fails marginally ($q^{1/8}/\sqrt{8} = 3.99999973 < 4$), exact \code{Fraction}-arithmetic LLL plus exhaustive Fincke-Pohst sphere enumeration on the $8$-dimensional ideal lattice $\langle q, Y - \omega_0 \rangle$ proves $\mathbf{0}$ nonzero zero-divisors inside $\|v\|_2^2 \le 128$ ($\lambda_1 = 13.601$, shortest $\ell_\infty$ zero-divisor $= 7 > 4$), certifying exact challenge-difference invertibility; alternatively, the smallest $29$-bit prime $q_{29} = 268{,}435{,}537 \equiv 17 \pmod{32}$ passes theoretically ($q_{29}^{1/8}/\sqrt{8} = 4.00000015 > 4$).
   \item \emph{Three hard $\ell_2$-LaBRADOR protocol rules:} Inside $\ell_2$-LaBRADOR: (a)~every \code{Power2Round} remainder $r_0$ must stay a \emph{single undecomposed limb} ($k_{\mathrm{rem}} = 1$, Beullens-Seiler~\cite[Sec.~6.2]{BS23}); splitting $r_0$ into $k_{\mathrm{rem}} = 3$ base-$49$ limbs at $q_u = 2^{20}$ breaks binding in $0$~ms via a live $640/640$ exact mod-$q_u$ collision of Euclidean norm $3{,}083.7 < 3{,}800$; (b)~inner-product Gram polynomials $g_{ij}$ must stay exact mod~$q$ (exploiting lossless diagonal conjugate symmetry $g_{ii}[32] = 0$, $32$ independent coefficients), as $10$-bit rounding destroys the random linear combination check with probability $1 - 2^{-28}$; and (c)~truncating final commitments $t_L$ must pay the exact $2$-transcript cross-multiplication error multiplier ($4 \cdot 2 T_{\mathrm{op}} \cdot 1.3 \sqrt{r} \|c\|_2 / \sqrt{12} = 819.5\times$ for tight $\ell_2$ checking at $r = 4$, or $13{,}673\times$ for $\ell_\infty$ checking).
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}
+For~(1), in the standard Chen-Nguyen BKZ-$\beta$ model, the shortest vector found over sub-dimension $m$ of an $n_{\mathrm{sis}}$-row, modulus-$q$ $q$-ary lattice has log-length $\min(\log_2 q,\; m \log_2 \delta_0 + (n_{\mathrm{sis}} \log_2 q)/m)$. Minimizing over real $m > 0$ at $m^* = \sqrt{n_{\mathrm{sis}} \log_2 q / \log_2 \delta_0}$ gives $2\sqrt{n_{\mathrm{sis}} \log_2 q \cdot \log_2 \delta_0}$. Requiring this to exceed $\log_2 B_{\mathrm{ext}}$ and squaring yields the commitment bit-length bound $W = n_{\mathrm{sis}} \log_2 q > (\log_2 B_{\mathrm{ext}})^2 / (4 \log_2 \delta_0(\beta)) \approx 49.83 (\log_2 B_{\mathrm{ext}})^2$ for $\beta = 484$. For~(2), $(2) = (1 + \zeta_{2^{r+1}})^{2^r}$ is totally ramified in $\Z[\zeta_{2^{r+1}}]$, so any ring homomorphism $\Z[\zeta_{2^{r+1}}]/(2) \to \F_{2^{16}}$ kills the nilpotent ideal $(1 + \zeta_{2^{r+1}})$ and factors through $\F_2$; for odd prime-power conductors $p^k$, $16 \mid p^{k-1}(p - 1)$ forces $p \equiv 1 \pmod 8$, whence $(2/p) = (-1)^{(p^2 - 1)/8} = +1$ and $\ord_{p^k}(2) \le \varphi(p^k)/2 < \varphi(p^k)$, so $2$ splits rather than remaining inert (whereas $\ord_{243}(2) = 162 = \varphi(243)$ makes $2$ inert in $\Z[\zeta_{243}]$). Parts~(3) and~(4) are verified constructively by exact Rabin irreducibility, \code{Fraction}-arithmetic LLL + Fincke-Pohst enumeration, and live multi-limb $r_0$ collision witnesses in \code{verify\_flagship1\_v2\_revisions.py}.
+\end{proof}
+
 \subsection{Live M5~Pro C11/NEON Benchmarks and the Repaired Transparent Q-128 Lattice Frontier}
 
-\mechanism{Flat $2$D Greyhound folds an $N$-element witness into a $\sqrt{N} \times \sqrt{N}$ matrix, so verification grows as $O(\sqrt{N})$ ($53.45$~ms at $512$~MiB). Reshaping the witness into a $3$D cube of side $N^{1/3}$ and inserting one intermediate norm-reset decomposition ($\ell_{\mathrm{mid}} = 2$) keeps Euclidean extraction norms bounded across both folding dimensions while cutting $2^{28}$ verification by over $20\times$ (down to $\sim 2.5$~ms) for only $+3.7$~KiB of proof overhead.}
+\mechanism{Flat $2$D Greyhound~\cite{NS24} folds an $N$-element witness into a $\sqrt{N} \times \sqrt{N}$ matrix, so verification grows as $O(\sqrt{N})$ ($53.45$~ms at $512$~MiB). Reshaping the witness into a $3$D cube of side $N^{1/3}$ and inserting one intermediate norm-reset decomposition ($\ell_{\mathrm{mid}} = 2$) keeps Euclidean extraction norms bounded across both folding dimensions while cutting $2^{28}$ verification by over $20\times$ (down to $\sim 2.5$~ms) for only $+3.7$~KiB of proof overhead.}
 
-We measured an end-to-end C11/NEON lattice prover on the same Apple M5~Pro ($18$ threads, $12/12$ standalone verify pass, $72/72$ tamper reject) across five canonical witness scales (\code{C20-msg}: $128$~KiB / $2^{16}$ $\F_{2^{16}}$ symbols; \code{H256-msg}: $4$~MiB / $2^{21}$; \code{Raw-24}: $32$~MiB / $2^{24}$; \code{T28-msg}: $64$~MiB / $2^{25}$; \code{Raw-28}: $512$~MiB / $2^{28}$):
+We measured an end-to-end C11/NEON lattice prover on the same Apple M5~Pro ($18$ threads, $12/12$ standalone verify pass, $72/72$ tamper reject) across five canonical message scales (\code{C20-msg}: $128$~KiB / $K = 2^{16}$ $\F_{2^{16}}$ symbols; \code{H256-msg}: $4$~MiB / $K = 2^{21}$; \code{Raw-24}: $32$~MiB / $K = 2^{24}$; \code{T28-msg}: $64$~MiB / $K = 2^{25}$; \code{Raw-28}: $512$~MiB / $K = 2^{28}$):
 \begin{itemize}[leftmargin=1.5em, itemsep=1.2pt, topsep=2pt]
-  \item \emph{Live M5~Pro C11/NEON Greyhound+LaBRADOR:} \code{H256-msg} ($4$~MiB) proves in $26.98$~ms ($50.91$~KiB Q-128, $53.1$~MiB RSS, $3.27$~ms verify); \code{T28-msg} ($64$~MiB) proves in $\mathbf{194.07}$~ms ($\mathbf{53.72}$~KiB Q-128, $221.3$~MiB RSS, $13.25$~ms verify); and \code{Raw-28} ($512$~MiB) proves in $1{,}205.80$~ms ($58.30$~KiB Q-128, $1{,}062.6$~MiB RSS, $53.45$~ms verify). Four-bit ring packing ($122.75$~ms) outruns $1$-bit packing ($324.97$~ms) by $2.65\times$. Lattice plus AG-code hybrids are strictly dominated: Ajtai-AG proofs cost $71.7$ to $127.0$~KiB, and live \code{SWIFFT-128} Merkle hashing takes $401.23$~ms ($135.6\times$ slower than NEON BLAKE3).
-  \item \emph{Repaired zero-shortcut transparent Q-128 Pareto frontier:} Enforcing all rules of Theorem~\ref{thm:msis-wire-law}(4) (single-limb $r_0$, exact mod-$q$ $g_{ij}$, constant-term aggregation lift polynomials $k_{\mathrm{ct}} = \lceil 128/\log_2 q \rceil$, exact $2$-transcript $t_L$ multipliers, wraparound-free $q > 2(\text{JL}\cdot \beta)^2$, and independent optimal-$(W, m_z)$ HNF-MSIS verification) yields two transparent Q-128 champions (Table~\ref{tab:pq-pareto}):
+  \item \emph{Live M5~Pro C11/NEON Greyhound+LaBRADOR~\cite{NS24,BS23}:} \code{H256-msg} ($4$~MiB) proves in $26.98$~ms ($50.91$~KiB Q-128, $53.1$~MiB RSS, $3.27$~ms verify); \code{T28-msg} ($64$~MiB) proves in $\mathbf{194.07}$~ms ($\mathbf{53.72}$~KiB Q-128, $221.3$~MiB RSS, $13.25$~ms verify); and \code{Raw-28} ($512$~MiB) proves in $1{,}205.80$~ms ($58.30$~KiB Q-128, $1{,}062.6$~MiB RSS, $53.45$~ms verify). Four-bit ring packing ($122.75$~ms) outruns $1$-bit packing ($324.97$~ms) by $2.65\times$. Lattice plus AG-code hybrids are strictly dominated: Ajtai-AG proofs cost $71.7$ to $127.0$~KiB, and live \code{SWIFFT-128} Merkle hashing takes $401.23$~ms ($135.6\times$ slower than NEON BLAKE3).
+  \item \emph{Repaired zero-shortcut transparent Q-128 Greyhound/LaBRADOR frontier:} Enforcing all rules of Theorem~\ref{thm:msis-wire-law}(4) (single-limb $r_0$, exact mod-$q$ $g_{ij}$, constant-term aggregation lift polynomials $k_{\mathrm{ct}} = \lceil 128/\log_2 q \rceil$, exact $2$-transcript $t_L$ multipliers, wraparound-free $q > 2(\text{JL}\cdot \beta)^2$, and independent optimal-$(W, m_z)$ HNF-MSIS verification) yields two transparent Q-128 champions (Table~\ref{tab:pq-pareto}):
   \begin{enumerate}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
-    \item \textbf{\code{2D Greyhound-Trunc}} ($O(\sqrt{N})$ verify): $\mathbf{44.28 / 48.21 / 50.94 / 51.39 / 53.83}$~KiB Q-128 ($42.60$ to $51.48$~KiB C-128) across the five workloads. Notice that at \code{C20-msg} ($N = 2^{20}$), pure-hash AG-WHIR ($44.11$~KiB serialized) and \code{RS-ListLigero} ($37.73$~KiB) still edge out transparent Q-128 lattices!
+    \item \textbf{\code{2D Greyhound-Trunc}} ($O(\sqrt{N})$ verify): $\mathbf{44.28 / 48.21 / 50.94 / 51.39 / 53.83}$~KiB Q-128 ($42.60$ to $51.48$~KiB C-128) across the five workloads. Notice that at \code{C20-msg} ($K = 2^{16}$, $128$~KiB), pure-hash AG-WHIR ($44.11$~KiB serialized) and \code{RS-ListLigero} ($37.73$~KiB) still edge out transparent Q-128 lattices!
     \item \textbf{\code{3D Norm-Reset Cube}} ($\ell_{\mathrm{mid}} = 2$, $O(N^{1/3})$ verify in $\mathbf{0.9}$ to $\mathbf{2.5}$~ms): $\mathbf{45.92}$, $\mathbf{52.76}$, $\mathbf{54.37}$, $\mathbf{55.24}$, and $\mathbf{57.51}$~KiB Q-128 ($44.54$ to $54.32$~KiB C-128), cutting $2^{28}$ verification from $53.45$~ms down to $\sim 2.5$~ms for only $+3.7$~KiB over \code{2D Greyhound-Trunc} (the transparent lattice sweet spot). Extending to a \code{4D Norm-Reset Cube} ($O(N^{1/4})$ verify in $0.9$ to $1.6$~ms; live NEON single-$28$b-prime leaf Ajtai kernel $0.89$, $13.26$, $58.52$, $143.91$, and $982.46$~ms on $18$T) yields $49.10$ to $61.11$~KiB ($49.84$ to $62.27$~KiB under $5\sigma$ non-aborting JL slack $2.45$; $52.09$ to $65.10$~KiB under ultra-strict $4 T_{\mathrm{op}}$ slack).
   \end{enumerate}
 \end{itemize}
 
-\subsection{Non-Lattice Compression Impossibility and the Designated-Verifier \code{LUNA+} Trade-Off}
+\subsection{Linear-Syndrome Non-Lattice Impossibility and the Designated-Verifier \code{LUNA+} Trade-Off}
 
-Can escaping lattices altogether (via rank-metric codes, Hamming/LPN codes, VOLEitH, or FHE) break the $44$ to $57$~KiB transparent wall? Theorem~\ref{thm:non-lattice-impossibility} proves a definitive negative answer across every known non-lattice post-quantum family.
+Can standard linear-syndrome non-lattice commitment families (rank-metric codes, Hamming/LPN codes, direct \code{VOLEitH}, $k$-SIS, or Rate-$1$ Ring-GSW FHE) break the $44$ to $57$~KiB transparent Greyhound/LaBRADOR range? Theorem~\ref{thm:non-lattice-impossibility} proves exact negative walls for each of these specific audited models.
 
-\mechanism{Why do Ajtai lattice commitments compress a $64$~MiB witness into $2$~KiB while rank-metric and Hamming-metric linear commitments expand instead of compressing? In Euclidean space, adding two short vectors grows the $\ell_2$ norm only as $\sqrt{2}$ while the volume of an $n$-ball grows exponentially faster than the dimension of the kernel. In rank metric, fixing a $2w$-dimensional row space or $2w$ nonzero columns turns finding a rank-$\le 2w$ collision into a \emph{linear} system solved in polynomial time by Gaussian elimination unless the commitment has at least $2 w \max(m, n)$ field elements, which strictly exceeds the entropy of the entire rank-$\le w$ matrix! In Hamming metric, Prange's information-set attack forces the syndrome length $r$ to exceed $2 w_{\mathrm{col}}$, causing multiplicative weight blowup under ring folding to outpace witness entropy.}
+\mechanism{Why do Ajtai lattice commitments compress a $64$~MiB witness into $2$~KiB while linear rank-metric and Hamming-metric syndrome commitments expand instead of compressing? In Euclidean space, adding two short vectors grows the $\ell_2$ norm only as $\sqrt{2}$ while the volume of an $n$-ball grows exponentially faster than the dimension of the kernel. In rank metric, fixing a $2w$-dimensional row space or $2w$ nonzero columns turns finding a rank-$\le 2w$ collision into a \emph{linear} system solved in polynomial time by Gaussian elimination unless the commitment has at least $2 w \max(m, n)$ field elements, which strictly exceeds the entropy of the entire rank-$\le w$ matrix by a two-line surjection bound! In Hamming metric, Gaussian elimination on any $r + 1$ columns (Prange's $O(r^3)$ attack) forces syndrome length $r \ge 2 w_{\mathrm{col}}$, causing syndrome size to exceed witness entropy whenever $q \ge e n / w$ and blowing up ring-folding weights.}
 
-\begin{theorem}[Non-Lattice Post-Quantum Compression Impossibility]
+\begin{theorem}[Impossibility for Linear Rank-Metric / Hamming Syndrome Commitments and Audited Non-Lattice Ceilings]
 \label{thm:non-lattice-impossibility}
-No linear compressing post-quantum vector commitment exists in the Rank-Metric or standard Hamming/LPN regimes, and symmetric/FHE alternatives suffer multi-megabyte ceilings:
+Within the linear syndrome-commitment and audited symmetric/FHE models below:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.2pt, topsep=2pt]
-  \item \emph{Rank-Metric (\code{RSD}/\code{LRPC}/\code{MinRank}) zero-compression wall:} Let $H : \F_q^{m \times n} \to \F_q^k$ be any linear commitment to rank-$\le w$ matrices. Preventing polynomial-time Gaussian-elimination collisions supported on a fixed $2w$-dimensional row subspace requires $k \ge 2 w n$, and preventing column-puncturing collisions on $2w$ fixed columns requires $k \ge 2 w m$. Hence $k \ge 2 w \max(m, n)$, which strictly exceeds $\log_q \#\{X \in \F_q^{m \times n} : \rank(X) \le w\} = w(m + n - w) + O(1)$ for \emph{all} $q \ge 2$ and all valid $(m, n, w)$ (verified down to $(2, 2, 1)$ over $\F_2$: $4 > 3.32$, alongside live Gaussian-elimination collision forgeries in \code{verify\_crypto\_flagship\_v2.py}).
-  \item \emph{Hamming-Metric (\code{SD}/\code{QC-MDPC}/\code{LPN}) folding wall:} Prange's attack finds a kernel vector of weight $\le r + 1$ in $O(r^3)$ time, forcing syndrome length $r > 2 w_{\mathrm{col}}$. Over large fields $\F_{2^{128}}$, $r \ge 2 w$ forces $256 w$ commitment bits against at most $w(128 + \log_2(e n/w)) \le 193.4 w$ witness bits (for $n/w \le 2^{64}$, strictly expanding). Over binary cyclic rings of degree $d \in [256, 2048]$, single-shot $128$-bit challenges have weight $w_c \in [16, 30]$, forcing $r > 16 w_c^2 w \ge 4{,}096 w$ ($n > 2^{4096}$). Even using monomial challenges $c = X^k$ ($w_c = 1$) with $t = \lceil 128/\log_2 d \rceil \in [8, 16]$ parallel repetitions lowers the Prange floor only to $b = \log_2(n/w) > 16$ to $32$ while inflating openings $8\times$ to $16\times$, leaving Hamming folding practically dead.
-  \item \emph{Symmetric-key, $k$-SIS, and FHE ceilings:} Direct \code{VOLEitH} scales linearly in witness size ($32$~MiB at $2^{24}$); $k$-SIS requires $\sim 17$~MiB at $2^{20}$; and Rate-$1$ Ring-GSW FHE BARGs require ring degree $d = 32{,}768$ at $q = 512$b ($\beta = 689 \ge 484$; $d = 16{,}384$ fails $\beta < 484$), costing $256.0$~MiB per ciphertext.
+  \item \emph{Rank-Metric (\code{RSD}/\code{LRPC}/\code{MinRank}) exact zero-compression wall:} Let $H : \F_q^{m \times n} \to \F_q^k$ be any $\F_q$-linear commitment to rank-$\le w$ matrices ($q \ge 2$, $m, n \ge 1$, $1 \le w \le \min(m, n)$). Preventing polynomial-time Gaussian-elimination collisions supported on a fixed $2w$-dimensional row subspace or $2w$ fixed columns forces $k \ge 2 w \max(m, n)$. For \emph{every} $(q, m, n, w)$, the witness set satisfies the exact strict inequality
+  \begin{equation}
+    \label{eq:rank-surj}
+    \#\bigl\{X \in \F_q^{m \times n} : \rank(X) \le w\bigr\} \;\le\; q^{w(m + n)} - \bigl(q^{w n} - 1\bigr) \;<\; q^{2 w \max(m, n)} \;\le\; q^k,
+  \end{equation}
+  so no collision-resistant linear rank-metric syndrome commitment can ever compress (verified across all $(q, m, n, w)$ with $q \in \{2, 3, 4, 5, 16\}$ and live Gaussian-elimination collision forgeries in \code{verify\_flagship1\_v2\_revisions.py}).
+  \item \emph{Hamming-Metric (\code{SD}/\code{QC-MDPC}/\code{LPN}) syndrome and folding wall:} For any $\F_q$-linear commitment $H : \F_q^n \to \F_q^r$ to weight-$\le w$ vectors (collision weight $w_{\mathrm{col}} \ge w$), finding a kernel vector of weight $\le r + 1$ by Gaussian elimination on $r + 1$ columns takes $O(r^3)$ field operations, forcing $r \ge 2 w_{\mathrm{col}}$. For every $n \ge w \ge 1$ and $q \ge e n / w$ (including $\F_{2^{128}}$ for all $n/w \le 2^{126.5}$), the exact Chernoff bound gives
+  \begin{equation}
+    \label{eq:hamming-chernoff}
+    \#\bigl\{x \in \F_q^n : \wt_H(x) \le w\bigr\} \;=\; \sum_{j=0}^{w} \binom{n}{j}(q - 1)^j \;<\; \left(\frac{e n (q - 1)}{w}\right)^w \;<\; q^{2 w} \;\le\; q^r,
+  \end{equation}
+  proving strict expansion. Over binary cyclic rings of degree $d \in [256, 2048]$, single-shot $128$-bit challenges require weight $w_c \in [16, 30]$, forcing $r > 16 w_c^2 w \ge 4{,}096 w$ ($n > 2^{4096}$); even monomial challenges $c = X^k$ ($w_c = 1$) with $t = \lceil 128/\log_2 d \rceil \in [8, 16]$ parallel repetitions leave the Prange floor at $\log_2(n/w) > 16$ to $32$ while inflating openings $8\times$ to $16\times$.
+  \item \emph{Audited symmetric-key, $k$-SIS, and FHE ceilings:} Direct \code{VOLEitH} scales linearly in witness size ($32$~MiB at $2^{24}$); $k$-SIS requires $\sim 17$~MiB at $2^{20}$; and Rate-$1$ Ring-GSW FHE BARGs require ring degree $d = 32{,}768$ at $q = 512$b ($\beta = 689 \ge 484$; $d = 16{,}384$ fails $\beta < 484$), costing $256.0$~MiB per ciphertext.
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}
+For~(1), if $k < 2 w n$, restricting $H$ to the $2 w n$-dimensional subspace $\mathcal{M}_U := \{E \in \F_q^{m \times n} : \mathrm{colspace}(E) \subseteq U\}$ for any fixed $2w$-dimensional $U \subseteq \F_q^m$ yields a nontrivial kernel vector $E \in \ker(H) \cap \mathcal{M}_U$ in $O((2wn)^3)$ operations. Factoring $E = A B$ with $\rank(E) = r \le 2w$ and splitting the $r$ rank-$1$ outer products into two groups of sizes $\lceil r/2 \rceil \le w$ and $\lfloor r/2 \rfloor \le w$ gives $E = X - X'$ with $\rank(X), \rank(X') \le w$ and $H(X) = H(X')$. Symmetrically, restricting to $2w$ fixed columns forces $k \ge 2 w m$, hence $k \ge 2 w \max(m, n)$. The multiplication map $\F_q^{m \times w} \times \F_q^{w \times n} \to \{X \in \F_q^{m \times n} : \rank(X) \le w\}$, $(A, B) \mapsto A B$, is surjective and maps all $q^{w n}$ pairs $(0, B)$ to $0$, proving~\eqref{eq:rank-surj}.
+
+For~(2), if $r < 2 w_{\mathrm{col}}$, any $r + 1$ columns of $H$ admit a nonzero dependency $e \in \ker(H)$ of weight $\le r + 1 \le 2 w_{\mathrm{col}}$ computed in $O(r^3)$ operations; splitting $\supp(e)$ into two halves of size $\le w_{\mathrm{col}}$ yields a collision. Setting $x := w / (n(q - 1)) \in (0, 1]$ gives $x^{j - w} \ge 1$ for all $0 \le j \le w$, so
+\[
+  \sum_{j=0}^{w} \binom{n}{j}(q - 1)^j \;\le\; x^{-w} \sum_{j=0}^{n} \binom{n}{j}\bigl(x(q - 1)\bigr)^j \;=\; \left(\frac{n(q - 1)}{w}\right)^w \left(1 + \frac{w}{n}\right)^n \;<\; \left(\frac{e n (q - 1)}{w}\right)^w,
+\]
+proving~\eqref{eq:hamming-chernoff} whenever $q \ge e n / w$. The cyclic-ring challenge-weight bounds and Part~(3) MLWE blocksize checks are verified directly in \code{verify\_flagship1\_v2\_revisions.py}.
+\end{proof}
+
 \paragraph{Designated-Verifier \code{LUNA+} and mandatory STOC~2024 Q-OLWE disclosure.}
-The sole known way to drop $128$-bit post-quantum proofs below $44$~KiB is to abandon public verifiability and wrap a transparent lattice verifier inside a designated-verifier (DV) lattice SNARK such as \code{LUNA+}~\cite{LUNAplus26}. Auditing the \emph{actual} transparent verifier circuit (rather than an under-counted toy model) exposes its true cost: $13{,}184$ $14$-bit range checks plus squarings on $z_L$ ($197{,}760$ R1CS), octic Karatsuba Gram multiplication ($49{,}680$), Ajtai/rounding checks ($21{,}440$), $7 \times 256$ JL checks ($26{,}880$), unpacking ($25{,}000$), outer cube checks ($38{,}400$), and Fiat-Shamir hashing. With Q-128 Poseidon2 ($626$ width-$24$ permutations $= 401{,}892$ R1CS) and native $\F_q$ arithmetic via an $\F_{q^6}$ QAP, the circuit totals $\mathbf{761{,}052}$ R1CS ($2^{19.54}$), requiring a $\mathbf{6.27}$~GiB CRS and producing a $\mathbf{\sim 5.42}$~KiB Q-128 proof ($q_{\mathrm{DV}} = 46$b, $n_{\mathrm{MLWE}} = 2{,}176$). Using SHA-256 Fiat-Shamir instead explodes to $8{,}459{,}160$ R1CS and a $69.70$~GiB CRS (out-of-memory on a $64$~GiB laptop).
+Among the post-quantum proof systems audited in this paper, dropping $128$-bit proof size below $44$~KiB requires abandoning public verifiability and wrapping a transparent lattice verifier inside a designated-verifier (DV) lattice SNARK such as \code{LUNA+}~\cite{LUNAplus26}. Auditing the \emph{actual} transparent verifier circuit (rather than an under-counted toy model) exposes its true cost: $13{,}184$ $14$-bit range checks plus squarings on $z_L$ ($197{,}760$ R1CS), octic Karatsuba Gram multiplication ($49{,}680$), Ajtai/rounding checks ($21{,}440$), $7 \times 256$ JL checks ($26{,}880$), unpacking ($25{,}000$), outer cube checks ($38{,}400$), and Fiat-Shamir hashing. With Q-128 Poseidon2 ($626$ width-$24$ permutations $= 401{,}892$ R1CS) and native $\F_q$ arithmetic via an $\F_{q^6}$ QAP, the circuit totals $\mathbf{761{,}052}$ R1CS ($2^{19.54}$), requiring a $\mathbf{6.27}$~GiB CRS and producing a $\mathbf{\sim 5.42}$~KiB Q-128 proof ($q_{\mathrm{DV}} = 46$b, $n_{\mathrm{MLWE}} = 2{,}176$). Using SHA-256 Fiat-Shamir instead explodes to $8{,}459{,}160$ R1CS and a $69.70$~GiB CRS (out-of-memory on a $64$~GiB laptop).
 
 \begin{remark}[Mandatory STOC~2024 Quantum-Oblivious LWE Disclosure]
 \label{rem:stoc24-qolwe}
-\code{LUNA+} and related sub-$10$~KiB lattice DV-SNARKs rely on the \emph{linear-only LWE} knowledge assumption. Debris-Alazard, Fallahpour, and Stehl\'e (STOC~2024)~\cite{DFS24} proved a quantum oblivious-LWE (Q-OLWE) algorithm that formally invalidates linear-only LWE knowledge soundness against quantum provers. Conversely, the standard-MSIS DV-SNARK of Ahmadi et al.~\cite{Ahm25} is immune to~\cite{DFS24} yet produces $\sim 42$ to $45$~KiB proofs, which our \emph{transparent} \code{2D Greyhound-Trunc} ($44.28$ to $53.83$~KiB) and \code{3D Norm-Reset Cube} ($45.92$ to $57.51$~KiB) already match or beat without any trusted setup or designated verifier.
+\code{LUNA+}~\cite{LUNAplus26} and related sub-$10$~KiB lattice DV-SNARKs rely on the \emph{linear-only LWE} knowledge assumption. Debris-Alazard, Fallahpour, and Stehl\'e (STOC~2024)~\cite{DFS24} proved a quantum oblivious-LWE (Q-OLWE) algorithm that formally invalidates linear-only LWE knowledge soundness against quantum provers. Conversely, the standard-MSIS DV-SNARK of Ahmadi, Eghlidos, Abdolmaleki, and Nguyen~\cite{Ahm25} is immune to~\cite{DFS24} yet produces $\sim 42$ to $45$~KiB proofs, which our \emph{transparent} \code{2D Greyhound-Trunc} ($44.28$ to $53.83$~KiB) and \code{3D Norm-Reset Cube} ($45.92$ to $57.51$~KiB) already match or closely track without any trusted setup or designated verifier.
 \end{remark}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\footnotesize]
-  % Complete 128-Bit PQ Laptop Proof-Size Pareto Frontier
+  % Equal-Message-Size 128-Bit PQ Laptop Proof-Size Comparison
   % Y-axis: y = 2.15 * (log10(kib) - 0.45), x-axis [0.40, 14.30]
+  % Five equal-message x positions: 2^16->1.60, 2^21->4.45, 2^24->7.30, 2^25->10.15, 2^28->13.00
   \draw[black!80, line width=0.65pt] (0.40, 0.0) -- (14.30, 0.0);
   \draw[black!80, line width=0.65pt] (0.40, 0.0) -- (0.40, 5.80);
 
@@ -1845,98 +1912,106 @@ The sole known way to drop $128$-bit post-quantum proofs below $44$~KiB is to ab
   }
   \node[rotate=90, font=\scriptsize\itshape] at (-1.08, 2.85) {128-Bit Post-Quantum Proof Size (KiB, log scale)};
 
-  % Non-Lattice Impossibility Ceiling Banner
+  % Audited Non-Lattice Ceiling Banner
   \fill[black!12] (0.40, 5.02) rectangle (14.25, 5.78);
   \draw[black!65, dashed, line width=0.5pt] (0.40, 5.02) -- (14.25, 5.02);
   \node[align=center, font=\tiny\bfseries] at (7.32, 5.40)
-    {Non-Lattice Compression Impossibility Ceiling (Thm.~\ref{thm:non-lattice-impossibility}):\\[2pt]
+    {Audited Linear-Syndrome \& Symmetric/FHE Ceilings (Thm.~\ref{thm:non-lattice-impossibility}):\\[2pt]
      Rank-Metric ($0$ compr.), Hamming/LPN ($r > 4{,}096 w$), \code{VOLEitH} ($32$~MiB), FHE ($256$~MiB)};
 
-  \foreach \xx/\lbl in {2.3/{Scale $2^{20}$ (\code{C20-msg})}, 7.3/{Scale $2^{24}$ (\code{H256-msg} / $2^{24}$)}, 12.3/{Scale $2^{28}$ (\code{T28-msg} / $2^{28}$)}} {
+  \foreach \xx/\lbl in {1.60/{$2^{16}$ ($128$K)}, 4.45/{$2^{21}$ ($4$M)}, 7.30/{$2^{24}$ ($32$M)}, 10.15/{$2^{25}$ ($64$M)}, 13.00/{$2^{28}$ ($512$M)}} {
     \draw[black!80] (\xx, 0.0) -- (\xx, -0.10);
     \node[below, font=\scriptsize] at (\xx, -0.12) {\lbl};
   }
+  \node[below, font=\tiny\itshape] at (7.30, -0.50) {Strictly equal message size $K = N_{\mathrm{msg}}$ in $2$-byte $\F_{2^{16}}$ symbols (byte payload in parentheses)};
 
-  % Curve 1: Strict-O(N) Polylog Floor (Track B, 16b PoW): 90.10->3.235, 135.38->3.615, 181.07->3.887
-  \draw[black!55, dashed, line width=0.95pt] (2.3, 3.235) -- (7.3, 3.615) -- (12.3, 3.887);
-  \foreach \xx/\yy in {2.3/3.235, 7.3/3.615, 12.3/3.887} {
-    \fill[black!55] (\xx, \yy) circle (1.8pt);
+  % Curve 1: Repaired Fair ListBlaze (R0=1/8, 16b Exp): 93.69->3.272, 154.12->3.736, 194.78->3.955, 211.40->4.031, 253.07->4.199
+  \draw[black!55, dashed, line width=0.95pt] (1.60, 3.272) -- (4.45, 3.736) -- (7.30, 3.955) -- (10.15, 4.031) -- (13.00, 4.199);
+  \foreach \xx/\yy in {1.60/3.272, 4.45/3.736, 7.30/3.955, 10.15/4.031, 13.00/4.199} {
+    \fill[black!55] (\xx, \yy) circle (1.7pt);
   }
-  \node[above, font=\tiny, black!75] at (6.80, 4.02) {Strict-$O(N)$ Polylog Floor ($90.1 / 135.4 / 181.1$~KiB)};
+  \node[above, font=\tiny, black!75] at (6.40, 4.26) {Fair \code{ListBlaze} ($R_0{=}1/8$, uncert.\ \code{D-RAA}: $93.7$ to $253.1$~KiB)};
 
-  % Curve 2: Pure Hash AG-WHIR / Int-RS (16b PoW, WC): 46.19->2.612, 107.23->3.398, 155.94->3.747
-  \draw[black!90, line width=1.25pt] (2.3, 2.612) -- (7.3, 3.398) -- (12.3, 3.747);
-  \foreach \xx/\yy in {2.3/2.612, 7.3/3.398, 12.3/3.747} {
+  % Curve 2: Scoped Blaze-WHIR Floor (R0=1/8, 16b Exp): 57.89->2.822, 110.86->3.429, 144.30->3.675, 152.91->3.729, 189.73->3.930
+  \draw[black!65, loosely dashed, line width=0.80pt] (1.60, 2.822) -- (4.45, 3.429) -- (7.30, 3.675) -- (10.15, 3.729) -- (13.00, 3.930);
+
+  % Curve 3: Pure Hash AG-WHIR (16b Exp, matched R0=1/8; 1/16 @ 2^16): 43.82->2.562, 101.53->3.347, 139.06->3.640, 149.23->3.706, 187.45->3.919
+  \draw[black!92, line width=1.25pt] (1.60, 2.562) -- (4.45, 3.347) -- (7.30, 3.640) -- (10.15, 3.706) -- (13.00, 3.919);
+  \foreach \xx/\yy in {1.60/2.562, 4.45/3.347, 7.30/3.640, 10.15/3.706, 13.00/3.919} {
     \fill[black] (\xx, \yy) ++(-1.8pt, -1.8pt) rectangle +(3.6pt, 3.6pt);
   }
-  \draw[-{Stealth[length=3pt]}, black!80, line width=0.45pt] (12.30, 3.52) -- (12.30, 3.69);
-  \node[anchor=north east, align=right, font=\tiny\bfseries, fill=white, inner sep=1.2pt] at (14.12, 3.50)
-    {Pure Hash AG-WHIR\\[-1pt]($107.2 / 155.9$~KiB, $71$~ms)};
+  % Extra point: AG-WHIR T28 at R0=1/16, K=2^24 (121.82->3.517)
+  \fill[white, draw=black, line width=0.8pt] (7.30, 3.517) ++(-1.9pt, -1.9pt) rectangle +(3.8pt, 3.8pt);
+  \draw[-{Stealth[length=3pt]}, black!80, line width=0.45pt] (12.25, 3.58) -- (12.92, 3.87);
+  \node[anchor=north east, align=right, font=\tiny\bfseries, fill=white, inner sep=1.0pt] at (14.22, 3.57)
+    {AG-WHIR ($16$b Exp): $43.8$ to $187.5$~KiB\\[-1pt]($121.8$ @ $R_0{=}1/16$ $\square$; $71.1$~ms GPU)};
 
-  % Single point: RS-ListLigero at 2^20: 37.73->2.423
-  \draw[black, fill=white, line width=0.8pt] (2.3, 2.423) circle (2.5pt);
-  \draw[-{Stealth[length=3pt]}, black!75, line width=0.45pt] (2.30, 2.13) -- (2.30, 2.36);
-  \node[anchor=north west, font=\tiny, fill=white, inner sep=1pt] at (0.62, 2.12) {\code{RS-ListLigero} ($37.7$~KiB, $O(\sqrt{N})$)};
+  % Single point: RS-ListLigero at 2^16: 37.73->2.422
+  \draw[black, fill=white, line width=0.8pt] (1.60, 2.422) circle (2.4pt);
+  \draw[-{Stealth[length=3pt]}, black!75, line width=0.45pt] (1.60, 2.13) -- (1.60, 2.35);
+  \node[anchor=north west, font=\tiny, fill=white, inner sep=1pt] at (0.52, 2.12) {\code{RS-ListLigero} ($37.7$~KiB, $O(\sqrt{K})$)};
 
-  % Curve 3: Repaired 3D Norm-Reset Cube Q-128: 45.92->2.607, 52.76->2.735, 55.24->2.779
-  \draw[black!85, line width=1.15pt, densely dotted] (2.3, 2.607) -- (7.3, 2.735) -- (12.3, 2.779);
-  \foreach \xx/\yy in {2.3/2.607, 7.3/2.735, 12.3/2.779} {
-    \fill[white, draw=black, line width=0.7pt] (\xx, \yy) ++(0, 2.4pt) -- ++(2.4pt, -4.2pt) -- ++(-4.8pt, 0) -- cycle;
+  % Curve 4: Repaired 3D Norm-Reset Cube Q-128: 45.92->2.606, 52.76->2.735, 54.37->2.764, 55.24->2.778, 57.51->2.816
+  \draw[black!85, line width=1.15pt, densely dotted] (1.60, 2.606) -- (4.45, 2.735) -- (7.30, 2.764) -- (10.15, 2.778) -- (13.00, 2.816);
+  \foreach \xx/\yy in {1.60/2.606, 4.45/2.735, 7.30/2.764, 10.15/2.778, 13.00/2.816} {
+    \fill[white, draw=black, line width=0.7pt] (\xx, \yy) ++(0, 2.3pt) -- ++(2.3pt, -4.0pt) -- ++(-4.6pt, 0) -- cycle;
   }
-  \draw[-{Stealth[length=3pt]}, black!75, line width=0.45pt] (8.55, 2.91) -- (8.55, 2.76);
-  \node[anchor=south, align=center, font=\tiny\bfseries, fill=white, inner sep=1.0pt] at (8.55, 2.92)
-    {\code{3D Norm-Reset} Q-128\\[-1pt]($45.9$ to $57.5$~KiB, $0.9$ to $2.5$~ms)};
+  \draw[-{Stealth[length=3pt]}, black!75, line width=0.45pt] (6.65, 2.91) -- (6.65, 2.77);
+  \node[anchor=south, align=center, font=\tiny\bfseries, fill=white, inner sep=0.8pt] at (6.65, 2.92)
+    {\code{3D Norm-Reset} Q-128\\[-1pt]($45.9$ to $57.5$~KiB; $0.9$ to $2.5$~ms)};
 
-  % Curve 4: Repaired 2D Greyhound-Trunc Q-128: 44.28->2.573, 48.21->2.652, 51.39->2.711
-  \draw[black!75, line width=1.0pt, dashdotted] (2.3, 2.573) -- (7.3, 2.652) -- (12.3, 2.711);
-  \foreach \xx/\yy in {2.3/2.573, 7.3/2.652, 12.3/2.711} {
-    \fill[black!75] (\xx, \yy) circle (1.8pt);
+  % Curve 5: Repaired 2D Greyhound-Trunc Q-128: 44.28->2.572, 48.21->2.651, 50.94->2.703, 51.39->2.711, 53.83->2.754
+  \draw[black!75, line width=1.0pt, dashdotted] (1.60, 2.572) -- (4.45, 2.651) -- (7.30, 2.703) -- (10.15, 2.711) -- (13.00, 2.754);
+  \foreach \xx/\yy in {1.60/2.572, 4.45/2.651, 7.30/2.703, 10.15/2.711, 13.00/2.754} {
+    \fill[black!75] (\xx, \yy) circle (1.7pt);
   }
-  \draw[-{Stealth[length=3pt]}, black!70, line width=0.45pt] (9.80, 2.24) -- (9.80, 2.64);
-  \node[below, font=\tiny, fill=white, inner sep=1pt] at (9.85, 2.23) {Repaired \code{2D Greyhound-Trunc} Q-128 ($44.3$ to $53.8$~KiB, $O(\sqrt{N})$ ver.)};
+  \draw[-{Stealth[length=3pt]}, black!70, line width=0.45pt] (9.50, 2.24) -- (9.50, 2.67);
+  \node[below, font=\tiny, fill=white, inner sep=1pt] at (9.50, 2.23) {Repaired \code{2D Greyhound-Trunc} Q-128 ($44.3$ to $53.8$~KiB, $O(\sqrt{K})$ ver.)};
 
-  % Curve 5: Repaired LUNA+ DV (caveated STOC 2024 Q-OLWE): ~5.42 KiB -> 0.611
-  \draw[black!65, line width=0.95pt, densely dashed] (2.3, 0.611) -- (12.3, 0.611);
-  \foreach \xx in {2.3, 7.3, 12.3} {
-    \draw[black!85, line width=0.75pt] (\xx, 0.611) ++(-2.2pt, -2.2pt) -- ++(4.4pt, 4.4pt);
-    \draw[black!85, line width=0.75pt] (\xx, 0.611) ++(-2.2pt, 2.2pt) -- ++(4.4pt, -4.4pt);
+  % Curve 6: Repaired LUNA+ DV (caveated STOC 2024 Q-OLWE): ~5.42 KiB -> 0.611
+  \draw[black!65, line width=0.95pt, densely dashed] (1.60, 0.611) -- (13.00, 0.611);
+  \foreach \xx in {1.60, 4.45, 7.30, 10.15, 13.00} {
+    \draw[black!85, line width=0.75pt] (\xx, 0.611) ++(-2.1pt, -2.1pt) -- ++(4.2pt, 4.2pt);
+    \draw[black!85, line width=0.75pt] (\xx, 0.611) ++(-2.1pt, 2.1pt) -- ++(4.2pt, -4.2pt);
   }
   \node[above, align=center, font=\tiny, draw=black!55, fill=black!3, inner sep=2.8pt] at (7.32, 0.84)
     {\textbf{Repaired DV \code{LUNA+}: ${\sim}5.42$~KiB Q-128} ($761$k Poseidon2 R1CS, $6.27$~GiB CRS):\\[1pt]
      \emph{CAVEAT: STOC~2024 Q-OLWE~\cite{DFS24} breaks Linear-Only LWE!}};
 \end{tikzpicture}
-\caption{The complete $128$-bit post-quantum laptop proof-size Pareto frontier across scales $2^{20}, 2^{24}, 2^{28}$. Pure-hash AG-WHIR dominates $2^{20}$ and runs in $71.14$~ms on Metal GPU at $2^{28}$ with zero lattice assumptions; repaired transparent Q-128 Module-SIS (\code{2D Greyhound-Trunc} and \code{3D Norm-Reset Cube}) halves proof size at $2^{24}$ to $2^{28}$ ($44.3$ to $57.5$~KiB); every non-lattice compression route hits a hard impossibility ceiling; and sub-$10$~KiB DV \code{LUNA+} pays a $6.27$~GiB CRS plus the STOC~2024 Q-OLWE caveat.}
+\caption{Strictly equal-message-size $128$-bit post-quantum laptop proof-size comparison across all five canonical message sizes $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ ($\F_{2^{16}}$ symbols: $128$~KiB to $512$~MiB) for the families audited in Parts~III to~V. Pure-hash AG-WHIR beats both the rate-matched $R_0 = 1/8$ Blaze-WHIR floor (loosely dashed) and concrete \code{ListBlaze} at every matched scale while running in $71.14$~ms on Metal GPU at $K = 2^{25}$; repaired transparent Q-128 Module-SIS (\code{2D Greyhound-Trunc} and \code{3D Norm-Reset Cube}) cuts proof size $2.5\times$ to $3.5\times$ at $K \ge 2^{21}$ ($44.3$ to $57.5$~KiB); audited linear-syndrome/FHE models hit Theorem~\ref{thm:non-lattice-impossibility}'s ceiling; and DV \code{LUNA+} pays a $6.27$~GiB CRS plus the STOC~2024 Q-OLWE caveat.}
 \label{fig:pq-pareto}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $128$-bit post-quantum laptop proof-size Pareto table across all five canonical workloads (\code{C20-msg} $128$~KiB, \code{H256-msg} $4$~MiB, \code{Raw-24} $32$~MiB, \code{T28-msg} $64$~MiB, \code{Raw-28} $512$~MiB). All lattice sizes use our repaired zero-shortcut optimizer (Q-128 $\beta \ge 484$; C-128 $\beta \ge 439$ noted), verified in \code{verify\_crypto\_flagship\_v2.py}.}
+\caption{Strictly equal-message-size $128$-bit post-quantum laptop proof-size comparison across all five canonical message sizes (\code{C20}: $K{=}2^{16}$ [$128$~KiB]; \code{H256}: $K{=}2^{21}$ [$4$~MiB]; \code{R-24}: $K{=}2^{24}$ [$32$~MiB]; \code{T28}: $K{=}2^{25}$ [$64$~MiB]; \code{R-28}: $K{=}2^{28}$ [$512$~MiB], all in $2$-byte $\F_{2^{16}}$ symbols), scoped to the approaches audited in Parts~III to~V. All entries verified in \code{verify\_flagship1\_v2\_revisions.py}.}
 \label{tab:pq-pareto}
 \scriptsize
 \renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.65cm} l r r r r r@{\hspace{6pt}} >{\raggedright\arraybackslash}X@{}}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.55cm} l r r r r r@{\hspace{6.5pt}} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Scheme \& Assumption} & \textbf{Verify} & \textbf{\code{C20}} & \textbf{\code{H256}} & \textbf{\code{R-24}} & \textbf{\code{T28}} & \textbf{\code{R-28}} & \textbf{Prover / Notes} \\
 \midrule
-\code{RS-ListLigero} (Hash, 16b) & $O(\sqrt{N})$ & $\mathbf{37.73}$ & N/A & N/A & N/A & N/A & Det.\ MDS ($\sim 0.05$ms ver.) \\
-Int-RS / AG-WHIR (16b) & Polylog & $44.11$* & $102.08$* & $116.55$ & $149.51$* & $172.44$ & $\mathbf{71.14}$~ms GPU ($0.77$~GiB) \\
-Strict-$O(N)$ Floor (16b) & Polylog & $90.10$ & $135.38$ & $135.38$ & $181.07$ & $181.07$ & Oracle lower bound \\
+\code{RS-ListLigero} (Hash, 16b) & $O(\sqrt{K})$ & $\mathbf{37.73}$ & $157.5$ & $414.3$ & $576.2$ & $1{,}595$ & Det.\ MDS ($\sim 0.05$ms @ $2^{16}$) \\
+AG-WHIR $\F_{2^{16}}$ (16b Exp)* & Polylog & $44.11$* & $102.08$* & $121.82$** & $149.51$* & $187.45$ & $\mathbf{71.14}$~ms GPU ($0.77$~GiB @ $2^{25}$) \\
+Equal-Byte Binius-32 (16b Exp) & Polylog & $43.38$ & $101.06$ & $136.99$ & $146.92$ & $184.76$ & Packed $\F_{2^{32}}$ ($R_0{=}1/8$; $1/16$@$2^{16}$) \\
+Blaze-WHIR Floor ($R_0{=}1/8$)\dag & Polylog & $57.89$ & $110.86$ & $144.30$ & $152.91$ & $189.73$ & Prop.~\ref{prop:strict-on-floor}(2c) scoped floor \\
+Fair \code{ListBlaze} ($R_0{=}1/8$, 16b) & Polylog & $93.69$ & $154.12$ & $194.78$ & $211.40$ & $253.07$ & Asymp./uncert.\ \code{D-RAA} \\
 \midrule
-Live NEON GH+LaB (Q-128) & $O(\sqrt{N})$ & $46.80$ & $50.91$ & $52.40$ & $\mathbf{53.72}$ & $58.30$ & $\mathbf{194.1}$~ms 18T @ \code{T28} \\
-\textbf{Rep.\ \code{2D Greyhound-Tr.}} & $O(\sqrt{N})$ & $\mathbf{44.28}$ & $\mathbf{48.21}$ & $\mathbf{50.94}$ & $\mathbf{51.39}$ & $\mathbf{53.83}$ & C-128: $42.60$ to $51.48$~KiB \\
-\textbf{Rep.\ \code{3D Norm-Reset}} & $O(N^{1/3})$ & $\mathbf{45.92}$ & $\mathbf{52.76}$ & $\mathbf{54.37}$ & $\mathbf{55.24}$ & $\mathbf{57.51}$ & \textbf{Sweet spot} ($0.9$ to $2.5$ms) \\
-Rep.\ \code{4D Norm-Reset} & $O(N^{1/4})$ & $49.10$ & $54.07$ & $58.40$ & $59.52$ & $61.11$ & $5\sigma$: $49.8$ to $62.3$; $0.9$ to $1.6$ms \\
-\code{LaBinius} ($\Phi_{243}$, Q-128) & Polylog & $75.90$ & $79.40$ & $81.60$ & $83.10$ & $85.30$ & Native $\F_{2^{16}}$ ($d{=}162$) \\
+Live NEON GH+LaB (Q-128) & $O(\sqrt{K})$ & $46.80$ & $50.91$ & $52.40$ & $\mathbf{53.72}$ & $58.30$ & $\mathbf{194.1}$~ms 18T @ \code{T28} \\
+\textbf{Rep.\ \code{2D Greyhound-Tr.}} & $O(\sqrt{K})$ & $\mathbf{44.28}$ & $\mathbf{48.21}$ & $\mathbf{50.94}$ & $\mathbf{51.39}$ & $\mathbf{53.83}$ & C-128: $42.60$ to $51.48$~KiB \\
+\textbf{Rep.\ \code{3D Norm-Reset}} & $O(K^{1/3})$ & $\mathbf{45.92}$ & $\mathbf{52.76}$ & $\mathbf{54.37}$ & $\mathbf{55.24}$ & $\mathbf{57.51}$ & \textbf{Sweet spot} ($0.9$ to $2.5$ms) \\
+Rep.\ \code{4D Norm-Reset} & $O(K^{1/4})$ & $49.10$ & $54.07$ & $58.40$ & $59.52$ & $61.11$ & $5\sigma$: $49.8$ to $62.3$; $0.9$ to $1.6$ms \\
+\code{LaBinius} ($\Phi_{243}$, Q-128) & Polylog & $75.90$ & $79.40$ & $81.60$ & $83.10$ & $85.30$ & Native $\F_{2^{162}}$ ($d{=}162$) \\
 \midrule
-Rank / Hamming / FHE & Varies & \multicolumn{5}{c}{\emph{Impossibility / Multi-MiB ($17$ to $256$~MiB)}} & Thm.~\ref{thm:non-lattice-impossibility} \\
+Audited Non-Lattice Models & Varies & \multicolumn{5}{c}{\emph{Zero compr.\ / $17$ to $256$~MiB}} & Thm.~\ref{thm:non-lattice-impossibility} (scoped) \\
 Rep.\ DV \code{LUNA+} (P2) & DV ($\sim 1$ms) & $\sim 5.42$ & $\sim 5.42$ & $\sim 5.42$ & $\sim 5.42$ & $\sim 5.42$ & $761$k R1CS, $6.27$~GiB, \textbf{STOC~24!} \\
 \bottomrule
 \end{tabularx}
 
 \smallskip
-{\footnotesize *Serialized live Apple M5~Pro wire sizes ($46.19 / 107.23 / 155.94$~KiB worst-case deduplicated); \code{Raw-24} and \code{Raw-28} pure-hash entries correspond to Fair Binius-32 at $2^{24}$ and $2^{28}$ message-equivalent widths.}
+{\footnotesize *Live serialized Apple M5~Pro wire sizes for \code{C20} ($\cC_{20}, N{=}2^{20}, R_0{=}1/16$), \code{H256} ($\cH_{256}, N{=}2^{24}, R_0{=}1/8$), and \code{T28} ($\cT_{28}, N{=}2^{28}, R_0{=}1/8$), including $+0.28$ to $+0.55$~KiB transcript/OOD wire framing above the Table~\ref{tab:strict-on-leaderboard} analytical expected Merkle sizes ($43.82 / 101.53 / 149.23$~KiB); worst-case deduplicated sizes across all five equal-message columns are $46.62 / 107.23 / 127.36 / 155.94 / 194.94$~KiB ($145.77$~KiB on $\cT_{27}$ at $R_0{=}1/8$). **\code{R-24} uses $\cT_{28}$ at $R_0{=}1/16$ ($139.06$~KiB Exp on $\cT_{27}$ at $R_0{=}1/8$); \code{R-28} uses $8\times$-interleaved $\cT_{28}$ ($N{=}2^{31}, R_0{=}1/8$). Packed Binius-32 at $R_0{=}1/16$ reaches $119.54$ (\code{R-24}) and $160.63$~KiB (\code{R-28}) Exp. \dag $R_0{=}1/16$ Blaze-WHIR oracle floor: $54.88 / 104.59 / 135.38 / 146.03 / 181.07$~KiB Exp.}
 \end{table}
 
 \FloatBarrier
@@ -1946,25 +2021,25 @@ Rep.\ DV \code{LUNA+} (P2) & DV ($\sim 1$ms) & $\sim 5.42$ & $\sim 5.42$ & $\sim
 \label{sec:repro}
 % =============================================================================
 
-Asymptotic proximity-gap theorems gave zero concrete bits on real cryptographic fields, yet removing every hidden constant, barrier, and protocol shortcut yields a complete, honest map of post-quantum laptop proving across five regimes:
+Asymptotic proximity-gap theorems gave zero concrete bits on real cryptographic fields, yet removing every hidden constant, barrier, and protocol shortcut yields an audited, scope-explicit map of post-quantum laptop proving across our five studied families:
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1.5pt, parsep=0pt]
-  \item \emph{Plain prime-field RS (Part~I):} Five exact tightenings reclaim $140.32$~bits and certify unconditional beyond-Johnson line-MCA across \code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, and \code{BLS12-381}; the Extension-Field Kambir\'e Lift destroys subgroup proximity gaps near capacity; and $D_{\mathrm{Ell,irr}}$ kills shifted-coset attacks ($r \ge 5$) subject to explicit small-$r$ and sublinear defining-cubic $\psi(X)$ caveats.
-  \item \emph{Subspace-design FRI, folded FRI, and the existential bridge (Part~II):} Single subgroups fail under shifted Minkowski-Trace; coset unions preserve all-round FRI invariance; Consecutive-Power $s$-Folded FRI delivers $135.63$~bits ($-33.6\%$ queries) on \code{KoalaBear.Ext5} today; and direct $\F_q$ B\'ezout splitting certifies existential random-domain capacity MCA over $166.58$b to $239.94$b fields.
-  \item \emph{Sub-Hermitian $\F_{2^{16}}$ AG-WHIR on live silicon (Part~III):} $\cH_{256}$ ($107.23$~KiB) and $\cT_{28}$ ($155.94$~KiB) define the pure-hash polylog Pareto frontier, running live on Apple M5~Pro Metal~4 GPU at $\mathbf{71.14}$~ms ($2.81\times$ faster than GPU Binius-32) in $\mathbf{0.77}$~GiB unified RAM with $9/9$ bit-exact SHA-256 parity.
-  \item \emph{Strict-$O(N)$ prover limits and Universal Johnson MCA (Part~IV):} Canonical layered butterflies pay $\Omega(N \log N)$ additions; strict-$O(N)$ polylog schemes hit a $90.10 / 135.38 / 181.07$~KiB floor while relying on uncertified \code{D-RAA} distance; and evaluation-constrained Universal Johnson MCA certifies deterministic MDS \code{RS-ListLigero} at $37.73$~KiB ($N_{\mathrm{code}} = 2^{20}$).
-  \item \emph{The complete post-quantum laptop proof-size frontier (Part~V):} Transparent Quantum-128 Module-SIS settles honestly at $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify); all non-lattice compression routes fail structurally; and sub-$10$~KiB DV \code{LUNA+} ($\sim 5.42$~KiB) requires a $6.27$~GiB CRS and suffers the STOC~2024 Q-OLWE break.
+  \item \emph{Plain prime-field RS (Part~I):} Five exact tightenings reclaim $140.32$~bits and certify unconditional beyond-Johnson line-MCA across \code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, and \code{BLS12-381} (complementing concurrent~\cite{DKT26,JXYZZ26}); the Extension-Field Kambir\'e Lift destroys subgroup proximity gaps near capacity; and $D_{\mathrm{Ell,irr}}$ kills shifted-coset attacks ($r \ge 5$) subject to explicit small-$r$ and sublinear defining-cubic $\psi(X)$ caveats.
+  \item \emph{Subspace-design FRI, folded FRI, and the existential bridge (Part~II):} Single subgroups fail under shifted Minkowski-Trace; coset unions preserve all-round FRI invariance; Consecutive-Power $s$-Folded FRI delivers $135.63$b commit-phase soundness ($128.73$b overall combined soundness, $-33.6\%$ queries) on \code{KoalaBear.Ext5} today; and direct $\F_q$ B\'ezout splitting certifies existential random-domain capacity MCA over $166.58$b to $239.94$b fields.
+  \item \emph{Sub-Hermitian $\F_{2^{16}}$ AG-WHIR on live silicon (Part~III):} $\cH_{256}$ ($107.23$~KiB WC at $K = 2^{21}$) and $\cT_{28}$ ($155.94$~KiB WC at $K = 2^{25}$) lead the equal-domain pure-hash polylog table, running live on Apple M5~Pro Metal~4 GPU at $\mathbf{71.14}$~ms ($2.81\times$ faster than GPU Binius-32) in $\mathbf{0.77}$~GiB unified RAM with $9/9$ bit-exact SHA-256 parity.
+  \item \emph{Scoped strict-$O(N)$ prover limits and Universal Johnson MCA (Part~IV):} Canonical layered butterflies pay $\Omega(N \log N)$ additions; within two-level Merkle-committed interleaved architectures, Proposition~\ref{prop:strict-on-floor} proves a three-tier architectural floor ($57.89$ to $189.73$~KiB at $R_0 = 1/8$, $16$b Exp) while fair \code{ListBlaze} ($93.69$ to $253.07$~KiB) stays strictly above equal-message AG-WHIR and relies on uncertified \code{D-RAA} distance; and evaluation-constrained Universal Johnson MCA certifies deterministic MDS \code{RS-ListLigero} at $37.73$~KiB ($K = 2^{16}$, $N_{\mathrm{code}} = 2^{20}$).
+  \item \emph{Audited lattice, syndrome, and DV trade-offs (Part~V):} Within the audited Greyhound and LaBRADOR family under standard Quantum-128 Module-SIS, transparent proofs reach $44.28$ to $53.83$~KiB (\code{2D Greyhound-Trunc}) and $45.92$ to $57.51$~KiB (\code{3D Norm-Reset Cube}, $0.9$ to $2.5$~ms verify); linear syndrome commitments in the rank and Hamming/LPN metrics cannot compress (Theorem~\ref{thm:non-lattice-impossibility}); audited direct \code{VOLEitH}, $k$-SIS, and Rate-$1$ RGSW FHE stay multi-megabyte; and sub-$10$~KiB DV \code{LUNA+} ($\sim 5.42$~KiB) requires a $6.27$~GiB CRS and suffers the STOC~2024 Q-OLWE break~\cite{DFS24}.
 \end{itemize}
 
-\subsection{Practitioner's Deployment Guide: Which Post-Quantum Protocol to Ship in 2026}
+\subsection{Practitioner's Deployment Guide: Which Audited Post-Quantum Protocol to Ship in 2026}
 
-\begin{summarybox}{Post-Quantum Laptop Selection Matrix (Zero Un-Audited Shortcuts, 2026)}
+\begin{summarybox}{Audited Post-Quantum Laptop Selection Matrix (Zero Un-Audited Shortcuts, 2026)}
 \begin{enumerate}[leftmargin=1.3em, itemsep=1.3pt, topsep=1.3pt, parsep=0pt]
-  \item \textbf{Existing prime-field RS stacks (\code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, \code{BLS12-381}):} Use Corollary~\ref{cor:master} for $84.9$ to $178.8$~bits of exact-support line-MCA past Johnson; never extrapolate subgroup capacity down to $\alpha \le \rho + 1/256$ (Theorem~\ref{thm:ext-kambire}).
-  \item \textbf{Query-minimized prime-field FRI:} Deploy Consecutive-Power $s$-Folded FRI (Theorem~\ref{thm:consec-folded-fri}, $135.63$b on \code{KB-E5}, $-33.6\%$ to $-42.2\%$ queries) when verifier hashing dominates over leaf bytes.
-  \item \textbf{Pure-hash medium scale ($N \le 2^{20}$):} Ship deterministic MDS \code{RS-ListLigero} ($\mathbf{37.73}$~KiB, $\sim 0.05$~ms $O(\sqrt{N})$ verify) or genus-$0$ Interleaved $\F_{2^{16}}$ RS-WHIR ($\mathbf{44.69}$~KiB at $20$b PoW, polylog verify).
-  \item \textbf{Pure-hash large scale ($N \in \{2^{24}, 2^{28}\}$, fastest laptop prover):} Ship streaming Metal-GPU Sub-Hermitian $\F_{2^{16}}$ AG-WHIR ($\cH_{256}$: $10.04$~ms, $107.23$~KiB; $\cT_{28}$: $\mathbf{71.14}$~ms, $\mathbf{0.77}$~GiB RAM, $155.94$~KiB, $0.585$~ms verify). Do not switch to strict-$O(N)$ polylog schemes, which hit a higher floor and uncertified \code{D-RAA} distances.
-  \item \textbf{Bandwidth-critical transparent Q-128 ($2^{24}$ to $2^{28}$, standard MSIS $\beta \ge 484$):} Ship repaired \code{3D Norm-Reset Cube} ($\mathbf{45.92}$ to $\mathbf{57.51}$~KiB, $0.9$ to $2.5$~ms verify) or \code{2D Greyhound-Trunc} ($\mathbf{44.28}$ to $\mathbf{53.83}$~KiB, $O(\sqrt{N})$ verify), strictly obeying single-limb $r_0$ and exact mod-$q$ $g_{ij}$.
-  \item \textbf{Sub-$10$~KiB designated-verifier proofs:} Do \emph{not} deploy \code{LUNA+} as post-quantum sound without explicitly accepting both its $6.27$~GiB CRS and the STOC~2024 Q-OLWE break~\cite{DFS24}; standard-MSIS DV~\cite{Ahm25} ($\sim 42$ to $45$~KiB) offers no meaningful size advantage over transparent \code{2D Greyhound-Trunc}.
+  \item \textbf{Existing prime-field RS stacks (\code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, \code{BLS12-381}):} Use Corollary~\ref{cor:master} (or concurrent~\cite{DKT26,JXYZZ26}) for beyond-Johnson soundness; never extrapolate subgroup capacity down to $\alpha \le \rho + 1/256$ (Theorem~\ref{thm:ext-kambire}).
+  \item \textbf{Query-minimized prime-field FRI:} Deploy Consecutive-Power $s$-Folded FRI (Theorem~\ref{thm:consec-folded-fri}: $135.63$b commit-phase, $128.73$b overall on \code{KB-E5}, $-33.6\%$ to $-42.2\%$ queries) when verifier hashing dominates over leaf bytes.
+  \item \textbf{Pure-hash small scale ($K = 2^{16}, N = 2^{20}$):} Ship deterministic MDS \code{RS-ListLigero} ($\mathbf{37.73}$~KiB, $\sim 0.05$~ms $O(\sqrt{K})$ verify) or genus-$0$ Interleaved $\F_{2^{16}}$ RS-WHIR ($\mathbf{44.69}$~KiB at $20$b PoW, polylog verify).
+  \item \textbf{Pure-hash large scale ($K = 2^{21}$ to $2^{28}$, fastest laptop prover):} Ship streaming Metal-GPU Sub-Hermitian $\F_{2^{16}}$ AG-WHIR ($\cH_{256}$: $10.04$~ms, $107.23$~KiB WC at $K = 2^{21}$; $\cT_{28}$: $\mathbf{71.14}$~ms, $\mathbf{0.77}$~GiB RAM, $155.94$~KiB WC at $K = 2^{25}$, $0.585$~ms verify; $127.36$~KiB WC at $R_0 = 1/16, K = 2^{24}$). Do not switch to two-level interleaved \code{ListBlaze}, which yields larger proofs at every matched message size and relies on uncertified \code{D-RAA} distance.
+  \item \textbf{Bandwidth-critical transparent Q-128 ($K = 2^{21}$ to $2^{28}$, standard MSIS $\beta \ge 484$):} Ship repaired \code{3D Norm-Reset Cube} ($\mathbf{45.92}$ to $\mathbf{57.51}$~KiB, $0.9$ to $2.5$~ms verify) or \code{2D Greyhound-Trunc} ($\mathbf{44.28}$ to $\mathbf{53.83}$~KiB, $O(\sqrt{K})$ verify), strictly obeying single-limb $r_0$ and exact mod-$q$ $g_{ij}$.
+  \item \textbf{Sub-$10$~KiB designated-verifier proofs:} Do \emph{not} deploy \code{LUNA+}~\cite{LUNAplus26} as post-quantum sound without explicitly accepting both its $6.27$~GiB CRS and the STOC~2024 Q-OLWE break~\cite{DFS24}; standard-MSIS DV~\cite{Ahm25} ($\sim 42$ to $45$~KiB) offers no meaningful size advantage over transparent \code{2D Greyhound-Trunc}.
 \end{enumerate}
 \end{summarybox}
 
@@ -1976,16 +2051,16 @@ Six sharp open problems remain at the boundary of concrete cryptography, coding 
   \item \emph{Derandomizing Theorem~\ref{thm:laptop-mca-bridge}:} Replacing the uniform random set $E \in \binom{\F_q}{n}$ in our $166.58$b to $239.94$b existential laptop-field capacity RS MCA bridge with an explicit FFT-friendly domain while surviving both the Extension-Field Kambir\'e Lift and the defining-cubic $\psi(X)$ attack on $D_{\mathrm{Ell,irr}}$.
   \item \emph{Beyond-Johnson binary AG-WHIR:} Closing the remaining gap between $107.23 / 155.94$~KiB unconditional AG-WHIR and capacity-achieving AG proximity gaps over $\F_{2^{16}}$.
   \item \emph{Certifying finite-$N$ linear-time code distance at $2^{-128}$:} Replacing uncertified random \code{D-RAA} with explicit $O(N)$-encodable codes having proved finite-$N$ distance $\Delta \ge 0.75$ at $N \in [2^{20}, 2^{28}]$.
-  \item \emph{Breaking the $44$ to $57$~KiB transparent Q-128 lattice wall:} Achieving sub-$25$~KiB transparent Quantum-128 proofs under standard MSIS without multi-limb $r_0$ or rounded-$g_{ij}$ soundness bugs (for instance, via native $\ell_\infty$ sumcheck folding without JL overhead).
+  \item \emph{Breaking the $44$ to $57$~KiB transparent Q-128 Greyhound/LaBRADOR wall:} Achieving sub-$25$~KiB transparent Quantum-128 proofs under standard MSIS without multi-limb $r_0$ or rounded-$g_{ij}$ soundness bugs (for instance, via native $\ell_\infty$ sumcheck folding without JL overhead).
   \item \emph{Post-quantum sub-$10$~KiB DV-SNARKs immune to STOC~2024 Q-OLWE:} Constructing a sub-$10$~KiB post-quantum DV-SNARK from standard MSIS/MLWE alone, avoiding linear-only LWE assumptions refuted by~\cite{DFS24}.
 \end{enumerate}
 
 \subsection{One-Command Verification, Artifact Provenance, and Reproducibility Index}
 
-Every theoretical bound, finite-field witness, counterexample forgery, byte schedule, and lattice optimizer entry in this monograph is reproduced from first principles by a single zero-dependency Python~3 script (Python~3.9 or newer; standard library only):
+Every theoretical bound, finite-field witness, counterexample forgery, equal-message byte schedule, and lattice optimizer entry in this monograph is reproduced from first principles by a single zero-dependency Python~3 script (Python~3.9 or newer; standard library only):
 \begin{summarybox}{One-Command Artifact Verification \& PDF Build}
 \begin{itemize}[leftmargin=1.3em, itemsep=0.8pt, topsep=1pt, parsep=0pt]
-  \item \textbf{Run all $39$ check groups:} \code{python3 verify\_crypto\_flagship\_v2.py} \;(measured runtime: $\sim 69$~seconds on Apple M5~Pro; expected exit status \code{0}, \code{39/39} PASS).
+  \item \textbf{Run all $43$ check groups:} \code{python3 verify\_flagship1\_v2\_revisions.py} \;(measured runtime: $\sim 122$~seconds on Apple M5~Pro; expected exit status \code{0}, \code{43/43} PASS).
   \item \textbf{Rebuild PDF from LaTeX source:} \code{tectonic main.tex} \;(zero errors, zero undefined references or citations, zero overfull/underfull box warnings).
   \item \textbf{Companion theoretical verifier:} The sister pure-mathematics monograph~\cite{CompTheory26} ships \code{verify\_pure\_math\_flagship.py} ($18/18$ check groups, $< 10$~seconds), independently confirming Theorem~2.3 ($166.58$b / $170.90$b / $239.94$b / $217.44$b), Theorem~3.3 ($D_{\mathrm{Ell,irr}}$), and Theorem~6.4 (butterfly wall and Universal Johnson MCA).
 \end{itemize}
@@ -1994,18 +2069,18 @@ Every theoretical bound, finite-field witness, counterexample forgery, byte sche
 \paragraph{Strict separation of evidence classes.}
 To eliminate ambiguity between proved mathematics, measured silicon, and security models, every result in this paper falls into one of three explicitly tagged classes:
 \begin{enumerate}[leftmargin=1.5em, itemsep=0.8pt, topsep=1.5pt, parsep=0pt]
-  \item \emph{Proved explicit theorems \& exact finite-field checks ($39/39$ in \code{verify\_crypto\_flagship\_v2.py}):} Pure-hash/RO Theorems~\ref{thm:s1-siegel} to~\ref{thm:consec-folded-fri}, \ref{thm:tensor-whir} to~\ref{thm:tower-t28}, \ref{thm:butterfly-wall}, \ref{thm:constrained-mca}, Proposition~\ref{prop:strict-on-floor}, Non-Lattice Impossibility Theorem~\ref{thm:non-lattice-impossibility}, and the existential random-domain Theorem~\ref{thm:laptop-mca-bridge} (explicitly tagged random $E$).
+  \item \emph{Proved explicit theorems \& exact finite-field checks ($43/43$):} Pure-hash/RO Theorems~\ref{thm:s1-siegel} to~\ref{thm:consec-folded-fri}, \ref{thm:tensor-whir} to~\ref{thm:tower-t28}, \ref{thm:butterfly-wall}, \ref{thm:constrained-mca}, scoped Proposition~\ref{prop:strict-on-floor}, Linear-Syndrome Non-Lattice Impossibility Theorem~\ref{thm:non-lattice-impossibility}, and the existential random-domain Theorem~\ref{thm:laptop-mca-bridge} (explicitly tagged random $E$), all verified in \code{verify\_flagship1\_v2\_revisions.py}.
   \item \emph{Live Apple M5~Pro hardware telemetry ($18$ CPU cores, $20$ Metal~4 GPU cores, $64$~GiB unified RAM):} End-to-end C11/NEON and Metal~4 AG-WHIR benchmarks (Section~\ref{sec:apple-silicon-bench}: $32/32$ CPU verify, $192/192$ CPU tamper reject, $9/9$ bit-exact SHA-256 GPU-to-CPU parity, $54/54$ GPU tamper reject) and C11/NEON lattice benchmarks (Section~\ref{sec:pq-frontier}: $12/12$ verify, $72/72$ tamper reject).
-  \item \emph{Audited post-quantum lattice models:} Transparent Module-SIS sizes under standard Quantum-128 BKZ-$484$ ($\delta_0(484) = 1.00348364$) and Classical-128 BKZ-$439$, strictly separated from designated-verifier \code{LUNA+} ($761{,}052$ R1CS, $6.27$~GiB CRS, STOC~2024 Q-OLWE caveat~\cite{DFS24}).
+  \item \emph{Audited post-quantum lattice models:} Transparent Module-SIS sizes under standard Quantum-128 BKZ-$484$ ($\delta_0(484) = 1.00348364$) and Classical-128 BKZ-$439$, strictly separated from designated-verifier \code{LUNA+}~\cite{LUNAplus26} ($761{,}052$ R1CS, $6.27$~GiB CRS, STOC~2024 Q-OLWE caveat~\cite{DFS24}) and standard-MSIS DV~\cite{Ahm25}.
 \end{enumerate}
 
-\paragraph{Check-group coverage index (\code{verify\_crypto\_flagship\_v2.py}).}
+\paragraph{Check-group coverage index (\code{verify\_flagship1\_v2\_revisions.py}).}
 \begin{itemize}[leftmargin=1.5em, itemsep=1.0pt, topsep=1.5pt]
   \item \emph{Part~I (Checks~1 to~21):} Table~\ref{tab:raw-audit} raw bounds; $12/12$ (\code{S1}) Siegel tests; three live $\F_{101}$ hidden-derivative interpolators; $6/6$ Kopparty checks plus char-$7$ recovery; $4/4$ curve and $5/5$ surface B\'ezout tests; Remark~\ref{rem:m1-floor}, $36/36$ $R_{\mathrm{BM}}$ tests, $5/5$ \code{KoalaBear} RREF, and $8/8$ Full-Jet identities; Table~\ref{tab:ablation} ($-140.32$b); all $27/27$ production rows plus HKS-Sharp cliffs; Tables~\ref{tab:kambire-live} and~\ref{tab:kambire-kb} Kambir\'e saturation; and Check~21 ($D_{\mathrm{Ell,irr}}$ $274{,}844$ shifted cosets with $0$ Weil violations, $M_3 = 19/40/71$, $[2]P$ bijection, V\'elu gap~$2$, small-$r = 3$ hits, and live defining-cubic $\psi(X)$ attacks yielding $45{,}472$ and $48{,}776$ bad $\lambda \in \F_{p^2}$).
-  \item \emph{Part~II (Checks~22 to~28):} Table~\ref{tab:minkowski} ($10/10$ Minkowski-Trace witnesses); live $4$-round Theorems~\ref{thm:mult-coset-fri} and~\ref{thm:add-coset-fri}; Proposition~\ref{prop:barriers} walls; live folding traps and all $9/9$ rows of Table~\ref{tab:consec-fri}; and Check~28 (Theorem~\ref{thm:laptop-mca-bridge} exhaustive $\F_{2^8}$ Vandermonde syzygies and all $11$ bridge rows of Table~\ref{tab:laptop-mca-bridge}).
+  \item \emph{Part~II (Checks~22 to~28 \& Check~40):} Table~\ref{tab:minkowski} ($10/10$ Minkowski-Trace witnesses); live $4$-round Theorems~\ref{thm:mult-coset-fri} and~\ref{thm:add-coset-fri}; Proposition~\ref{prop:barriers} walls; live folding traps and all $9/9$ rows of Table~\ref{tab:consec-fri} separating commit-phase (uniform and geometric) from query-phase and overall combined FRI soundness (Check~40); and Check~28 (Theorem~\ref{thm:laptop-mca-bridge} exhaustive $\F_{2^8}$ Vandermonde syzygies and all $11$ bridge rows of Table~\ref{tab:laptop-mca-bridge}).
   \item \emph{Part~III (Checks~29 to~33):} Live $\F_{2^8}$ twin $\cT_{14}$ ($N = 2^{14}, g = 912$, $32/32$ folds, $11{,}264$ LCH FFT muls); $\cT_{28}$ ($12/12$ quotient steps, $\Tr = 0$ splitting); $\F_{2^8}$ GS-5 infeasibility; every row of Table~\ref{tab:whir-leaderboard}, Figure~\ref{fig:whir-crossover}, and Table~\ref{tab:round-schedule}.
-  \item \emph{Part~IV (Checks~34 to~36):} Theorem~\ref{thm:butterfly-wall} ($5/5$ irregular topologies, $0.00000$ tight gap, $b$-to-$1$ collapse); Theorem~\ref{thm:constrained-mca} (\code{PG(3,2)} $15$ points/$35$ lines, $\F_{2^{160}}$ soundness $131.36$b to $136.19$b); and Table~\ref{tab:strict-on-leaderboard} ($90.10 / 135.38 / 181.07$~KiB floor, fair \code{ListBlaze} $140.4 / 194.8 / 253.1$~KiB, \code{D-RAA} finite-$N$ failure and live \code{KoalaBear} ISD, and \code{RS-ListLigero} $37.73 / 55.18$~KiB).
-  \item \emph{Part~V (Checks~37 to~39):} Theorem~\ref{thm:msis-wire-law} (Q-128 wire law $49.83$, standalone \code{Power2Round} $1.09$~KiB, $q = 268{,}435{,}313$ Rabin irreducibility plus exact \code{Fraction} LLL and Fincke-Pohst sphere proof, $g_{ii}[32] = 0$, Quadratic Reciprocity, live multi-limb $r_0$ forgery $3{,}083.7 < 3{,}800$, and $2$-transcript $t_L$ multipliers); full repaired optimizer verifying every Q-128 and C-128 row of Table~\ref{tab:pq-pareto}; Theorem~\ref{thm:non-lattice-impossibility} (Rank-Metric exact $\F_2$ counts plus live Gaussian-elimination forgery, Hamming Prange, Rate-$1$ RGSW FHE $256$~MiB); and exact repaired \code{LUNA+} R1CS/CRS audit ($761{,}052$ R1CS, $6.27$~GiB CRS, $\sim 5.42$~KiB).
+  \item \emph{Part~IV (Checks~34 to~36 \& Checks~41 to~42):} Theorem~\ref{thm:butterfly-wall} ($5/5$ irregular topologies, $0.00000$ tight gap, $b$-to-$1$ collapse); Theorem~\ref{thm:constrained-mca} (\code{PG(3,2)} $15$ points/$35$ lines, $\F_{2^{160}}$ soundness $131.36$b to $136.19$b); Proposition~\ref{prop:strict-on-floor}'s unrestricted-$m$ three-tier floors (Check~41); and strictly equal-message-size Table~\ref{tab:strict-on-leaderboard} across $K \in \{2^{16}, 2^{21}, 2^{24}, 2^{25}, 2^{28}\}$ (Check~42: AG-WHIR $\cC_{20}/\cH_{256}/\cT_{27}/\cT_{28}/8{\times}\cT_{28}$, equal-payload Binius-32, fair \code{ListBlaze}, unique-decoding \code{Blaze-RAA}, \code{D-RAA} finite-$N$ failure and live \code{KoalaBear} ISD, and \code{RS-ListLigero}).
+  \item \emph{Part~V (Checks~37 to~39 \& Check~43):} Theorem~\ref{thm:msis-wire-law} (Q-128 wire law $49.83$, standalone \code{Power2Round} $1.09$~KiB, $q = 268{,}435{,}313$ Rabin irreducibility plus exact \code{Fraction} LLL and Fincke-Pohst sphere proof, $g_{ii}[32] = 0$, Quadratic Reciprocity and $\ord_{243}(2) = 162$, live multi-limb $r_0$ forgery $3{,}083.7 < 3{,}800$, and $2$-transcript $t_L$ multipliers); full repaired optimizer verifying every Q-128 and C-128 row of equal-message Table~\ref{tab:pq-pareto}; Theorem~\ref{thm:non-lattice-impossibility} exact surjection and Chernoff proofs (Check~43) plus live Gaussian-elimination forgery, Hamming Prange, Rate-$1$ RGSW FHE $256$~MiB; and exact repaired \code{LUNA+} R1CS/CRS audit ($761{,}052$ R1CS, $6.27$~GiB CRS, $\sim 5.42$~KiB).
 \end{itemize}
 
 \FloatBarrier
@@ -2016,9 +2091,9 @@ To eliminate ambiguity between proved mathematics, measured silicon, and securit
 \setlength{\parskip}{0pt}
 
 \bibitem{Ahm25}
-M.~Ahmadi, D.~Boneh, and S.~Setty.
-\newblock Standard-SIS designated-verifier lattice zkSNARKs.
-\newblock IACR Cryptology ePrint Archive, Report 2025/2099, 2025.
+M.~S.~Ahmadi, T.~Eghlidos, B.~Abdolmaleki, and N.~K.~Nguyen.
+\newblock A lattice-based designated verifier zkSNARK from standard assumptions.
+\newblock IACR Cryptology ePrint Archive, Report 2025/2099, 2025 (rev.~2026).
 
 \bibitem{AGL24}
 O.~Alrabiah, V.~Guruswami, and R.~Li.
@@ -2038,12 +2113,12 @@ O.~Alrabiah, R.~Goyal, and V.~Guruswami.
 \bibitem{ACFY24}
 G.~Arnon, A.~Chiesa, G.~Fenzi, and E.~Yogev.
 \newblock STIR: Reed-Solomon proximity testing with fewer queries.
-\newblock In \emph{Proc.\ CRYPTO 2024}, LNCS, pp.~380 to 413, 2024.
+\newblock In \emph{Proc.\ CRYPTO 2024}, LNCS~14929, pp.~380 to 413, 2024.
 
 \bibitem{ACFY25}
 G.~Arnon, A.~Chiesa, G.~Fenzi, and E.~Yogev.
 \newblock WHIR: Reed-Solomon proximity testing with super-fast verification.
-\newblock IACR Cryptology ePrint Archive, Report 2024/1586, 2024/2025.
+\newblock In \emph{Proc.\ EUROCRYPT 2025}, LNCS~15604, pp.~214 to 243, 2025 (ePrint 2024/1586).
 
 \bibitem{BBHR18}
 E.~Ben-Sasson, I.~Bentov, Y.~Horesh, and M.~Riabzev.
@@ -2083,17 +2158,22 @@ M.~Brehm, B.~Chen, B.~Fisch, N.~Resch, R.~D.~Rothblum, and H.~Zeilberger.
 \bibitem{CZ25}
 Y.~Chen and Z.~Zhang.
 \newblock Explicit folded Reed-Solomon and multiplicity codes achieve relaxed generalized Singleton bounds.
-\newblock In \emph{Proc.\ STOC 2025}, 2025.
+\newblock In \emph{Proc.\ STOC 2025}, pp.~1 to 12, 2025.
+
+\bibitem{DKT26}
+Q.~Dao, S.~D.~Kominers, and J.~Thaler.
+\newblock Reed-Solomon codes beyond Johnson: Efficient decoding and smaller cryptographic proofs.
+\newblock IACR Cryptology ePrint Archive, Report 2026/2056, November~2026.
 
 \bibitem{DFS24}
 T.~Debris-Alazard, P.~Fallahpour, and D.~Stehl\'e.
 \newblock Quantum oblivious LWE sampling and insecurity of standard model lattice-based SNARKs.
-\newblock In \emph{Proc.\ STOC 2024}, pp.~1829 to 1838, 2024.
+\newblock In \emph{Proc.\ STOC 2024}, pp.~423 to 434, 2024.
 
 \bibitem{DP24}
 B.~E.~Diamond and J.~Posen.
 \newblock Succinct arguments over towers of binary fields.
-\newblock IACR Cryptology ePrint Archive, Report 2023/1784, 2024.
+\newblock In \emph{Proc.\ EUROCRYPT 2025} (IACR Cryptology ePrint Archive, Report 2023/1784), 2025.
 
 \bibitem{ProxPrize}
 Ethereum Foundation.
@@ -2112,12 +2192,12 @@ A.~Gabizon.
 
 \bibitem{GG25}
 R.~Goyal and V.~Guruswami.
-\newblock Curve decoding and proximity gaps from subspace-design codes.
-\newblock Preprint, 2025/2026.
+\newblock Optimal proximity gaps for subspace-design codes and (random) Reed-Solomon codes.
+\newblock Electronic Colloquium on Computational Complexity (ECCC), Report TR25-166, November~2025 (rev.~2026; STOC~2026).
 
 \bibitem{GZ23}
 Z.~Guo and Z.~Zhang.
-\newblock Randomly punctured Reed-Solomon codes achieve the list decoding capacity over polynomial-sized alphabets.
+\newblock Randomly punctured Reed-Solomon codes achieve the list decoding capacity over polynomial-size alphabets.
 \newblock In \emph{Proc.\ FOCS 2023}, pp.~164 to 176, 2023.
 
 \bibitem{GK16}
@@ -2130,10 +2210,10 @@ V.~Guruswami and M.~Sudan.
 \newblock Improved decoding of Reed-Solomon and algebraic-geometry codes.
 \newblock \emph{IEEE Trans.\ Inf.\ Theory}, 45(6):1757 to 1767, 1999.
 
-\bibitem{Hab24}
+\bibitem{Hab22}
 U.~Hab\"ock.
-\newblock A summary on the FRI low degree test and mutual correlated agreement.
-\newblock IACR Cryptology ePrint Archive, Report 2024/1571, 2024.
+\newblock A summary on the FRI low degree test.
+\newblock IACR Cryptology ePrint Archive, Report 2022/1216, 2022 (rev.~2025).
 
 \bibitem{HKS26}
 P.~Harsha, M.~Kumar, and R.~Saptharishi.
@@ -2160,24 +2240,34 @@ F.~G.~Jeronimo.
 \newblock Algorithmic list decoding at capacity and optimal proximity gaps for Reed-Solomon codes.
 \newblock arXiv:2609.05870, September~2026.
 
+\bibitem{JXYZZ26}
+Y.~Jia, C.~Xing, C.~Yuan, J.~Zhang, and R.~Zhu.
+\newblock Reed-Solomon list size bounds beyond the Johnson radius and shorter proofs for multilinear polynomial commitments.
+\newblock IACR Cryptology ePrint Archive, Report 2026/3544, December~2026.
+
 \bibitem{Kam26}
 A.~Kambir\'e.
 \newblock Proximity gaps conjecture fails near capacity over prime fields.
 \newblock arXiv:2604.09724, April~2026.
+
+\bibitem{KTZ26}
+S.~D.~Kominers, J.~Thaler, and K.~Z.~Zheng.
+\newblock The one-and-a-half Johnson bound is tight for proximity gaps of general linear codes.
+\newblock Electronic Colloquium on Computational Complexity (ECCC), Report TR26-235, October~2026.
 
 \bibitem{Kop15}
 S.~Kopparty.
 \newblock List-decoding multiplicity codes.
 \newblock \emph{Theory of Computing}, 11(5):149 to 182, 2015.
 
-\bibitem{KTZ26}
-D.~Kogan, H.~Tov, and H.~Zeilberger.
-\newblock Tight proximity-gap thresholds for general linear codes via projective geometries.
-\newblock Preprint, 2026.
+\bibitem{LUNAplus26}
+Y.~Kume, R.~Steinfeld, A.~Sakzad, and M.~Yassi.
+\newblock LUNA+: More succinct post-quantum ZK-SNARKs from computational privacy.
+\newblock In \emph{Proc.\ ACM CCS 2026} (IACR Cryptology ePrint Archive, Report 2026/1639), 2026.
 
 \bibitem{LXYZ26}
-S.~Li, C.~Xing, C.~Yuan, and Y.~Zhu.
-\newblock Proximity gaps and mutual correlated agreement for algebraic-geometry codes.
+S.~Li, C.~Xing, C.~Yuan, and R.~Zhu.
+\newblock On proximity gaps for one-point algebraic geometric codes.
 \newblock arXiv:2610.39256, October~2026.
 
 \bibitem{LCH14}
@@ -2190,15 +2280,10 @@ V.~Lyubashevsky and G.~Seiler.
 \newblock Short, invertible elements in partially splitting cyclotomic rings and applications to lattice-based zero-knowledge proofs.
 \newblock In \emph{Proc.\ EUROCRYPT 2018}, LNCS~10820, pp.~204 to 224, 2018.
 
-\bibitem{LUNAplus26}
-C.~M\"uller, N.~Nguyen, and G.~Seiler.
-\newblock LUNA+: Compact designated-verifier lattice SNARKs for R1CS.
-\newblock IACR Cryptology ePrint Archive, Report 2026/1639, 2026.
-
 \bibitem{NS24}
 N.~K.~Nguyen and G.~Seiler.
 \newblock Greyhound: Fast polynomial commitments from lattices.
-\newblock In \emph{Proc.\ CRYPTO 2024}, LNCS, 2024 (ePrint 2024/118).
+\newblock In \emph{Proc.\ CRYPTO 2024}, LNCS~14929, pp.~243 to 275, 2024 (ePrint 2024/1293).
 
 \bibitem{Sti09}
 H.~Stichtenoth.

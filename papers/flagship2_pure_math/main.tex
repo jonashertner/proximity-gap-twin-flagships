@@ -150,19 +150,19 @@
 
 \begin{abstract}
 \noindent
-Two independent breakthroughs in Autumn~2026 broke the three-decade Johnson barrier for plain Reed-Solomon codes: hidden Hasse derivatives~\cite{BCPZZ26,Jer26,HKS26} beat $1 - \sqrt{R}$ over prime fields, while subspace-design codes~\cite{AGG26a,GG26} reached full list-decoding capacity $1 - R - \varepsilon$ and zero-loss curve mutual correlated agreement (MCA) in every characteristic. Yet those first-wave theorems left the true landscape hidden behind half-million-bit field exponents ($2^{509{,}208}$ bits and $n^{\exp^{(2)}(\Theta(\varepsilon^{-3}))}$), non-explicit domains, $q \ge N$ alphabet floors, $O(N \log N)$ encoding walls, univariate restrictions, and severe characteristic-$2$ obstructions~\cite{AGG26b,Zhu26}.
+Two independent breakthroughs in Autumn~2026 broke the three-decade Johnson barrier for plain Reed-Solomon codes: hidden Hasse derivatives~\cite{BCPZZ26,Jer26,HKS26} beat $1 - \sqrt{R}$ over prime fields, while subspace-design codes~\cite{AGG26a,GG25} reached full list-decoding capacity $1 - R - \varepsilon$ and zero-loss curve mutual correlated agreement (MCA) in every characteristic. Subsequent December~2026 work by Yuan and Zhu~\cite{YZ26} achieved explicit linear-size prime-field Reed-Solomon list decoding and optimal MCA, and Xing, Yuan, and Zhu~\cite{XYZ26} constructed explicit constant-alphabet one-point AG codes with polynomial-time list decoding. Yet across arbitrary characteristics, subspace-design proximity reductions, small-characteristic explicitness, prime-field $q < N$ curves, strict $O(N)$ codes, multivariate Reed-Muller codes, and characteristic-$2$ decoding, the true landscape remained hidden behind half-million-bit field exponents ($2^{509{,}208}$ bits and $n^{\exp^{(2)}(\Theta(\varepsilon^{-3}))}$), $q \ge N$ alphabet floors, $O(N \log N)$ encoding walls, and severe characteristic-$2$ obstructions~\cite{AGG26b,Zhu26}.
 
 This monograph redraws the exact boundaries of post-Johnson coding theory and algebraic geometry across seven connected developments:
 \begin{enumerate}[leftmargin=1.4em, itemsep=1.0pt, topsep=2pt, parsep=0pt]
-  \item \emph{Sharp $r = 2^{\Theta(1/\varepsilon)}$ dichotomy, laptop-field capacity RS MCA, and Koszul disproof (Section~2):} An eight-line multilinear closing lemma collapses the subspace-design order for capacity curve MCA from $2^{\Theta(\varepsilon^{-3})}$ to $2^{O(\ell/\varepsilon)}$ ($3{,}068.3\times$ at $\varepsilon = 0.10$), matched unconditionally by a five-line $\Z^s$ edge-isoperimetric lower bound $r = 2^{\Omega(R(1-R)/\varepsilon)}$. Abandoning subfields for direct bihomogeneous B\'ezout syzygy geometry yields strictly linear-field capacity RS curve MCA in $166.58$ to $243.76$-bit fields ($n = 2^{20}, 2^{24}$, all characteristics, joint failure $\le 2^{-100}$). Homogeneous degree-$2$ Koszul syzygies ($n = 8, k = 6, d = 133$, $\tau = 100/133 > 6/8$) refute zero-slack subspace GM-MDS.
-  \item \emph{Linear-field binary RS subspace designs and explicit-domain obstructions (Section~3):} Random binary RS evaluation sets achieve $\F_2$-subspace-design capacity at $q = 2^{O(1/\varepsilon^3)} n$ (low-rate $2^{O(1/\varepsilon^2)} n$; tightened constants $10.05$ to $258.72$~bits), whereas polynomial pullbacks, prime-field chords on $R \in (1/3, 1/2)$ (via Katz Betti blowup $N^{2N} \gg p^N$), V\'elu isogenies, and finite-field cyclic Frobenius collapse obstruct explicit domains even though $S_n$ big monodromy achieves $\tau(r) \le R + (r - 2)/n$ over $\F_q(t)$.
-  \item \emph{First explicit deterministic $O(N^3)$ constant-alphabet plain $F$-linear AG codes at capacity (Section~4):} Two-field decoupling $K_0 \subset K \subset F$ over Kummer-Garcia-Stichtenoth towers $F_n = T_n(\sqrt[L]{x_1})$ with distinct odd-prime degree blocks produces explicit constant-alphabet plain $F$-linear AG codes achieving GSB capacity list decoding ($|F| = \exp^{(3)}(O(1/\varepsilon))$) and zero-loss curve MCA, with Section~2 slashing the direction count $s_{\mathrm{dir}}$ by $447.5\times$ to $10{,}014.4\times$.
+  \item \emph{Sharp $r = 2^{\Theta(1/\varepsilon)}$ dichotomy, laptop-field capacity RS MCA, and semistable Koszul disproof (Section~2):} An eight-line multilinear closing lemma collapses the subspace-design order for capacity curve MCA from $2^{\Theta(\varepsilon^{-3})}$ to $2^{O(\ell/\varepsilon)}$ ($3{,}068.3\times$ at $\varepsilon = 0.10$), matched unconditionally by a five-line $\Z^s$ edge-isoperimetric lower bound $r = 2^{\Omega(R(1-R)/\varepsilon)}$. Abandoning subfields for direct bihomogeneous B\'ezout syzygy geometry yields strictly linear-field capacity RS curve MCA in $166.58$ to $243.76$-bit fields ($n = 2^{20}, 2^{24}$, all characteristics, joint failure $\le 2^{-100}$). Over every field $\K$ of every characteristic, the $35$-dimensional $S_7$-equivariant multilinear shift-invariant Koszul syzygy space $U_{35}$ at $n = 7, k = 5$ ($\dim K_i = 26$, $\tau = 26/35 > 5/7$) is provably strictly semistable (satisfying the strict Hall condition on every proper subspace) yet drops symbolic rank identically, refuting zero-slack subspace GM-MDS.
+  \item \emph{Linear-field binary RS subspace designs and explicit-domain obstructions (Section~3):} Complementing Yuan and Zhu's~\cite{YZ26} explicit prime-field construction, random binary RS evaluation sets achieve $\F_2$-subspace-design capacity at $q = 2^{O(1/\varepsilon^3)} n$ (low-rate $2^{O(1/\varepsilon^2)} n$; tightened constants $10.05$ to $258.72$~bits), whereas polynomial pullbacks, prime-field chords on $R \in (1/3, 1/2)$ (via Katz Betti blowup $N^{2N} \gg p^N$), V\'elu isogenies, and finite-field cyclic Frobenius collapse obstruct explicit domains even though $S_n$ big monodromy achieves $\tau(r) \le R + (r - 2)/n$ over $\F_q(t)$.
+  \item \emph{Explicit deterministic $O(N_n^3)$ constant-alphabet plain $F$-linear AG subspace-design codes at capacity (Section~4):} Two-field decoupling $K_0 \subset K \subset F$ over Kummer-Garcia-Stichtenoth towers $F_n = T_n(\sqrt[L]{x_1})$ with distinct odd-prime degree blocks and $L \mid (q - 1)$ produces explicit constant-alphabet plain $F$-linear AG subspace-design codes along geometric lengths $N_n \to \infty$, achieving combinatorial GSB capacity list decoding ($|F| = \exp^{(3)}(O(1/\varepsilon))$) and zero-loss degree-$\ell$ $F$-curve MCA, with Section~2 slashing the direction count $s_{\mathrm{dir}}$ by $447.5\times$ to $10{,}014.4\times$ (compared in detail with~\cite{XYZ26}).
   \item \emph{Deterministic $\poly(N)$-time prime-field curves breaking $q \ge N$ down to $q = p = (R + o(1))N$ (Section~5):} Extending hidden Hasse derivatives to curves (with sharp tame vs.\ wild pole increments) and derandomizing Serre's prime-field Golod-Shafarevich towers via smooth integral-basis Hochschild Frobenius lifts and zero-cheat $p$-adic Khuri-Makdisi torsion snapping breaks $q \ge N$ down to $q = p = (R + o(1))N$ with $g/N = O(1/\log p) \to 0$.
   \item \emph{Strict $O(N)$ capacity MCA, 2D expander ceilings, butterfly wall, and constrained Universal Johnson MCA (Section~6):} We prove the $\mathrm{PG}(2,q)$ barrier, polynomial-$a_0$ linear-time AEL curve MCA, the 2D Cayley ceiling $(1 - R)/(1 + R)$, the balanced-sampler wall $d \ge 2^{177.2}$, a $146.8$-bit unbalanced Bernstein right-degree sharpening ($2^{190.2} \to 2^{43.4}$ over $|K| > 2^{143.2}$), a canonical rate-preserving butterfly $\Omega(N \log N)$ wall, and evaluation-constrained Universal Johnson MCA closing~\cite{KTZ26}.
   \item \emph{Multivariate full-degree Reed-Muller curve MCA and exact tensor closure (Section~7):} Constant-factor all-normal hyperplane induction proves zero-loss curve MCA for $\RM_{\F_q}(\F_p^m, d)$ up to $1 - d/p - \gamma$ with field exponent divided by $m$, while tensor products satisfy $1 - \tau_{\otimes}(r) \ge \prod_{j=1}^m (1 - \tau_j(r))$.
   \item \emph{Complete characteristic-$2$ classification (Section~8):} Odd-period trace-collapse gaps and all-weight Hensel Lucas-Cartier reductions yield unconditional $\poly(N)$ beyond-Johnson decoders on $\mu_{2^e-3}$ ($\rho < 1/9$) and literal additive subspaces $V_d$ ($\rho < 1/4$, explicit $d = 2^k + 1$). Conversely, an exact $|\det(M_{\le W})| = 1$ unimodularity theorem proves every single-stage Frobenius-Hasse interpolator decouples identically beyond $\rho = 1/d_F^2$, complemented by a bi-graded Shifted-Pascal proof for $\ker(D^{(1)})$, $1{,}008/1{,}008$ certification of Zhu's $\F_{64}$ algebraic-differential curve, and two-stage escapes.
 \end{enumerate}
-A standalone zero-dependency Python~3 suite (\code{verify\_pure\_math\_flagship.py}) independently verifies all 18 check groups across Sections~2 to~8 in under ten seconds.
+A standalone zero-dependency Python~3 suite (\code{verify\_pure\_math\_flagship.py}) independently verifies all 18 check groups across Sections~2 to~8 in under twenty seconds.
 \end{abstract}
 
 % =============================================================================
@@ -170,11 +170,13 @@ A standalone zero-dependency Python~3 suite (\code{verify\_pure\_math\_flagship.
 \label{sec:intro}
 % =============================================================================
 
-For thirty years, the Johnson radius $1 - \sqrt{R}$ stood as both the algorithmic horizon and the conceptual ceiling of list decoding and proximity testing for plain Reed-Solomon codes~\cite{GS99,BCIKS20}. Within a single season in Autumn~2026, two radically different algebraic mechanisms brought that barrier down. First, Brakensiek, Chen, Putterman, Zhang, and Zheng~\cite{BCPZZ26} (arXiv:2609.08005), Jeronimo~\cite{Jer26}, and Harsha, Kumar, and Saptharishi~\cite{HKS26} discovered \emph{hidden Hasse derivatives}, showing that over prime fields of large characteristic, every Reed-Solomon evaluation set admits list decoding and proximity gaps beyond $1 - \sqrt{R}$. Weeks later, Alrabiah, Goyal, and Guruswami~\cite{AGG26a} (arXiv:2610.36215) and Guo and Guruswami~\cite{GG26} (arXiv:2610.39256) introduced \emph{subspace-design codes}, proving that plain Reed-Solomon codes over sufficiently large extension fields achieve full list-decoding capacity $1 - R - \varepsilon$ and zero-loss curve mutual correlated agreement (MCA) in \emph{every} characteristic.
+For thirty years, the Johnson radius $1 - \sqrt{R}$ stood as both the algorithmic horizon and the conceptual ceiling of list decoding and proximity testing for plain Reed-Solomon codes~\cite{GS99,BCIKS20}. Within a single season in Autumn~2026, two radically different algebraic mechanisms brought that barrier down. First, Brakensiek, Chen, Putterman, Zhang, and Zheng~\cite{BCPZZ26} (arXiv:2609.08005), Jeronimo~\cite{Jer26}, and Harsha, Kumar, and Saptharishi~\cite{HKS26} discovered \emph{hidden Hasse derivatives}, showing that over prime fields of large characteristic, every Reed-Solomon evaluation set admits list decoding and proximity gaps beyond $1 - \sqrt{R}$. Weeks later, Alrabiah, Goyal, and Guruswami~\cite{AGG26a} (arXiv:2610.36215) and Goyal and Guruswami~\cite{GG25} (building on subspace-design codes) proved that plain Reed-Solomon codes over sufficiently large extension fields achieve full list-decoding capacity $1 - R - \varepsilon$ and zero-loss curve mutual correlated agreement (MCA) in \emph{every} characteristic.
 
-Yet as soon as the celebration settled, those first-wave theorems revealed a forbidding terrain of astronomical exponents and sharp structural exclusions. Turning subspace-design list decoding into capacity curve proximity via~\cite{AGG26a} forced a subspace-design order $r = 2^{\Theta(\varepsilon^{-3})}$ (already past $2^{168{,}004}$ at $\varepsilon = 0.10$) and explicit field sizes $q = n^{\exp^{(2)}(\Theta(\varepsilon^{-3}))}$, with $2^{509{,}208}$ bits demanded by standard parameterizations. That half-million-bit exponent felt almost inevitable because existing closing lemmas multiplied an entire bad list of size $a_0 = \Theta(\varepsilon^{-3})$ by unbounded powers of curve parameters, inflating a monomial box of volume $2^{\Theta(a_0)}$. Meanwhile, hidden derivatives required characteristic $p > N$ and collapsed completely in characteristic~$2$, where Cartier degeneracy and exponential-list counterexamples~\cite{AGG26b,Zhu26} (arXiv:2611.07607) seemed to bar any algebraic decoder. Five further questions stood wide open: whether linear-field Reed-Solomon subspace designs can be made explicit, whether constant-alphabet plain $F$-linear AG codes can reach capacity deterministically, whether prime-field curves can break the $q \ge N$ floor in $\poly(N)$ time, whether strict $O(N)$ linear-time codes can preserve capacity proximity, and whether full-degree multivariate Reed-Muller codes admit curve MCA.
+In parallel with and closely related to the present work, two December~2026 papers achieved major explicit milestones via algebraic and prime-field techniques: Yuan and Zhu~\cite{YZ26} (arXiv:2612.20746) constructed explicit Reed-Solomon codes over prime fields $\F_p$ of strictly linear size $p - 1 > \frac{L+1}{2} n$ achieving optimal average-radius list decoding up to $1 - R - \varepsilon$ in deterministic $\poly(n)$ time together with optimal MCA; and Xing, Yuan, and Zhu~\cite{XYZ26} (arXiv:2612.40389) constructed explicit one-point algebraic geometry codes over constant alphabets $p^{O_\varepsilon(1)}$ for every prime $p$ and every sufficiently large length $n$, with both explicit construction and capacity list decoding running in deterministic $\poly(n)$ time. Sections~2, 3, and~4 compare our theorems in detail against~\cite{YZ26} and~\cite{XYZ26}: whereas~\cite{YZ26} resolves explicit linear-field list decoding and MCA over large prime fields and~\cite{XYZ26} achieves algorithmic constant-alphabet one-point AG list decoding for every large $n$, our monograph establishes sharp arbitrary-characteristic subspace-design dichotomies, concrete $166.58$-to-$243.76$-bit all-characteristic curve MCA, explicit constant-alphabet $\F_2$-subspace-design AG codes yielding zero-loss degree-$\ell$ $F$-curve MCA, deterministic $\poly(N)$-time prime-field curves breaking $q \ge N$, strict $O(N)$ linear-time capacity MCA, multivariate Reed-Muller curve MCA, and a complete characteristic-$2$ decoding classification.
 
-This monograph resolves that post-October-2026 landscape by redrawing the exact map along all three axes of coding theory and algebraic geometry: \emph{alphabet size, explicitness, and curves} (Sections~2 to~5), \emph{linear-time and multivariate structure} (Sections~6 and~7), and \emph{characteristic~$2$ decoding} (Section~8). Every positive breakthrough is paired with the exact matching obstruction that shows where the technique stops. A companion monograph~\cite{Her26a} develops the orthogonal cryptographic and systems frontier (Parts~I to~V of~\cite{Her26a}): exact non-asymptotic bit security on production SNARK prime fields (\code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, \code{BLS12-381}), extension-field Kambir\'e counterexamples, consecutive-power folded FRI, live Apple-silicon Metal-GPU $\F_{2^{16}}$ Sub-Hermitian Tensor AG-WHIR proving, strict-$O(N)$ polylogarithmic proof-size floors, and the $128$-bit post-quantum laptop proof-size frontier. The present work is strictly devoted to the underlying pure mathematics of coding theory, algebraic geometry, and finite-field combinatorics.
+Indeed, across the general post-October-2026 landscape, first-wave subspace-design theorems left behind astronomical exponents and sharp structural exclusions. Turning subspace-design list decoding into capacity curve proximity via~\cite{AGG26a} forced a subspace-design order $r = 2^{\Theta(\varepsilon^{-3})}$ (already past $2^{168{,}004}$ at $\varepsilon = 0.10$) and explicit field sizes $q = n^{\exp^{(2)}(\Theta(\varepsilon^{-3}))}$, with $2^{509{,}208}$ bits demanded by standard parameterizations. That half-million-bit exponent felt almost inevitable because existing closing lemmas multiplied an entire bad list of size $a_0 = \Theta(\varepsilon^{-3})$ by unbounded powers of curve parameters, inflating a monomial box of volume $2^{\Theta(a_0)}$. Meanwhile, hidden derivatives required characteristic $p > N$ and collapsed completely in characteristic~$2$, where Cartier degeneracy and exponential-list counterexamples~\cite{AGG26b,Zhu26} (arXiv:2611.07607, arXiv:2610.15815) seemed to bar any algebraic decoder. Five further questions stood wide open: whether linear-field binary Reed-Solomon subspace designs exist and can be made explicit, whether constant-alphabet plain $F$-linear AG codes achieve $\F_2$-subspace-design capacity and zero-loss curve MCA deterministically, whether prime-field curves can break the $q \ge N$ floor in $\poly(N)$ time, whether strict $O(N)$ linear-time codes can preserve capacity proximity, and whether full-degree multivariate Reed-Muller codes admit curve MCA.
+
+This monograph resolves that post-October-2026 landscape by redrawing the exact map along all three axes of coding theory and algebraic geometry: \emph{alphabet size, explicitness, and curves} (Sections~2 to~5), \emph{linear-time and multivariate structure} (Sections~6 and~7), and \emph{characteristic~$2$ decoding} (Section~8). Every positive breakthrough is paired with the exact matching obstruction that shows where the technique stops. A companion monograph~\cite{Her26a} develops the orthogonal cryptographic and systems frontier (Parts~I to~V of~\cite{Her26a}, building on STIR~\cite{ACFY24}, WHIR~\cite{ACFY25}, and Binius~\cite{DP25}): exact non-asymptotic bit security on production SNARK prime fields (\code{KoalaBear}, \code{BabyBear}, \code{Goldilocks}, \code{BN254}, \code{BLS12-381}), extension-field Kambir\'e counterexamples~\cite{Kam26}, consecutive-power folded FRI, live Apple-silicon Metal-GPU $\F_{2^{16}}$ Sub-Hermitian Tensor AG-WHIR proving, strict-$O(N)$ polylogarithmic proof-size floors, and the $128$-bit post-quantum laptop proof-size frontier. The present work is strictly devoted to the underlying pure mathematics of coding theory, algebraic geometry, and finite-field combinatorics.
 
 Table~\ref{tab:master-atlas} gives the complete seven-part atlas of our results, Figure~\ref{fig:alphabet-landscape} depicts the overarching alphabet-size collapse and orthogonal frontiers, and the box below previews the five algebraic mechanisms that carry the monograph. Throughout, every section opens with a geometric overview, every major theorem is preceded by a brief plain-language intuition before formal notation enters, and every numerical bound, finite-field witness, and algebraic identity is independently certified in \code{verify\_pure\_math\_flagship.py}.
 
@@ -190,9 +192,9 @@ Table~\ref{tab:master-atlas} gives the complete seven-part atlas of our results,
 \textbf{Sec.} & \textbf{Regime} & \textbf{Main Proved Theorems \& Sharp Frontier} & \textbf{Mode} & \textbf{Key Bound / Wall} \\
 \midrule
 \textbf{\ref{sec:monument1}} & Capacity RS MCA \& Subspace GM-MDS &
-  Multilinear closing (Thm.~\ref{thm:multilinear}) + $\Z^s$ edge-isoperimetric LB (Thm.~\ref{thm:isoperimetric}) pin down $r = 2^{\Theta(1/\varepsilon)}$. Direct $\F_q$-syzygy MCA (Thm.~\ref{thm:laptop-mca}) bypasses subfields. Hom.\ deg-$2$ Koszul syzygies refute zero-slack GM-MDS (Thm.~\ref{thm:koszul}). &
+  Multilinear closing (Thm.~\ref{thm:multilinear}) + $\Z^s$ edge-isoperimetric LB (Thm.~\ref{thm:isoperimetric}) pin down $r = 2^{\Theta(1/\varepsilon)}$. Direct $\F_q$-syzygy MCA (Thm.~\ref{thm:laptop-mca}) bypasses subfields. Strictly semistable $S_7$-module $U_{35}$ refutes zero-slack GM-MDS (Thm.~\ref{thm:koszul}). &
   Exist.\ (all char) &
-  $166.58$ to $243.76$~bits ($n = 2^{20}, 2^{24}$); $n = 8, d = 133$, $\tau = \frac{100}{133} > \frac{6}{8}$ \\
+  $166.58$ to $243.76$~bits ($n = 2^{20}, 2^{24}$); $n = 7, d = 35$, $\tau = \frac{26}{35} > \frac{5}{7}$ \\
 \addlinespace[3pt]
 \textbf{\ref{sec:monument2}} & Linear-Field RS SD \& Obstructions &
   Binary RS subspace designs at $q = 2^{O(\varepsilon^{-3})} n$ (Thm.~\ref{thm:linear-sd}). Pullback barrier (Thm.~\ref{thm:pullback}), prime chord / Katz-Betti $N^{2N} \gg p^N$ wall (Thm.~\ref{thm:prime-obstructions}), $S_n$ monodromy $\tau \le R + \frac{r-2}{n}$ vs.\ Frobenius collapse \& V\'elu wall (Thm.~\ref{thm:monodromy}). &
@@ -200,8 +202,8 @@ Table~\ref{tab:master-atlas} gives the complete seven-part atlas of our results,
   $10.05$ to $258.72$~bits; $R \in (\frac{1}{3}, \frac{1}{2})$ 4-fold wall; V\'elu gap $= 2$ \\
 \addlinespace[3pt]
 \textbf{\ref{sec:monument3}} & Constant-Alphabet Explicit AG Codes &
-  Two-field decoupling $K_0 \subset K \subset F$ (Thm.~\ref{thm:two-field}) over Kummer-GS towers with distinct odd-prime $d_j$ (Thm.~\ref{thm:kummer-gs}) gives plain $F$-linear capacity AG codes + $s_{\mathrm{dir}}$ cascade (Cor.~\ref{cor:cascade}). &
-  Det.\ $O(N^3)$ &
+  Two-field decoupling $K_0 \subset K \subset F$ (Thm.~\ref{thm:two-field}) over Kummer-GS2 towers with distinct odd-prime $d_j$ and $L \mid (q - 1)$ (Thm.~\ref{thm:kummer-gs}) gives plain $F$-linear capacity SD AG codes + $s_{\mathrm{dir}}$ cascade (Cor.~\ref{cor:cascade}). &
+  Det.\ $O(N_n^3)$ &
   $|F| = \exp^{(3)}(O(\varepsilon^{-1}))$; $447.5\times$ to $10{,}014.4\times$ $s_{\mathrm{dir}}$ drop \\
 \addlinespace[3pt]
 \textbf{\ref{sec:monument4}} & Prime-Field Curves Breaking $q \ge N$ &
@@ -274,8 +276,8 @@ Table~\ref{tab:master-atlas} gives the complete seven-part atlas of our results,
   % Row 1 (bottom): Section 4 Thm 4.2
   \node[draw=black!90, line width=0.95pt, fill=black!10, rounded corners=2pt, align=center, font=\scriptsize,
         minimum width=5.00cm, inner sep=3.5pt] (r1) at (2.95, 0.78) {%
-    \textbf{Thm.~\ref{thm:kummer-gs} (Det.\ $O(N^3)$ Kummer-GS AG)}\\
-    Constant $|F| = O_\varepsilon(1)$, independent of $N$};
+    \textbf{Thm.~\ref{thm:kummer-gs} (Det.\ $O(N_n^3)$ Kummer-GS2 AG)}\\
+    Constant $|F| = O_\varepsilon(1)$, independent of $N_n$};
 
   % Right panel: Orthogonal Structural & Characteristic-2 Frontiers (cleanly separated at x in [10.65, 16.05])
   \node[draw=black!65, dashed, fill=black!2, rounded corners=2pt, align=left, font=\scriptsize,
@@ -301,12 +303,14 @@ Table~\ref{tab:master-atlas} gives the complete seven-part atlas of our results,
 \label{fig:alphabet-landscape}
 \end{figure}
 
+\FloatBarrier
+
 \begin{summarybox}{Five Crown-Jewel Mechanisms at a Glance}
 Beneath the individual theorems, five compact algebraic and combinatorial mechanisms drive the monograph:
 \begin{enumerate}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt, parsep=0pt]
   \item \textbf{Multilinear hypercube closing vs.\ $\Z^s$ edge isoperimetry (Section~\ref{sec:monument1}):} An eight-line decreasing-slice filtration on $\{0,\dots,B+\ell-1\}^{s-2}$ collapses subfield-design curve MCA to $r = 2^{O(\ell/\varepsilon)}$, while a five-line induction proving $|E^+_{\Z^s}(A)| \le \frac{1}{2}|A|\log_2|A|$ shows that no black-box subfield argument can ever break $r = 2^{\Omega(R(1-R)/\varepsilon)}$.
   \item \textbf{Collapsed-zero-syzygy bihomogeneous B\'ezout trees (Section~\ref{sec:monument1}):} Dropping subfields entirely and working on the direct $\F_q$-linear curve syzygy space $Z(\boldsymbol{\beta}) \le \F_q^{s_0}$ collapses every coordinate with $\le \ell + 1$ agreements into the single zero kernel, landing self-contained $128$-bit capacity RS curve MCA in $166.58$-bit laptop fields.
-  \item \textbf{Two-field decoupling + Kummer-over-GS towers (Section~\ref{sec:monument3}):} Separating the tiny coefficient field $K_0 = \F_2$ from the tower's constant field $K = \F_{q^2}$ and adjoining $y^L = x_1$ (for $L = \prod d_j$ a product of distinct odd primes) on top of the second Garcia-Stichtenoth $2$-group tower yields deterministic $O(N^3)$ constant-alphabet plain $F$-linear AG codes at capacity.
+  \item \textbf{Two-field decoupling + Kummer-over-GS2 towers (Section~\ref{sec:monument3}):} Separating the tiny coefficient field $K_0 = \F_2$ from the tower's constant field $K = \F_{q^2}$ and adjoining $y^L = x_1$ (for $L = \prod d_j \mid (q - 1)$, a product of distinct odd primes) on top of the second Garcia-Stichtenoth $2$-group tower~\cite{GS96} yields deterministic $O_{r,\varepsilon}(N_n^3)$ constant-alphabet plain $F$-linear AG subspace-design codes at capacity along geometric lengths $N_n \to \infty$.
   \item \textbf{Zero-plane-model Hochschild Frobenius lifts + $p^{N-1}$ Khuri-Makdisi torsion snapping (Section~\ref{sec:monument4}):} Replacing singular plane models by smooth finite flat integral-basis charts turns $p$-adic Frobenius lifts and Gauss-Manin connections into one-line Hochschild formulas, while multiplying any rough lift by $p^{N_{\mathrm{target}}-1}$ annihilates the formal-group kernel in one shot with $100\%$ unit pivots.
   \item \textbf{Unimodular $|\det(M_{\le W})| = 1$ reverse-Taylor decoupling (Section~\ref{sec:monument7}):} A cyclic-shift weight bijection proves that every single-stage Frobenius-Hasse elimination matrix is square and unimodular over $\Z$, hence invertible mod every prime $p$, explaining in six lines why single-stage characteristic-$2$ decoding hits a razor-sharp wall at $\rho = 1/d_F^2$ ($\rho = 1/4$ on $V_d$, $\rho = 1/9$ on $\mu_{2^e-3}$).
 \end{enumerate}
@@ -366,17 +370,18 @@ Let $\K \subseteq \F$ be fields, $\cC \subseteq \F^n$ an $\F$-linear code of rat
   \qquad
   D \;:=\; \bigl(2(B + \ell) + (s - 2) B\bigr)(B + \ell)^{s-3}.
 \end{equation}
-Set $b_0 := \ell + \lceil 4\ell/\varepsilon \rceil$, $a_0 := \lceil b_0\,((1 - \tau_{\cC,\K}(1))/\varepsilon_{\mathrm{eff}})^{s-1} \rceil$, and let $L := \lceil (1 - \tau_{\cC,\K}(1))/(\varepsilon_{\mathrm{eff}} - \delta_{\mathrm{ld}})\rceil$ denote any $(R + \varepsilon - \varepsilon_{\mathrm{eff}}/4, L)$-list-size bound of $\cC$ (in particular $L \le \lceil 8/\varepsilon\rceil \le D$ whenever $\varepsilon_{\mathrm{eff}} \ge \frac{3}{4}\varepsilon$ and $\tau(D) \le R + \varepsilon/4$). Then $\cC$ satisfies degree-$\ell$ $\F$-curve MCA at agreement $\alpha = R + \varepsilon$ with error at most
+Set $b_0 := \ell + \lceil 2\ell/\eta \rceil$ for any list-decoding margin $\eta \in (0, \varepsilon_{\mathrm{eff}})$ (for instance $\eta = \varepsilon/2$ when $\varepsilon_{\mathrm{eff}} \ge \frac{5}{8}\varepsilon$, or $\eta = \varepsilon/4$ when $\varepsilon_{\mathrm{eff}} \ge \frac{3}{4}\varepsilon$), $a_0 := \lceil b_0\,((1 - \tau_{\cC,\K}(1))/\varepsilon_{\mathrm{eff}})^{s-1} \rceil$, and let $L := \lceil (1 - \tau_{\cC,\K}(1))/(\varepsilon_{\mathrm{eff}} - \eta)\rceil \le D$ be the resulting $(R + \varepsilon - \eta, L)$-list-size bound of $\cC$ (guaranteed by~\cite{AGG26a} Corollary~2.5 since $\tau_{\cC,\K}(L) \le \tau_{\cC,\K}(D) \le R + \varepsilon - \varepsilon_{\mathrm{eff}}$). Then $\cC$ satisfies degree-$\ell$ $\F$-curve MCA at agreement $\alpha = R + \varepsilon$ with error at most
 \[
-  \delta \;\le\; \frac{\ell n L + a_0}{|\F|}.
+  \delta \;\le\; \frac{\ell n L + a_0}{|\F|}
 \]
+(vacuous whenever $|\F| \le \ell n L + a_0$, and holding with $|\F| > \ell \binom{L+1}{2}$ whenever $n \ge (L + 1)/2$).
 In particular, at $\ell = B = 1$ and $\varepsilon_{\mathrm{eff}} = \frac{3}{4}\varepsilon$, we have $s = \lfloor 4/\varepsilon_{\mathrm{eff}}\rfloor - 1$ and $D = (s + 2)2^{s-3} = O(\varepsilon^{-1} 2^{16/(3\varepsilon)})$, slashing the required subspace-design order from~\cite{AGG26a} Corollary~8.2 ($\log_2 r = 168{,}004.3$ at $\varepsilon = 0.10$, $1{,}312{,}005.3$ at $\varepsilon = 0.05$) down to $\log_2 D = 54.75$ ($3{,}068.3\times$ smaller) and $108.74$ ($12{,}065.4\times$ smaller), respectively.
 \end{theorem}
 
 \begin{proof}
-Suppose $u_0, \dots, u_\ell \in \F^n$ fail degree-$\ell$ $\F$-curve MCA at agreement $\alpha = R + \varepsilon$, yet the bad set $Z := \{z \in \F : \exists c_z \in \cC,\; |\Agr(u(z), c_z)| \ge \alpha n\}$ has size $|Z| > \ell n L + a_0$. Let $\cM := \spn_\F\{c_z : z \in Z\} \subseteq \cC$.
+Suppose $u_0, \dots, u_\ell \in \F^n$ fail degree-$\ell$ $\F$-curve MCA at agreement $\alpha = R + \varepsilon$, yet the bad set $Z := \{z \in \F : \exists c_z \in \cC,\; |\Agr(u(z), c_z)| \ge \alpha n\}$ has size $|Z| > \ell n L + a_0$ (in particular $|\F| > \ell n L + a_0$). Fix one witness $c_z \in \cC$ per $z \in Z$, and let $\cM := \spn_\F\{c_z : z \in Z\} \subseteq \cC$.
 
-\pstep{Step~1 (Bounding $\dim_\F \cM \le s - 1$ via the multilinear box)} Assume for contradiction that $\dim_\F \cM \ge s$, and select $z_1, \dots, z_s \in Z$ whose witnesses $c_1, \dots, c_s \in \cC$ are $\F$-linearly independent. Perform an affine change of parameter so that $z_1, z_2$ become distinguished pivot points and define $\alpha_t := z_{t+2}$ for $t = 1, \dots, m := s - 2$ (using the homogeneous Vandermonde coordinates $(1, z_j, \dots, z_j^\ell)$ on the remaining $s - 2$ points; after shifting $z \mapsto z - z_1$, we work directly with $z_3, \dots, z_s$). Apply Lemma~\ref{lem:multilinear-closing} to $(\alpha_1, \dots, \alpha_{s-2})$ to obtain $U_B$ and $V^{(t)}_{B-1}$, and form the $\K$-subspace of $\cC$:
+\pstep{Step~1 (Bounding $\dim_\F \cM \le s - 1$ via the multilinear box)} Assume for contradiction that $\dim_\F \cM \ge s$, and select $z_1, \dots, z_s \in Z$ whose witnesses $c_1, \dots, c_s \in \cC$ are $\F$-linearly independent (hence $z_1, \dots, z_s$ are pairwise distinct). Apply the affine reparameterization $\tilde z := (z - z_1)/(z_2 - z_1)$, which maps $z_1 \mapsto 0$ and $z_2 \mapsto 1$ while preserving the space of degree-$\le \ell$ curves $\tilde u(\tilde z) = \sum_{j=0}^\ell \tilde z^j \tilde u_j$ and all agreement sets identically; drop tildes so $z_1 = 0$, $z_2 = 1$, and set $\alpha_t := z_{t+2}$ for $t = 1, \dots, m := s - 2$. Apply Lemma~\ref{lem:multilinear-closing} to $(\alpha_1, \dots, \alpha_{s-2})$ to obtain $U_B$ and $V^{(t)}_{B-1}$, and form the $\K$-subspace of $\cC$:
 \[
   W \;:=\; \bigl(U_B \cdot c_1\bigr) \;\oplus\; \bigl(U_B \cdot c_2\bigr) \;\oplus\; \bigoplus_{t=1}^{s-2} \bigl(V^{(t)}_{B-1} \cdot c_{t+2}\bigr) \;\le_\K\; \cC.
 \]
@@ -385,7 +390,7 @@ Because $c_1, \dots, c_s$ are $\F$-linearly independent, the sum is direct over 
   M \;:=\; \dim_\K W \;=\; 2 \dim_\K U_B + \sum_{t=1}^{s-2} \dim_\K V^{(t)}_{B-1} \;\le\; 2(B + \ell)^{s-2} + (s - 2) B (B + \ell)^{s-3} \;=\; D.
 \]
 
-\pstep{Step~2 (Coordinate-kernel accounting)} At any coordinate $i \in [n]$, let $S_i := \{t \in [s] : c_{t,i} = u(z_t)_i\}$. Whenever $t \in S_i$ with $t \ge 3$, every $v \in V^{(t-2)}_{B-1}$ satisfies $v \cdot z_t^j \in U_B$ for all $0 \le j \le \ell$ by Lemma~\ref{lem:multilinear-closing}(2). Thus for every coordinate $i \in [n]$, evaluating $W$ at $i$ maps $V^{(t-2)}_{B-1} \cdot c_t$ into $\sum_{j=0}^\ell (U_B \cdot u_{j,i})$ whenever $t \in S_i$, and likewise $U_B \cdot c_1, U_B \cdot c_2$ map into $\sum_{j=0}^\ell (U_B \cdot u_{j,i})$ whenever $1 \in S_i$ or $2 \in S_i$. More sharply, for each $i \in [n]$, the image $\mathrm{ev}_i(W_i)$ of the agreeing summands $W_i := \bigoplus_{t \in S_i} (\text{block } t)$ lies inside the $\K$-subspace $\sum_{j=0}^\ell U_B \cdot u_{j,i}$ of $\K$-dimension at most $(\ell + 1) \dim_\K U_B$. Hence
+\pstep{Step~2 (Coordinate-kernel accounting)} At any coordinate $i \in [n]$, let $S_i := \{t \in [s] : c_{t,i} = u(z_t)_i\}$. Because $z_1 = 0$ and $z_2 = 1$, we have $u(z_1)_i = u_{0,i}$ and $u(z_2)_i = \sum_{j=0}^\ell u_{j,i}$, so whenever $1 \in S_i$ or $2 \in S_i$, evaluating $U_B \cdot c_1$ or $U_B \cdot c_2$ at $i$ lands directly inside $\sum_{j=0}^\ell (U_B \cdot u_{j,i})$. Whenever $t \in S_i$ with $t \ge 3$, every $v \in V^{(t-2)}_{B-1}$ satisfies $v \cdot z_t^j \in U_B$ for all $0 \le j \le \ell$ by Lemma~\ref{lem:multilinear-closing}(2), so evaluating $V^{(t-2)}_{B-1} \cdot c_t$ at $i$ also lands inside $\sum_{j=0}^\ell (U_B \cdot u_{j,i})$. Thus the agreeing sub-block $W_i := \bigoplus_{t \in S_i} (\text{block } t)$ maps under $\mathrm{ev}_i$ into $\sum_{j=0}^\ell U_B \cdot u_{j,i}$ (of $\K$-dimension at most $(\ell + 1)\dim_\K U_B$), giving
 \[
   \dim_\K \Ker(\mathrm{ev}_i|_W) \;\ge\; \dim_\K W_i - (\ell + 1) \dim_\K U_B.
 \]
@@ -397,7 +402,9 @@ Summing over $i \in [n]$ and using $\sum_{i=1}^n \mathbf{1}[t \in S_i] \ge \alph
 \]
 By Lemma~\ref{lem:multilinear-closing}(3), $M = 2\dim_\K U_B + \sum_{t=1}^{s-2} \dim_\K V^{(t)}_{B-1} \ge \bigl(2 + \frac{B}{B+\ell}(s - 2)\bigr)\dim_\K U_B$. Plugging in the minimal integer $s$ from~\eqref{eq:thm21-s-D} gives $\varepsilon_{\mathrm{eff}}\bigl(2 + \frac{B}{B+\ell}(s - 2)\bigr) > \ell + 1$, whence $\frac{(\ell + 1)\dim_\K U_B}{M} < \varepsilon_{\mathrm{eff}}$ and $\tau_{\cC,\K}(D) > \alpha - \varepsilon_{\mathrm{eff}} = R + \varepsilon - \varepsilon_{\mathrm{eff}}$, contradicting the hypothesis.
 
-\pstep{Step~3 (Direct $\F$-subspace pruning on $\cM$)} Because $\dim_\F \cM \le s - 1$, we do not repeat the $\K$-subspace-design bound on $\cM$: instead, run standard iterative $\F$-subspace pruning (as in~\cite{AGG26a} Lemma~8.3) inside the $(s-1)$-dimensional $\F$-space $\cM$. If no single $(\ell + 1)$-tuple $(c_0, \dots, c_\ell)$ agrees with $(u_0, \dots, u_\ell)$ on $\ge \alpha n$ coordinates, every coordinate-correlated subfamily of curves in $\cM$ contains at most $\ell n L$ parameters from $Z$ plus at most $a_0 = \lceil b_0 ((1 - \tau_{\cC,\K}(1))/\varepsilon_{\mathrm{eff}})^{s-1} \rceil$ parameters whose witnesses span a strictly smaller $\F$-subspace of $\cM$ at each step, yielding $|Z| \le \ell n L + a_0$.
+\pstep{Step~3 (Direct $\F$-subspace pruning on $\cM$ and zero-loss exact-support MCA)} Let $\mathcal{H} \subseteq \cC^{\ell+1}$ be the set of all degree-$\ell$ codeword curves $\mathbf{c} = (c_0, \dots, c_\ell)$ agreeing with $(u_0, \dots, u_\ell)$ on at least $(\alpha - \eta) n$ coordinates. Because $\cC$ is $(\alpha - \eta, L)$-list-decodable (and $|\mathcal{H}| \le L$ by evaluating at any parameter $z^* \in \F$ avoiding the at most $\ell \binom{L+1}{2}$ pairwise collisions among any $L + 1$ curves in $\mathcal{H}$, passing to a finite extension of $\F$ if needed since $\tau_{\cC,\K}(L)$ is invariant under base extension by the Filtration Lemma Theorem~\ref{thm:ael-mca}(1)), we have $|\mathcal{H}| \le L$. By assumption, every $\mathbf{c} \in \mathcal{H}$ has exact agreement set $T(\mathbf{c}) := \{i \in [n] : c_j(i) = u_j(i)\ \forall j\}$ of size $|T(\mathbf{c})| < \alpha n$, so any $z \in Z$ with $c_z = \mathbf{c}(z)$ must hit an accidental agreement at some coordinate $i \notin T(\mathbf{c})$. Each coordinate outside $T(\mathbf{c})$ admits at most $\ell$ roots of $\sum_{j=0}^\ell (c_j(i) - u_j(i)) z^j = 0$, removing at most $\ell n L$ parameters from $Z$.
+
+The remaining set $Z_{\mathrm{rem}} \subseteq Z$ satisfies $|Z_{\mathrm{rem}}| > a_0$ and contains no subset $Z'$ of size $b_0$ lying on a single degree-$\ell$ codeword curve (otherwise double-counting agreements over $[n] \times Z'$ gives $|T(\mathbf{c})| \ge (\alpha - \ell/b_0)n \ge (\alpha - \eta)n$, contradicting removal of $\mathcal{H}$). We now prune $\cM_{\mathrm{rem}} := \spn_\F\{c_z : z \in Z_{\mathrm{rem}}\}$ (which has $m := \dim_\F \cM_{\mathrm{rem}} \le s - 1$ by Step~1): construct a random subset $S \subseteq [n]$ of size at most $m$ iteratively. At step~$t$ ($U_0 := \cM_{\mathrm{rem}}$), if $U_{t-1} \ne \{0\}$, pick any nonzero $w \in U_{t-1}$ and let $I_t := \{i \in [n] : w_i \ne 0\}$; since $\dim_\K(\K \cdot w) = 1$, $|I_t| \ge (1 - \tau_{\cC,\K}(1)) n$. Sampling $i_t \in I_t$ uniformly at random gives $\Pr[i_t \in \Agr(c_z, u(z))] \ge \frac{\alpha n - \tau_{\cC,\K}(1) n}{|I_t|} \ge \frac{\varepsilon_{\mathrm{eff}}}{1 - \tau_{\cC,\K}(1)}$ for every $z \in Z_{\mathrm{rem}}$ (using $\alpha - \tau_{\cC,\K}(1) \ge \alpha - \tau_{\cC,\K}(D) \ge \varepsilon_{\mathrm{eff}}$), while $U_t := \{v \in U_{t-1} : v_{i_t} = 0\}$ satisfies $\dim_\F U_t \le \dim_\F U_{t-1} - 1$. Repeating until $U_{|S|} = \{0\}$ yields a subset $S$ of size $|S| \le m \le s - 1$ such that $\mathbb{E}[|\{z \in Z_{\mathrm{rem}} : S \subseteq \Agr(c_z, u(z))\}|] \ge |Z_{\mathrm{rem}}| \bigl(\frac{\varepsilon_{\mathrm{eff}}}{1 - \tau_{\cC,\K}(1)}\bigr)^{s-1} > b_0$. Fixing an outcome $S$ attaining $> b_0$ surviving parameters $Z' \subseteq Z_{\mathrm{rem}}$: because $U_{|S|} = \{0\}$, the restriction map $\mathrm{ev}_S : \cM_{\mathrm{rem}} \hookrightarrow \F^S$ is injective, so the unique linear inverse $\mathrm{ev}_S^{-1}$ maps the degree-$\ell$ polynomial curve $z \mapsto u(z)|_S$ to a single degree-$\ell$ codeword curve $\mathbf{c} \in \cC^{\ell+1}$ satisfying $c_z = \mathbf{c}(z)$ for all $z \in Z'$ ($|Z'| > b_0$), contradiction. Hence $|Z| \le \ell n L + a_0$.
 \end{proof}
 
 \subsection{Matching Unconditional \texorpdfstring{$\Z^s$}{Z\string^s} Grid-Isoperimetric Barrier \texorpdfstring{$r = 2^{\Omega(R(1-R)/\varepsilon)}$}{r = 2\string^(Omega(R(1-R)/eps))}}
@@ -418,7 +425,7 @@ We induct on $|A|$. The base case $|A| = 1$ gives $0 \le 0$. For $|A| \ge 2$, ch
 \[
   |E^+_{\Z^s}(A)| \;\le\; \sum_k \frac{1}{2} n_k \log_2 n_k + \sum_k \min(n_k, n_{k+1}).
 \]
-Order the nonempty slice sizes or pair adjacent slices: since $\min(u, v) \le \frac{1}{2}\bigl((u + v)\log_2(u + v) - u\log_2 u - v\log_2 v\bigr)$ for all $u, v \ge 0$ (by concavity of $x \mapsto x\log_2 x + (1-x)\log_2(1-x) + 2\min(x, 1-x)$ on $[0, 1]$, which attains its maximum $0$ at $x \in \{0, 1/2, 1\}$), collapsing adjacent slices inductively proves $\sum_k \frac{1}{2} n_k \log_2 n_k + \sum_k \min(n_k, n_{k+1}) \le \frac{1}{2} |A| \log_2 |A|$.
+For any $u, v \ge 0$, writing $x = \min(u, v)/(u + v) \in [0, 1/2]$, the function $h(x) := x\log_2 x + (1 - x)\log_2(1 - x) + 2x$ is strictly convex on $[0, 1/2]$ (as $h''(x) = \frac{1}{x(1 - x)\ln 2} > 0$) with $h(0) = h(1/2) = 0$, hence $h(x) \le 0$ and $\min(u, v) \le \frac{1}{2}\bigl((u + v)\log_2(u + v) - u\log_2 u - v\log_2 v\bigr)$. Merging the leftmost two adjacent nonempty slices $n_1, n_2$ into a single block of size $n_1 + n_2$ does not decrease the adjacent-minimum sum (since $\min(n_2, n_3) \le \min(n_1 + n_2, n_3)$) while replacing $\frac{1}{2}n_1\log_2 n_1 + \frac{1}{2}n_2\log_2 n_2 + \min(n_1, n_2)$ by at most $\frac{1}{2}(n_1 + n_2)\log_2(n_1 + n_2)$; inducting on the number of nonempty slices yields $\sum_k \frac{1}{2} n_k \log_2 n_k + \sum_k \min(n_k, n_{k+1}) \le \frac{1}{2}|A|\log_2|A|$.
 \end{proof}
 
 \begin{theorem}[Unconditional Exponential Lower Bound $r = 2^{\Omega(R(1-R)/\varepsilon)}$]
@@ -440,15 +447,15 @@ For instance, at $(R, \varepsilon) = (0.50, 0.01)$, $\log_2(r_{\mathrm{LB}}) = 3
 \begin{proof}
 \pstep{Step~1 (Planting the generic line-agreeing codewords)} Take a generic $\F$-linear MDS code $\cC_0 \subseteq \F^n$ of dimension $k = Rn$ and independently sample a generic line $(u_0, u_1) \in \F^n \times \F^n$, distinct parameters $X_1, \dots, X_a \in \F$ algebraically independent over $\K$ (first working over the rational function field $\F_{\mathrm{gen}} = \K(\mathbf{X}, \mathbf{u}, \mathbf{y}, \mathbf{G}_0)$, then specializing into a finite extension $\F / \K$), and random subsets $T_1, \dots, T_a \subseteq [n]$ each of size $\lceil (R + \varepsilon)n\rceil$ chosen independently so that for every subset $S \subseteq [a]$, the frequency of coordinates $i$ with $A_i := \{t \in [a] : i \in T_t\} = S$ concentrates around $(R + \varepsilon)^{|S|}(1 - R - \varepsilon)^{a - |S|}$. Define planted codewords $c_t \in \F^n$ by $c_{t,i} := u_{0,i} + X_t u_{1,i}$ for $i \in T_t$ and $c_{t,i} := y_{t,i}$ (generic) for $i \notin T_t$, and set $G := \spn_\F\{c_1, \dots, c_a\}$, $\cC := \cC_0 \oplus G$. Clearly $\cC$ has rate $R + a/n = R + o(1)$ and admits $a$ linearly independent codewords agreeing with the line $u_0 + z u_1$ on $\ge (R + \varepsilon)n$ coordinates with zero collinear triples.
 
-\pstep{Step~2 (Semistable reduction and Schur-complement elimination)} To upper-bound $\tau_{\cC,\K}(r)$ for $r \le r_{\mathrm{LB}}$, fix any $\K$-subspace $W \le_\K \cC$ of dimension $d \le r$. By finite kernel-pattern specialization over $\F_{\mathrm{gen}}$: if $\tau_{\cC,\K}(r) > R + \varepsilon/4$, there exists a \emph{semistable} $\K$-subspace $W^* \le_\K \cC$ of dimension $d \le r$ achieving the maximum density $\bar\tau > R + \varepsilon/4$, with coordinate kernel tuple $\mathbf{K} = (K_1, \dots, K_n)$ where $K_i := \Ker(\mathrm{ev}_i|_{W^*}) \le_\K W^*$. Writing a $\K$-basis of $W^*$ in the decomposition $\cC = \cC_0 \oplus G$ yields a block-linear system $N_{\mathbf{K}} \cdot (\mathbf{f}_0, \mathbf{g}) = 0$, where $\mathbf{f}_0 \in \F^{dk}$ and $\mathbf{g} \in \F^{da}$. Because the entries of $\mathbf{G}_0$ and $\mathbf{y}$ are independent indeterminates, applying Schur-complement elimination to the generic block $\mathbf{G}_0$ (via Lemma~\ref{lem:symbolic-full-rank} below, using the semistability of $\mathbf{K}$) isolates the exact non-generic obstruction inside $G$ alone: let $I_{\mathrm{piv}} \subseteq [n]$ be a minimal subset of coordinates on which the projection of $W^*$ to $G$ has $\F$-rank equal to its full rank inside $\F^a$, and project $W^*$ onto the monomial filtration generated by $X_1, \dots, X_a$.
+\pstep{Step~2 (Semistable pattern reduction, Schur complement, and minimal pivot coordinates)} Fix $n$ large, $k = \lfloor R n \rfloor > a$, and $r \le r_{\mathrm{LB}}$, and fix subsets $T_1, \dots, T_a \subseteq [n]$ of sizes $|T_t| \ge (R + \varepsilon)n$ whose subset frequencies deviate from $(p + \zeta)^{|S|}(1 - p - \zeta)^{a - |S|}$ ($p := R + \varepsilon$, small $\zeta > 0$ preserving $r < \frac{1}{2\varepsilon'(\zeta)} 2^{1/\varepsilon'(\zeta)}$) by at most $\delta_n \to 0$. Call a kernel tuple $\mathbf{K} = (K_1, \dots, K_n)$ of $\K$-subspaces of $\K^d$ ($1 \le d \le r$) \emph{bad-semistable} if $\bar\tau := \frac{1}{nd}\sum_{i=1}^n \dim_\K K_i > R + \varepsilon/4$ and $\sum_{i=1}^n \dim_\K((K_i + U)/U) \ge (d - \dim U) n \bar\tau$ for every $U \subsetneq \K^d$. Over $\F^* := \F_0(\mathbf{u}, \mathbf{y}, \mathbf{g})$ (with $\F_0 := \K(X_1, \dots, X_a)$ and $\F_1 := \F_0(\mathbf{u}, \mathbf{y})$), each bad-semistable $\mathbf{K}$ defines a block-linear system $N_{\mathbf{K}} = [A_{\mathbf{K}} \;\; B_{\mathbf{K}}]$ with $da$ columns for $G$ and $d(k - a)$ columns for $\cC_0$. We show $\rank_{\F^*} N_{\mathbf{K}} = dk$:
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
+  \item \emph{Case~1 ($\rank_{\F_1} A_{\mathbf{K}} = da$):} Pick $da$ linearly independent rows of $A_{\mathbf{K}}$ supported on a set $I_0 \subseteq [n]$ of size $|I_0| \le da$, and set $J := [n] \setminus I_0$. Specializing the generic block $\mathbf{g}$ to $0$ on $I_0$ kills $B_{I_0}$ and reduces the Schur complement on $J$ to $B_J$. Deleting $I_0$ preserves $\sum_{i \in J} \dim((K_i + U)/U) \ge (d - \dim U)(n\bar\tau - da) > (d - \dim U)(k - a + \log_2 d)$ for $n > \frac{4(ra + \log_2 r)}{\varepsilon}$. Specializing the remaining $\cC_0$-block on $J$ to a symbolic Vandermonde matrix and applying Lemma~\ref{lem:symbolic-full-rank}(2) yields $\rank B_J = d(k - a)$, hence $\rank_{\F^*} N_{\mathbf{K}} = da + d(k - a) = dk$.
+  \item \emph{Case~2 ($\rank_{\F_1} A_{\mathbf{K}} < da$):} Choose a minimal subset $I_{\mathrm{piv}} \subseteq [n]$ of size $|I_{\mathrm{piv}}| \le da$ whose coordinate blocks span the row space of $A_{\mathbf{K}}$ over $\F_1$. Then $\ker_{\F_1}(A_{\mathbf{K}}) = \ker_{\F_1}(A_{\mathbf{K}, I_{\mathrm{piv}}})$ contains a nonzero vector $\mathbf{m} = (\lambda^{(1)}, \dots, \lambda^{(d)})$ defined strictly over $\F_{\mathrm{piv}} := \F_0(\{u_{0,j}, u_{1,j}, y_{t,j} : j \in I_{\mathrm{piv}}\})$, completely independent of the coordinate-$i$ indeterminates for every $i \notin I_{\mathrm{piv}}$. Because the coordinate-$i$ block annihilates $\mathbf{m}$ for every $i \notin I_{\mathrm{piv}}$, the coefficients of $u_{0,i}, u_{1,i}$ and $\{y_{t,i}\}_{t \notin A_i}$ vanish separately, forcing $\sum_{j=1}^d v_j \lambda^{(j)} \in Z(A_i) \otimes_{\F_0} \F_{\mathrm{piv}}$ for every $v \in K_i$, where $Z(S) := \{\lambda \in \F_0^a : \supp(\lambda) \subseteq S,\; \sum_{t \in S} \lambda_t = \sum_{t \in S} X_t \lambda_t = 0\}$. Specializing the finitely many pivot variables into the infinite field $\F_0$ (avoiding all nonzero denominators and coordinate vanishings of the finite $\K$-span $W_{\mathrm{piv}} := \mathrm{Im}(v \mapsto \sum_j v_j \lambda^{(j)})$) produces a $\K$-subspace $W \le_\K Z([a])$ of dimension $1 \le d' \le r$ with $\mathbb{E}_{S \sim \mathrm{Bin}([a], p + \zeta)}[\dim_\K(W \cap Z(S))] \ge (\bar\tau - \frac{ra}{n} - \delta_n) d'$.
+\end{itemize}
 
-\pstep{Step~3 (Laurent-monomial grading and $\Z^a$ edge isoperimetry)} Any $\K$-linear relation among coordinate evaluations of $W^*$ supported on $i \in T_t$ must annihilate the generic coordinates $(u_{0,i}, u_{1,i})$ separately, forcing linear relations of the form $\sum_{t \in A_i} \lambda_t = 0$ and $\sum_{t \in A_i} X_t \lambda_t = 0$. In the Laurent-monomial grading $\K[X_1, \dots, X_a]$ (after clearing denominators into $\K$-linear monomials indexed by $A \subset \Z_{\ge 0}^a$ with $|A| \le d$), the multiplicity of coordinate $i$ in the resulting rank drop is bounded by the fraction of edges of $A$ along directions in $A_i$. By Lemma~\ref{lem:grid-iso}, the total number of directed positive edges in $A \subset \Z^a$ is at most $\frac{1}{2}|A|\log_2|A|$. Averaging over the random subsets $T_1, \dots, T_a$ of density $\alpha = R + \varepsilon$ yields an excess density above $R$ of at most
-\[
-  \Delta\tau \;\le\; \frac{\varepsilon}{4} \cdot \frac{\log_2(2\varepsilon' d)}{1/\varepsilon'} \;\le\; \frac{\varepsilon}{4}
-\]
-whenever $d \le \frac{1}{2\varepsilon'} 2^{1/\varepsilon'} = r_{\mathrm{LB}}$.
+\pstep{Step~3 (Grassmann supermodularity, Russo-Margulis, and $\Z^a$ edge isoperimetry)} Inside $Z([a]) \le_{\F_0} \F_0^a$, the function $f(S) := \dim_\K(W \cap Z(S))$ is supermodular by Grassmann's formula, so $g(q) := \mathbb{E}_{S \sim \mathrm{Bin}([a], q)}[f(S)]$ is convex on $[0, 1]$ with $g(0) = 0, g(1) = d'$, and $g(p + \zeta) > (R + \varepsilon/4 - o(1)) d'$. By the secant inequality for convex functions and the Russo-Margulis identity $g'(q) = \mathbb{E}_S[\sum_{t \in S} (f(S) - f(S \setminus \{t\}))]$, there exists $S^* \subseteq [a]$ with $d^* := f(S^*) \ge 1$ and $\sum_{t \in S^*} r_t < (1 + \varepsilon'(\zeta)) d^*$ where $r_t := f(S^*) - f(S^* \setminus \{t\})$. Mapping each quotient basis vector to its $(1, X_t)$-coefficients gives $\K$-spaces $U_0, U_1 \subset \F_0$ of dimension $< \varepsilon'(\zeta) d^*$ satisfying $X_t \cdot (\text{coord } t) \in U_1$; clearing denominators and passing to leading monomials embeds the support into a finite grid subset $A_{\mathrm{grid}} \subset \Z_{\ge 0}^a$ of size $1 \le |A_{\mathrm{grid}}| < 2\varepsilon'(\zeta) d^*$ whose positive edges bound the rank drops. Applying Lemma~\ref{lem:grid-iso} yields $d^* \le \frac{1}{\varepsilon'(\zeta)} |E^+_{\Z^a}(A_{\mathrm{grid}})| \le \frac{1}{2\varepsilon'(\zeta)} |A_{\mathrm{grid}}| \log_2 |A_{\mathrm{grid}}|$, forcing $d' \ge d^* \ge \frac{1}{2\varepsilon'(\zeta)} 2^{1/\varepsilon'(\zeta)} > r$, a contradiction! Thus Case~2 cannot occur, so $\rank_{\F^*} N_{\mathbf{K}} = dk$ for every bad-semistable $\mathbf{K}$.
 
-\pstep{Step~4 (Finite-field specialization)} Because there are only finitely many $\K$-subspace kernel patterns $\mathbf{K}$ up to $\mathrm{GL}_d(\K)$ for fixed $(n, r)$, the product of the nonzero maximal minors of the Schur-complemented system $N_{\mathbf{K}}$ is a single nonzero polynomial in $(\mathbf{G}_0, \mathbf{X}, \mathbf{u}, \mathbf{y})$, which specializes to a nonzero scalar in any sufficiently large finite extension $\F / \K$ by Schwartz-Zippel.
+\pstep{Step~4 (Finite-field specialization)} Because there are only finitely many bad-semistable $\K$-subspace tuples $\mathbf{K}$ for fixed $(n, r, \K)$, the product of one nonzero $dk \times dk$ minor per $\mathbf{K}$ (times $\prod_{t < t'}(X_t - X_{t'})$ and a full-rank minor of $\cC$) is a single nonzero polynomial over $\K$, which specializes to a nonzero scalar in any sufficiently large finite extension $\F / \K$ by Schwartz-Zippel.
 \end{proof}
 
 \subsection{Direct Bihomogeneous-B\'ezout Capacity RS Curve MCA in Laptop Fields}
@@ -508,7 +515,7 @@ Notice that $W^*$ lies inside the Grassmannian $\mathrm{Gr}(d, d_Z)$ over $\F_q$
 \]
 up to the exact distinctness factor $q^n / q^{\underline{n}} \le 2^{n\,\delta_{\mathrm{dist}}(C)}$ (by integral comparison of $x \mapsto -\ln(1 - x)$ on $[0, 1/C]$). Union-bounding over all $(\boldsymbol{\beta}, W^*) \in \F_q^{P(s_0,\ell)}$, all $d \in [1, d_Z]$, all integer values of $\tau_Z$, and all $2^{n\Lambda_{s_0,\ell}(\tau_Z)}$ kernel profiles gives failure probability $\le 2^{-\sigma}$ whenever~\eqref{eq:thm23-width} holds.
 
-\emph{Link~5 (Pairwise disjointness at $\ell = 0$ and $\F_q$-subspace pruning).} At $\ell = 0$, the event above guarantees that for every received word $u_0 \in \F_q^n$, the list $\cL := \{c \in \RS_{\F_q}[A, k] : |\Agr(c, u_0)| \ge (R + \varepsilon_{\mathrm{ld}})n\}$ has affine dimension at most $s_0^{(0)} - 2$ (no $s_0^{(0)}$ affinely independent codewords can lie in $\cL$). To bound $|\cL|$ directly without invoking a subfield, apply the three-line pairwise-disjointness argument: if $|\cL| > L_{\mathrm{self}} := \lfloor ((1 - R)/\varepsilon_{\mathrm{ld}})^{s_0^{(0)} - 1}\rfloor$, iteratively pick any codeword $c_1 \in \cL$, restrict to its $(1 - R)n$ disagreement coordinates outside a maximal agreement block, and observe that every other $c \in \cL$ must agree with $u_0$ on at least $\varepsilon_{\mathrm{ld}} n$ of the remaining coordinates unless it lies in the affine hull of previously chosen codewords. By pigeonhole over $s_0^{(0)} - 1$ steps, there exists a subset of $s_0^{(0)}$ affinely independent codewords in $\cL$, contradiction. Finally, for $\ell \ge 1$, the $\ell$-branch bounds $\dim_{\F_q}\spn\{c_z : z \in Z\} \le s_0 - 1$, and standard $\F_q$-subspace pruning (as in Theorem~\ref{thm:multilinear} Step~2) gives curve MCA error at most $(\ell n L_{\mathrm{self}} + a_0)/q$.
+\emph{Link~5 (Pairwise disjointness at $\ell = 0$ and $\F_q$-subspace pruning).} At $\ell = 0$, the event above guarantees that for every received word $u_0 \in \F_q^n$, the list $\cL := \{c \in \RS_{\F_q}[A, k] : |\Agr(c, u_0)| \ge (R + \varepsilon_{\mathrm{ld}})n\}$ has affine dimension at most $s_0^{(0)} - 2$ (no $s_0^{(0)}$ affinely independent codewords can lie in $\cL$). To bound $|\cL|$ directly without invoking a subfield, apply the three-line pairwise-disjointness argument: if $|\cL| > L_{\mathrm{self}} := \lfloor ((1 - R)/\varepsilon_{\mathrm{ld}})^{s_0^{(0)} - 1}\rfloor$, iteratively pick any codeword $c_1 \in \cL$, restrict to its $(1 - R)n$ disagreement coordinates outside a maximal agreement block, and observe that every other $c \in \cL$ must agree with $u_0$ on at least $\varepsilon_{\mathrm{ld}} n$ of the remaining coordinates unless it lies in the affine hull of previously chosen codewords. By pigeonhole over $s_0^{(0)} - 1$ steps, there exists a subset of $s_0^{(0)}$ affinely independent codewords in $\cL$, contradiction. Finally, for $\ell \ge 1$, the $\ell$-branch bounds $\dim_{\F_q}\spn\{c_z : z \in Z\} \le s_0 - 1$, and standard $\F_q$-subspace pruning (as in Theorem~\ref{thm:multilinear} Step~3) gives curve MCA error at most $(\ell n L_{\mathrm{self}} + a_0)/q$.
 \end{proof}
 
 \begin{table}[htbp]
@@ -543,6 +550,11 @@ $1$ & $2^{24}$ & $1/2$ & $0.125$ & $15$ & $243.76\text{b}$ & $\mathbf{243.76\tex
 \end{table}
 
 Table~\ref{tab:laptop-mca} shows the dramatic concrete payoff: at $n = 2^{20}$, plain Reed-Solomon codes achieve self-contained $128$-bit capacity line MCA in $166.58$-bit ($R = 1/4, \varepsilon = 0.20$), $170.90$-bit ($R = 1/8, \varepsilon = 0.20$), and $239.94$-bit ($R = 1/2, \varepsilon = 0.125$) fields, quadratic-curve MCA ($\ell = 2$) in $217.44$~bits, and scale linearly with $n$ ($+4$~bits when $n$ grows $16\times$ to $2^{24}$), outperforming the universal medium-$\K$ subspace-design lower bound ($1{,}408$ to $3{,}712$~bits) by $7\times$ to $12\times$ and its upper bound by $750\times$ to $2{,}965\times$.
+
+\begin{remark}[Comparison with Yuan and Zhu~\cite{YZ26} (arXiv:2612.20746)]
+\label{rem:yuan-zhu}
+In closely related December~2026 work, Yuan and Zhu~\cite{YZ26} construct \emph{explicit} Reed-Solomon codes over large prime fields $\F_p$ of strictly linear size $p - 1 > \frac{L + 1}{2} n$ (using consecutive geometric progressions $1, \gamma, \dots, \gamma^{n-1}$ or consecutive integers $0, 1, \dots, n - 1$), achieving optimal average-radius list decoding up to $1 - R - \varepsilon$ with list size $L = \lfloor (1 - R)/\varepsilon \rfloor$, deterministic $\poly(n)$-time list decoding, and optimal MCA with the sharp leading constant $(L + 1)/2$. Over large prime fields $\F_p$, \cite{YZ26} thus completely resolves explicit linear-field list decoding and optimal MCA with far tighter leading constant than the random-domain factor $2^{O(\ell(1-R)H_2(R+\varepsilon)/\varepsilon^2)}$ of Theorem~\ref{thm:laptop-mca}. Our Theorems~\ref{thm:laptop-mca} and~\ref{thm:linear-sd} address the complementary regime: they hold in \emph{arbitrary characteristic}, including binary extension fields $\F_{2^m}$ and small-characteristic fields where prime-field differential/Wronskian methods collapse (Section~\ref{sec:monument7}), establish non-asymptotic concrete widths ($166.58$ to $243.76$~bits at $n = 2^{20}, 2^{24}$) for arbitrary degree-$\ell$ curves, and prove linear-field $\F_{q_0}$-subspace-design capacity (Section~\ref{sec:monument2}), where explicit binary constructions remain open.
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
@@ -602,45 +614,59 @@ Table~\ref{tab:laptop-mca} shows the dramatic concrete payoff: at $n = 2^{20}$, 
 \label{fig:dichotomy}
 \end{figure}
 
-\subsection{Refutation of Zero-Slack Subspace GM-MDS via Homogeneous Degree-\texorpdfstring{$2$}{2} Koszul Syzygies}
+\subsection{Refutation of Zero-Slack Subspace GM-MDS via the Strictly Semistable \texorpdfstring{$S_7$}{S\_7}-Module \texorpdfstring{$U_{35}$}{U\_35}}
 
-\idea{In classical scalar GM-MDS~\cite{Lov21}, Hall's condition eliminates every generic rank drop with zero slack above the rate $k/n$. Why does that perfection break the moment we pass to $d$-dimensional $\K$-subspace constraints? Because Lagrange interpolation turns any two-equation quadratic Koszul syzygy ($\sum f_t = 0$ and $\sum X_t f_t = 0$) directly into a polynomial vector of degree $< a - 2$ annihilated identically at every evaluation point $X_i$; at $a = 8$ homogeneous quadratics, $S_8$-symmetry packs $100$ vanishing constraints per site into $d = 133$ coordinates, strictly exceeding $6/8$ in every characteristic.}
+\idea{In classical scalar GM-MDS~\cite{Lov21}, Hall's condition eliminates every generic rank drop with zero slack above the rate $k/n$. Why does that perfection fail once we pass to $d$-dimensional $\K$-subspace constraints? Lagrange interpolation turns any two-equation quadratic Koszul syzygy ($\sum f_t = 0$ and $\sum X_t f_t = 0$) into a degree-$< n - 2$ polynomial vector annihilated identically at every evaluation point $X_i$. Cutting the full homogeneous degree-$2$ syzygy space down to the $35$-dimensional $S_7$-equivariant multilinear shift-invariant subspace $U_{35} := \ker(D) \cap W_{\mathrm{ml}}(2, 7)$ at $n = 7, k = 5$ packs $\dim K_i = 26$ vanishing constraints per coordinate ($\tau = 26/35 = 5/7 + 1/35 > 5/7$). By five-line Harder-Narasimhan uniqueness together with exact $S_7$-representation theory (Specht $p$-core irreducibility for $p \notin \{2, 3\}$ and exact $\operatorname{Hom}$-certified modular submodule lattices for $p \in \{2, 3\}$), $U_{35}$ itself is strictly semistable and satisfies the strict Hall condition on \emph{every} proper subspace over \emph{every} field $\K$ of \emph{every} characteristic.}
 
-\begin{theorem}[Refutation of Zero-Slack Subspace GM-MDS]
+\begin{theorem}[Refutation of Zero-Slack Subspace GM-MDS in Every Characteristic]
 \label{thm:koszul}
-Over every field $\K$ (finite or infinite, arbitrary characteristic), zero-slack subspace GM-MDS is false: a strictly positive slack above the rate $k/n$ is unavoidable even for constant $\K$-subspaces $K_1, \dots, K_n \le_\K \K^d$ tested on symbolic indeterminates $\alpha_1, \dots, \alpha_n$. Specifically:
-\begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-  \item \emph{Minimal homogeneous degree-$2$ witness ($W_{\mathrm{hom}2}$):} At $n = 8$, $k = 6$, and $d = 133$, there exist constant $\K$-subspaces $K_1, \dots, K_8 \le_\K \K^{133}$ each of dimension $100$ (uniform projection rank $33$ on every coordinate), achieving density
+Over every field $\K$ (finite or infinite, arbitrary characteristic $p \ge 0$), zero-slack subspace GM-MDS is false: a strictly positive slack above $k/n$ is unavoidable even for constant $\K$-subspaces $K_1, \dots, K_n \le_\K \K^d$ tested on symbolic indeterminates $\alpha_1, \dots, \alpha_n$ that satisfy the strict Hall / semistability condition on every proper subspace. Specifically, at $n = 7$, $k = 5$, and $d = 35$, let
+\[
+  U_{35} \;:=\; \left\{(f_1, \dots, f_7) \in \bigoplus_{t=1}^7 \Lambda^2\bigl(\{X_u : u \ne t\}\bigr) \;:\; \sum_{t=1}^7 f_t = 0,\;\; \sum_{t=1}^7 X_t f_t = 0,\;\; D(f_t) = 0 \;\;\forall\, t \in [7]\right\},
+\]
+where $\Lambda^2(\{X_u : u \ne t\}) := \spn_\K\{X_u X_v : 1 \le u < v \le 7,\; u, v \ne t\}$ is the $15$-dimensional space of multilinear degree-$2$ forms independent of $X_t$, and $D(f_t) := \sum_{u \ne t} \frac{\partial f_t}{\partial X_u}$ is the shift derivation. Then over \textbf{every} field $\K$ of \textbf{every} characteristic:
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \emph{Exact universal dimensions and density surplus:} $\dim_\K U_{35} = 35$, and each coordinate kernel $K_i := \Ker(\pi_i : U_{35} \to \Lambda^2(\{X_u : u \ne i\}))$ ($i \in [7]$) is a constant $\K$-subspace of exact dimension $\dim_\K K_i = 26$ (uniform coordinate projection rank $9$), yielding $\sum_{i=1}^7 \dim_\K K_i = 182 > 175 = d k$ and density
   \[
-    \tau \;=\; \frac{100}{133} \;=\; 0.751880\ldots \;>\; \frac{6}{8} \;=\; 0.75,
+    \tau(U_{35}) \;=\; \frac{26}{35} \;=\; \frac{5}{7} + \frac{1}{35} \;=\; 0.742857\ldots \;>\; \frac{5}{7} \;=\; 0.714286\ldots
   \]
-  and satisfying the Hall / semistability condition on every proper subspace, yet the $800 \times 798$ symbolic block-Vandermonde matrix $M_{\mathbf{K}}(\alpha_1, \dots, \alpha_8)$ has a nonzero polynomial kernel vector $G(\alpha) \in (\K[\alpha_1, \dots, \alpha_8][T]_{<6})^{133}$ identically for all $(\alpha_1, \dots, \alpha_8)$. (At $n = 7$, the analogous space gives $\tau \le 5/7$, so $n = 8$ is minimal in homogeneous degree~$2$.)
-  \item \emph{Full degree-$\le 2$ witness ($W^{(2)}$):} At $n = 10$, $k = 8$, and $d = 312$, the full degree-$\le 2$ Koszul kernel yields constant subspaces of uniform rank $60$ and $\tau = 21/26 = 0.807692\ldots > 8/10$ in every characteristic.
+  \item \emph{Strict semistability and strict Hall condition on every proper subspace:} Every nonzero $\K$-subspace $U \le_\K U_{35}$ obeys $\tau(U) := \frac{1}{7 \dim_\K U}\sum_{i=1}^7 \dim_\K(K_i \cap U) \le \frac{26}{35}$, and hence every proper $\K$-subspace $U \subsetneq U_{35}$ obeys the strict Hall inequality
+  \[
+    \sum_{i=1}^7 \bigl(\dim_\K K_i - \dim_\K(K_i \cap U)\bigr) \;\ge\; \frac{26}{5}\,\bigl(35 - \dim_\K U\bigr) \;>\; 5\,\bigl(35 - \dim_\K U\bigr).
+  \]
+  \item \emph{Symbolic rank drop:} Expressing $K_1, \dots, K_7 \le_\K \K^{35}$ in a fixed $\K$-basis of $U_{35}$, the $182 \times 175$ symbolic block-Vandermonde matrix $M_{\mathbf{K}}(\alpha_1, \dots, \alpha_7)$ has a nonzero $\K$-linearly independent polynomial kernel vector $G(\alpha) \in (\K[\alpha_1, \dots, \alpha_7][T]_{<5})^{35}$ satisfying $M_{\mathbf{K}}(\alpha)\,G(\alpha) = 0$ identically (in particular, $\rank_{\K(\alpha)} M_{\mathbf{K}}(\alpha) < 175$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\pstep{Step~1 (The quadratic Koszul syzygy map and Lagrange kernel)} Fix $a \ge 8$ and $k = a - 2$, and let $V_h \subset \K[X_1, \dots, X_a]$ denote the space of homogeneous polynomials of degree $h$ (so $\dim_\K V_2 = \binom{a+1}{2}$ and $\dim_\K V_3 = \binom{a+2}{3}$). Consider the $\K$-linear syzygy map
-\[
-  \Phi : V_2^{\oplus a} \;\longrightarrow\; V_2 \oplus V_3,
-  \qquad
-  (f_1, \dots, f_a) \;\longmapsto\; \Bigl(\sum_{t=1}^a f_t,\; \sum_{t=1}^a X_t f_t\Bigr).
-\]
-Set $W_{\mathrm{hom}2} := \Ker(\Phi) \le_\K V_2^{\oplus a}$ and $d := \dim_\K W_{\mathrm{hom}2}$. For any $(f_1, \dots, f_a) \in W_{\mathrm{hom}2}$, define the univariate polynomial in $T$ over $\K[X_1, \dots, X_a]$:
-\[
-  P(T) \;:=\; \sum_{t=1}^a f_t(X_1, \dots, X_a) \prod_{u \ne t} (T - X_u).
-\]
-Its coefficient of $T^{a-1}$ is $\sum_{t=1}^a f_t = 0$, and its coefficient of $T^{a-2}$ is $\sum_{t=1}^a f_t \bigl(-\sum_{u \ne t} X_u\bigr) = -\bigl(\sum_u X_u\bigr)\bigl(\sum_t f_t\bigr) + \sum_{t=1}^a X_t f_t = 0$. Therefore $\deg_T P(T) < a - 2 = k$ identically! Furthermore, evaluating $P(T)$ at $T = X_i$ gives $P(X_i) = f_i(X)\,\prod_{u \ne i}(X_i - X_u)$. Consequently, if $K_i \le_\K \K^d$ denotes the kernel of the $i$-th coordinate projection $\pi_i : W_{\mathrm{hom}2} \to V_2$ (expressed in a fixed $\K$-basis $\{w^{(1)}, \dots, w^{(d)}\}$ of $W_{\mathrm{hom}2}$), then for every $v \in K_i$,
-\[
-  \sum_{r=1}^d v_r\, P^{(r)}(X_i) \;=\; \Bigl(\sum_{r=1}^d v_r\, w^{(r)}_i(X)\Bigr)\prod_{u \ne i}(X_i - X_u) \;=\; 0,
-\]
-so $G := (P^{(1)}, \dots, P^{(d)})$ is a nonzero vector in the kernel of the symbolic block-Vandermonde matrix $M_{\mathbf{K}}(X_1, \dots, X_a)$!
+\pstep{Step~1 (Unimodular integer dimensions over every field $\K$)} The ambient space $\bigoplus_{t=1}^7 \Lambda^2(\{X_u : u \ne t\})$ has dimension $7 \binom{6}{2} = 105$. The three defining conditions impose $21 + 35 + 42 = 98$ linear equations with $\{0, 1\}$-coefficients (an integer matrix $A \in \{0, 1\}^{98 \times 105}$). Exact Gaussian elimination over $\Q$ (verified in \code{verify\_pure\_math\_flagship.py}) produces $\rank_\Q(A) = 70$ with every pivot equal to $1$ and integer RREF entries (all denominators $1$); thus $A$ contains a $70 \times 70$ unimodular minor $\det = \pm 1$ over $\Z$, forcing $\rank_\K(A) = 70$ and $\dim_\K U_{35} = 105 - 70 = 35$ over \emph{every} field $\K$. Augmenting $A$ by the $15$ coordinate-projection rows $\pi_1 = 0$ gives an integer matrix $A_1 \in \{0, 1\}^{113 \times 105}$ whose exact $\Q$-RREF has rank $79$ with every pivot in $\{1, 2\}$ (and denominators $1$), while direct $\F_2$-elimination also yields $\rank_{\F_2}(A_1) = 79$. Since the only prime dividing any rational pivot is $2$ and $p = 2$ preserves rank $79$, we have $\dim_\K K_1 = 105 - 79 = 26$ over every field $\K$; by $S_7$-symmetry permuting the indices $\{1, \dots, 7\}$, $\dim_\K K_i = 26$ for all $i \in [7]$, proving Part~(1).
 
-\pstep{Step~2 (Exact dimension and $S_8$-symmetry at $a = 8$)} At $a = 8$, we have $\dim V_2 = 36$, $\dim V_3 = 120$, and direct exact rank computation over $\Z$ (and $\F_2, \F_3, \F_5$, verified in \code{verify\_pure\_math\_flagship.py}) gives $\rank(\Phi) = 155$ (one redundancy among the $36 + 120 = 156$ target coordinates), hence $d = 8 \cdot 36 - 155 = 133$. By $S_8$-symmetry of $\Phi$, every coordinate projection $\pi_i(W_{\mathrm{hom}2}) \le V_2$ has identical rank $33$, so $\dim K_i = 133 - 33 = 100$ for all $i \in [8]$ and $\tau = 100/133 > 6/8$. Evaluating at random distinct $\alpha_1, \dots, \alpha_8 \in \F_{2^{16}}$ verifies $M_{\mathbf{K}}(\alpha) G(\alpha) = 0$ on all $800/800$ rows. Replacing $V_2$ by polynomials of degree $\le 2$ at $a = 10$ yields $d = 312$, uniform rank $60$, and $\tau = 252/312 = 21/26 > 8/10$.
+\pstep{Step~2 (The Lagrange-Koszul symbolic kernel map $\Psi$)} For any $w = (f_1, \dots, f_7) \in U_{35}$, define
+\[
+  \Psi(w)(T) \;:=\; \sum_{t=1}^7 f_t(\alpha_1, \dots, \alpha_7) \prod_{u \ne t} (T - \alpha_u) \;\in\; \K[\alpha_1, \dots, \alpha_7][T].
+\]
+Its coefficient of $T^6$ is $\sum_{t=1}^7 f_t = 0$, and its coefficient of $T^5$ is $-\bigl(\sum_{u=1}^7 \alpha_u\bigr)\bigl(\sum_{t=1}^7 f_t\bigr) + \sum_{t=1}^7 \alpha_t f_t = 0$, so $\deg_T \Psi(w)(T) < 5 = k$ identically. Evaluating at $T = \alpha_i$ yields $\Psi(w)(\alpha_i) = f_i(\alpha)\prod_{u \ne i}(\alpha_i - \alpha_u)$. Thus $\Psi : U_{35} \to \K(\alpha)[T]_{<5}$ is $\K$-linear and injective (as $\Psi(w) = 0 \implies f_i(\alpha) = 0$ for all $i \implies w = 0$). Choosing a $\K$-basis $\{w^{(1)}, \dots, w^{(35)}\}$ of $U_{35}$, for every $i \in [7]$ and every $v \in K_i$ we have $\sum_{r=1}^{35} v_r w^{(r)}_i(\alpha) = 0$, hence $\sum_{r=1}^{35} v_r \Psi(w^{(r)})(\alpha_i) = 0$. Therefore $G(\alpha) := (\Psi(w^{(1)}), \dots, \Psi(w^{(35)}))$ lies in $\Ker M_{\mathbf{K}}(\alpha)$ with $\K$-linearly independent coordinates (verified on all $182/182$ rows with exact rank $172 < 175$ in both $\F_{2^{16}}$ and $\F_{101}$), proving Part~(3).
+
+\pstep{Step~3 (Harder-Narasimhan uniqueness and $S_7$-invariance)} Set $\mu_{\max} := \max_{0 \ne U \le_\K U_{35}} \tau(U)$, which exists because $\tau(U) \in \frac{1}{7d'}\Z_{\ge 0}$ ($1 \le d' \le 35$) takes finitely many values and obeys $\mu_{\max} \ge \tau(U_{35}) = 26/35 > 5/7$. If two nonzero subspaces $U_1, U_2 \le_\K U_{35}$ both attain $\tau(U_1) = \tau(U_2) = \mu_{\max}$, then by submodularity of $\dim(K_i \cap \cdot)$,
+\begin{align*}
+  \sum_{i=1}^7 \dim_\K\bigl(K_i \cap (U_1 + U_2)\bigr)
+  &\;\ge\; \sum_{i=1}^7 \dim_\K(K_i \cap U_1) + \sum_{i=1}^7 \dim_\K(K_i \cap U_2) - \sum_{i=1}^7 \dim_\K(K_i \cap U_1 \cap U_2) \\
+  &\;\ge\; 7\mu_{\max}\bigl(\dim U_1 + \dim U_2 - \dim(U_1 \cap U_2)\bigr) \;=\; 7\mu_{\max}\dim(U_1 + U_2),
+\end{align*}
+using $\sum_{i=1}^7 \dim(K_i \cap U_1 \cap U_2) \le 7\mu_{\max}\dim(U_1 \cap U_2)$ (trivial if $U_1 \cap U_2 = \{0\}$). Hence $U_1 + U_2$ also attains $\mu_{\max}$, so the sum $W_{\mathrm{HN}}$ of all maximizers is the \emph{unique} maximal nonzero $\K$-subspace of $U_{35}$ attaining $\mu_{\max}$. Because the symmetric group $S_7$ acts linearly on $U_{35}$ by permuting coordinates and variables $(X_1, \dots, X_7)$ while permuting $(K_1, \dots, K_7)$, any $g \in S_7$ sends $W_{\mathrm{HN}}$ to a maximizer of the same dimension, so uniqueness forces $g(W_{\mathrm{HN}}) = W_{\mathrm{HN}}$. Note already that $(W_{\mathrm{HN}}, (K_i \cap W_{\mathrm{HN}})_{i=1}^7)$ is strictly semistable of slope $\mu_{\max} \ge 26/35 > 5/7$ and carries the nonzero symbolic kernel $\Psi|_{W_{\mathrm{HN}}}$, proving the existence of a strictly semistable counterexample over \emph{every} field $\K$ without invoking representation theory at all!
+
+\pstep{Step~4 (Exact identification $W_{\mathrm{HN}} = U_{35}$ in every characteristic)} It remains to identify $W_{\mathrm{HN}} = U_{35}$ identically across all characteristics, which proves Part~(2) for $U_{35}$ itself (since for every proper $U \subsetneq U_{35}$, $\sum_{i=1}^7 (\dim K_i - \dim(K_i \cap U)) \ge 7\mu_{\max}(35 - \dim U) = \frac{26}{5}(35 - \dim U) > 5(35 - \dim U)$):
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+  \item \emph{Characteristic $0$ and every prime $p \ge 5$:} Evaluating the trace of the $S_7$-action on $U_{35}$ over $\Q$ across all $15$ conjugacy classes of $S_7$ (verified in \code{verify\_pure\_math\_flagship.py}) yields $\chi((1^7)) = 35$, $\chi((2,1^5)) = 5$, $\chi((6,1)) = 1$, $\chi((4,3)) = -1$, and exact inner product $\langle \chi, \chi \rangle_{S_7} = \frac{1}{5040}\sum_{g \in S_7} \chi(g)^2 = 1$, identifying $U_{35}$ over $\Q$ with the irreducible Specht module $S^{(4,2,1)}$. The Young diagram of partition $(4, 2, 1)$ has hook lengths $\{6, 4, 3, 2, 1, 1, 1\}$, none of which is divisible by any prime $p \ge 5$; hence $(4, 2, 1)$ is a $p$-core for every $p \ge 5$. By Nakayama's conjecture and James's theorem~\cite{Jam78}, $U_{35} \cong S^{(4,2,1)}$ is \emph{absolutely irreducible} over every field $\K$ of characteristic $0$ or $p \ge 5$. Because $W_{\mathrm{HN}}$ is a nonzero $S_7$-invariant subspace of $U_{35}$, we must have $W_{\mathrm{HN}} = U_{35}$ identically.
+  \item \emph{Characteristic $2$:} Over $\F_2$, exact Meat-Axe certification in \code{verify\_pure\_math\_flagship.py} produces a composition series $0 \subset U_{14} \subset U_{15} \subset U_{35}$ whose simple factors $U_{14}$ ($\dim 14$), $U_{15}/U_{14} \cong \mathbf{1}$ ($\dim 1$), and $Q_{20} := U_{35}/U_{15}$ ($\dim 20$) are pairwise non-isomorphic and absolutely simple (every simple $\F_p[S_n]$-module is absolutely simple~\cite{Jam78}). Exact $\F_2[S_7]$-linear-system nullspace computation certifies $\dim \operatorname{Hom}(U_{35}, Q_{20}) = 1$, $\dim \operatorname{Hom}(U_{35}, U_{14}) = \dim \operatorname{Hom}(U_{35}, \mathbf{1}) = 0$, $\dim \operatorname{Hom}(U_{15}, \mathbf{1}) = 1$, and $\dim \operatorname{Hom}(U_{15}, U_{14}) = \dim \operatorname{Hom}(\mathbf{1}, U_{15}) = 0$. Since $\operatorname{Hom}$ commutes with arbitrary field extension $\otimes_{\F_2} \K$, $U_{35} \otimes_{\F_2} \K$ is \emph{uniserial} over every field $\K$ of characteristic~$2$: its \emph{only} proper nonzero $\K[S_7]$-submodules are $U_{14} \otimes \K$ ($\dim(K_i \cap U_{14}) = 10$, $\tau = 10/14 = 5/7 < 26/35$) and $U_{15} \otimes \K$ ($\dim(K_i \cap U_{15}) = 10$, $\tau = 10/15 = 2/3 < 26/35$). Hence $W_{\mathrm{HN}} = U_{35}$ identically.
+  \item \emph{Characteristic $3$:} Over $\F_3$, exact Meat-Axe and $\operatorname{Hom}_{\F_3[S_7]}$ certification produces a series $0 \subset U_{13} \subset U_{15} \subset U_{35}$ with absolutely simple factors $U_{13}$ ($\dim 13$), $U_{15}/U_{13} \cong \mathbf{1} \oplus \mathrm{sgn}$ ($\dim 2$), and $Q_{20} := U_{35}/U_{15}$ ($\dim 20$), satisfying $\dim \operatorname{Hom}(U_{35}, Q_{20}) = 1$, $\dim \operatorname{Hom}(U_{35}, U_{13}) = \dim \operatorname{Hom}(U_{35}, \mathbf{1}) = \dim \operatorname{Hom}(U_{35}, \mathrm{sgn}) = 0$, and $\dim \operatorname{Hom}(\mathbf{1}, U_{15}) = \dim \operatorname{Hom}(\mathrm{sgn}, U_{15}) = 0$. Consequently, over every field $\K$ of characteristic~$3$, $U_{15} \otimes \K$ is the unique maximal $\K[S_7]$-submodule and $U_{13} \otimes \K$ is the unique minimal $\K[S_7]$-submodule, leaving exactly four proper nonzero $\K[S_7]$-submodules: $U_{13}$ ($\tau = 4/13$), the two $14$-dimensional preimages of $\mathbf{1}$ and $\mathrm{sgn}$ in $U_{15}$ (both $\tau = 5/14$), and $U_{15}$ ($\tau = 6/15 = 2/5$), every one strictly below $26/35$. Hence $W_{\mathrm{HN}} = U_{35}$ identically in characteristic~$3$ as well.
+\end{itemize}
+This completes the proof over every field $\K$ of every characteristic.
 \end{proof}
 
-\begin{remark}[Scope of the slack lower bound]
-Theorem~\ref{thm:koszul} rigorously rules out zero-slack subspace GM-MDS ($\tau = k/n$); determining the optimal asymptotic growth rate of the minimal unavoidable slack as $d \to \infty$ (between $> 0$ and the $+\log_2 d / n$ upper bound of Lemma~\ref{lem:symbolic-full-rank}) remains an attractive algebraic-combinatorics question.
+\begin{remark}[Destabilizing subspaces in larger Koszul spaces and scope of the slack lower bound]
+\label{rem:koszul-comparison}
+An earlier candidate for Theorem~\ref{thm:koszul} used the full homogeneous degree-$2$ Koszul kernel $W_{\mathrm{hom}2}$ at $n = 8, k = 6, d = 133$ ($\dim K_i = 100$, $\tau = 100/133 = 0.751880 > 6/8$) or the degree-$\le 2$ space $W^{(2)}$ at $n = 10, k = 8, d = 312$ ($\tau = 21/26 > 8/10$). Crucially, $W_{\mathrm{hom}2}$ is \emph{not itself semistable}: its proper shift-invariant subspace $\ker(D) \subsetneq W_{\mathrm{hom}2}$ ($\dim = 112$, $\tau = 85/112$) leaves only $120 < 126 = 6(133 - 112)$ quotient constraints, and its multilinear subspace $W_{\mathrm{ml}}(2, 8) \subsetneq W_{\mathrm{hom}2}$ ($\dim = 85$, $\tau = 13/17$) leaves only $280 < 288 = 6(133 - 85)$ quotient constraints, violating the Hall inequality on both subspaces (certified in \code{verify\_pure\_math\_flagship.py}). Passing to the multilinear shift-invariant module $U_{35}$ at $n = 7, k = 5$ eliminates all destabilizing subspaces simultaneously, cuts the ambient dimension nearly $4\times$ ($133 \to 35$), amplifies the surplus above $k/n$ by $15.2\times$ ($1/532 \to 1/35$), and establishes strict semistability over every field $\K$. Determining the optimal asymptotic growth rate of the minimal unavoidable slack as $d \to \infty$ (between $> 0$ and the $+\log_2 d / n$ upper bound of Lemma~\ref{lem:symbolic-full-rank}) remains an attractive algebraic-combinatorics question.
 \end{remark}
 
 % =============================================================================
@@ -666,12 +692,12 @@ Let $\K = \F_{q_0}$, let $d \ge 1$, $1 \le k < n$, and let $\mathbf{K} = (K_1, \
     \bar\tau \;>\; \frac{k}{n} + \frac{\log_2 d}{n}
     \qquad\text{(equivalently, } \sum_{i=1}^n \dim_\K K_i \ge dk + d\log_2 d + 1\text{)},
   \]
-  then the symbolic block-Vandermonde matrix $M_{\mathbf{K}}(X_1, \dots, X_n)$ has full column rank $dk$. Furthermore, deleting any $c_{\min} - 1$ coordinates from $[n]$ preserves full column rank, where $c_{\min} := \Delta_0 + 1 \ge 1$ and $\Delta_0 := \lfloor \sum_{i=1}^n \dim_\K K_i / d \rfloor - k - \lceil \log_2 d \rceil$ satisfies $c_{\min} > \eta(\bar\tau - R - (\log_2 d)/n) n > 0$ via Steinitz transcendence-basis exchange.
+  then the symbolic block-Vandermonde matrix $M_{\mathbf{K}}(X_1, \dots, X_n)$ has full column rank $dk$. Furthermore, deleting any $c_{\min} - 1$ coordinates from $[n]$ preserves full column rank, where $\Delta_0 := \lceil n\bar\tau - k - \log_2 d \rceil - 1 \ge 0$ and $c_{\min} := \Delta_0 + 1 = \lceil n(\bar\tau - R - (\log_2 d)/n) \rceil \ge n(\bar\tau - R - (\log_2 d)/n) > 0$, yielding $\operatorname{codim}_{\AAff^n}(V_{\mathbf{K}}) \ge c_{\min}$ via Steinitz transcendence-basis exchange.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part~(1) is immediate because $M_{\mathbf{K}}(\alpha)$ has entries in $\F$, so its rank is invariant under field extension. For Part~(2), specialize $X_1, \dots, X_n$ to distinct algebraic elements generating a tower of distinct prime-degree extensions over $\K$ of step size $b = 1$ (as in~\cite{AGG26a} Theorem~4.2): that specialized Reed-Solomon code has $\tau_{\cC,\K}(d) \le R + (\log_2 d)/n$ with $0$ extra slack beyond $(\log_2 d)/n$. Since $\mathbf{K}$ is semistable with density $\bar\tau > R + (\log_2 d)/n$, the specialized matrix $M_{\mathbf{K}}$ must have trivial kernel (otherwise its kernel would yield a $d$-dimensional $\K$-subspace of the specialized RS code violating $\tau(d) \le R + (\log_2 d)/n$). Hence the generic matrix $M_{\mathbf{K}}(X_1, \dots, X_n)$ has full column rank $dk$. Deleting coordinates one by one reduces $\sum \dim_\K K_i$ by at most $d$ per coordinate, preserving $\bar\tau' > R + (\log_2 d)/n$ for at least $\Delta_0$ deletions; by Steinitz exchange on the algebraic independence of $X_1, \dots, X_n$, the bad locus $V_{\mathbf{K}} \subset \AAff^n$ has codimension at least $c_{\min} = \Delta_0 + 1 > \eta(\bar\tau - R - (\log_2 d)/n) n > 0$.
+Part~(1) is immediate because $M_{\mathbf{K}}(\alpha)$ has entries in $\F$, so its rank is invariant under field extension. For Part~(2), specialize $X_1, \dots, X_n$ to distinct algebraic elements generating a tower of distinct prime-degree extensions over $\K$ of step size $b = 1$ (as in~\cite{AGG26a} Theorem~4.2): that specialized Reed-Solomon code has $\tau_{\cC,\K}(d) \le R + (\log_2 d)/n$ with $0$ extra slack beyond $(\log_2 d)/n$. Since $\mathbf{K}$ is semistable with density $\bar\tau > R + (\log_2 d)/n$, the specialized matrix $M_{\mathbf{K}}$ must have trivial kernel (otherwise its kernel would yield a $d$-dimensional $\K$-subspace of the specialized RS code violating $\tau(d) \le R + (\log_2 d)/n$). Hence the generic matrix $M_{\mathbf{K}}(X_1, \dots, X_n)$ has full column rank $dk$. Deleting any $c \le \Delta_0$ coordinates reduces $\sum \dim_\K((K_i + U)/U)$ by at most $c(d - \dim U)$ for every $U \subsetneq \K^d$, preserving $\sum_{i \notin S} \dim_\K((K_i + U)/U) \ge (d - \dim U)(n\bar\tau - c) > (d - \dim U)(k + \log_2 d)$ because $c < n\bar\tau - k - \log_2 d$; by Steinitz exchange on the algebraic independence of $X_1, \dots, X_n$, the bad locus $V_{\mathbf{K}} \subset \AAff^n$ has codimension at least $c_{\min} = \Delta_0 + 1 \ge n(\bar\tau - R - (\log_2 d)/n) > 0$.
 \end{proof}
 
 \begin{theorem}[Linear-Field Existence of $\F_{q_0}$-Subspace-Design RS Codes]
@@ -701,8 +727,8 @@ up to the exact distinctness factor $2^{n\,\delta_{\mathrm{dist}}(C)}$. Counting
 \pstep{Step~3 (Union bound and asymptotic scaling)} Union-bounding over $2 \le d \le r$ and all $\le r n$ integer values of $\sum \dim K_i$ yields failure probability $\le 2^{-\sigma}$. Since $\Phi_{q_0,d}(\bar\tau) \le \frac{d^2}{4}\log_2 q_0 + O(d)$ and $\varepsilon_{\mathrm{eff}} \ge \varepsilon - o(1)$, setting $r = \Theta(1/\varepsilon)$ gives $\log_2 C = O(\frac{r^2}{\varepsilon}\log_2 q_0) = O(\varepsilon^{-3}\log_2 q_0)$ (and at $R \le \varepsilon$, $\Phi_{q_0,d}(\bar\tau)/\varepsilon_{\mathrm{eff}} = O(\varepsilon^{-2}\log_2 q_0)$ since $\tau$ scales with $r$ only near $O(\varepsilon)$).
 \end{proof}
 
-\begin{remark}[Why prefix-martingale and read-$d$ derandomizations fail]
-Two tempting routes to derandomize Theorem~\ref{thm:linear-sd} fail cleanly: (i)~a greedy prefix martingale adding $\alpha_1, \dots, \alpha_n$ one coordinate at a time fails at $d = 2, k = 10m, n = 19m$ because a bad subspace $W$ can remain full rank on the first $10m$ points and collapse only on the last $9m$ coordinates; (ii)~the recent read-$d$ algebraic derandomization~\cite{CLZ26} requires nonzero circulation in the variable-clause graph, which vanishes identically on Vandermonde coordinate blocks.
+\begin{remark}[Why prefix-martingale and read-once PIT derandomizations fail, and prime-field comparison~\cite{YZ26}]
+Two tempting routes to derandomize Theorem~\ref{thm:linear-sd} over binary fields fail cleanly: (i)~a greedy prefix martingale adding $\alpha_1, \dots, \alpha_n$ one coordinate at a time fails at $d = 2, k = 10m, n = 19m$ because a bad subspace $W$ can remain full rank on the first $10m$ points and collapse only on the last $9m$ coordinates; (ii)~the deterministic read-once determinant PIT method of Chatterjee, Ghosh, Guo, Gurjar, Raj, and Zhang~\cite{CGGRZ26} (arXiv:2610.31922) relies on nonzero cycle circulation in the variable-clause graph, whereas our block-Vandermonde system $M_{\mathbf{K}}$ is read-$d$ (sharing $\alpha_i$ across up to $d$ rows) and produces identically zero circulation on every Vandermonde $4$-cycle. While Yuan and Zhu~\cite{YZ26} (arXiv:2612.20746) achieve explicit linear-size prime-field RS list decoding and optimal MCA over large prime fields $\F_p$ ($p - 1 > \frac{L+1}{2} n$), constructing explicit linear-field $\F_2$-subspace-design RS evaluation sets over binary fields $\F_{2^m}$ remains open.
 \end{remark}
 
 \subsection{Explicit-Domain Obstructions: Pullbacks, Prime Chords, and Katz Betti Blowup}
@@ -742,7 +768,7 @@ using $m = d_V + c - \log_2 M \le d_V + c$. For each $L \in \mathcal{W}_0$, set 
 Let $p$ be a large odd prime and $D \subseteq \F_p$ an evaluation set of size $N$.
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
   \item \emph{Exact $k = 3$ chord moment invariance and M\"obius involution traps:} For every $D \subseteq \F_p$ of size $N$, the chord pencil multiplicities $m_P(D) := \frac{1}{2}|\{x \in D : \iota_P(x) \in D \setminus \{x\}\}|$ over $P \in \PP^2(\F_p) \setminus \cC$ satisfy exact moment invariants $S_1 = (p - 1)\binom{N}{2}$ and $A_2 = 3\binom{N}{4}$, forcing the $1.000\times$-tight lower bound $V_3(D) \ge \binom{N}{4}\bigl(\frac{(N-2)(N-3)}{2(p-1)} - 1\bigr)$. Moreover, the naive double-Legendre set $D_{\mathrm{Leg}}^{(2)} = \{x : (\frac{x}{p}) = (\frac{x+1}{p}) = 1\}$ is preserved identically by the M\"obius involution $x \mapsto 1/x$ for every prime $p$ (and by all of $S_3$ when $p \equiv 1 \pmod 4$), producing maximal $n/2$-chord pencils, while $D_{\mathrm{KloostSq}}$ suffers a Klein-four involution trap on the discriminant $\Delta(y)$.
-  \item \emph{Zero-exception Weil quasirandomness of trace-zero odd-prime Legendre sets and $D_{\mathrm{Ell,irr}}$:} Let $3 \le d_1 < \dots < d_c$ be distinct odd primes and let $f_j \in \F_p[X]$ be monic trace-zero non-binomial irreducibles of degree $d_j$ avoiding the $O(d_j^3)$ exceptional M\"obius binomial classes. Then $D_{f_1,\dots,f_c} := \{x \in \F_p : (\frac{f_j(x)}{p}) = 1\;\forall j\}$ has size $|n - p/2^c| \le \frac{1}{2}(\sum d_j)\sqrt{p}$ and achieves zero-exception Weil chord deviation $|m_P(D) - \frac{(p-1)n(n-1)}{2p^2}| \le \frac{1}{2}(\sum d_j)\sqrt{p} + 2$ across all $P \in \PP^2(\F_p) \setminus \cC$. Similarly, for an irreducible cubic $x^3 + Ax + B$, the set $D_{\mathrm{Ell,irr}} := \{x \in \F_p : (\frac{x^3+Ax+B}{p}) = 1\}$ obeys the zero-exception bound $|m_3(v) - p/8| \le \frac{11}{8}\sqrt{p} + 2$ (beating random $M_3$ by $\Theta(\sqrt{\ln p})$) and shifted multiplicative-coset bound $\le \frac{3}{2}\sqrt{p}$, defeating shifted multiplicative-coset Kambir\'e attacks for all $r \ge 4$ at constant $\varepsilon > 0$ (and $r \ge 3$ on $D_{\mathrm{Ell}_2,\mathrm{irr}}$). \emph{Honest scope:} the defining cubic $\psi(X) = X^3 + AX + B$ itself has zero poles and $\approx N/6$ exact $3$-to-$1$ fibers inside $D_{\mathrm{Ell,irr}}$, mounting a sublinear-gap polynomial fibration attack over $\F_{p^2}$ (hitting $48{,}776/50{,}000$ shifts at $p = 1{,}009$).
+  \item \emph{Zero-exception Weil quasirandomness of trace-zero odd-prime Legendre sets and $D_{\mathrm{Ell,irr}}$:} Let $3 \le d_1 < \dots < d_c$ be distinct odd primes and let $f_j \in \F_p[X]$ be monic trace-zero non-binomial irreducibles of degree $d_j$ avoiding the $O(d_j^3)$ exceptional M\"obius binomial classes. Then $D_{f_1,\dots,f_c} := \{x \in \F_p : (\frac{f_j(x)}{p}) = 1\;\forall j\}$ has size $|n - p/2^c| \le \frac{1}{2}(\sum d_j)\sqrt{p}$ and achieves zero-exception Weil chord deviation $|m_P(D) - \frac{(p-1)n(n-1)}{2p^2}| \le \frac{1}{2}(\sum d_j)\sqrt{p} + 2$ across all $P \in \PP^2(\F_p) \setminus \cC$. Similarly, for an irreducible cubic $x^3 + Ax + B$, the set $D_{\mathrm{Ell,irr}} := \{x \in \F_p : (\frac{x^3+Ax+B}{p}) = 1\}$ obeys the zero-exception bound $|m_3(v) - p/8| \le \frac{11}{8}\sqrt{p} + 2$ (beating random $M_3$ by $\Theta(\sqrt{\ln p})$) and shifted multiplicative-coset bound $\le \frac{3}{2}\sqrt{p}$, defeating shifted multiplicative-coset Kambir\'e attacks~\cite{Kam26} for all $r \ge 4$ at constant $\varepsilon > 0$ (and $r \ge 3$ on $D_{\mathrm{Ell}_2,\mathrm{irr}}$). \emph{Honest scope:} the defining cubic $\psi(X) = X^3 + AX + B$ itself has zero poles and $\approx N/6$ exact $3$-to-$1$ fibers inside $D_{\mathrm{Ell,irr}}$, mounting a sublinear-gap polynomial fibration attack over $\F_{p^2}$ (hitting $48{,}776/50{,}000$ shifts at $p = 1{,}009$).
   \item \emph{The four-fold Rudnev/BKT/Weil/Katz-Betti obstruction:} For rate $R \in (1/3, 1/2)$, the balanced $T = \emptyset$, $L = 3$ list-decoding incidence variety over $\F_p^N$ has positive total degree $\deg_{\mathrm{tot}} = (R - 1/3)(1 - R)N^2 + O(N)$ and variable degree $D_{\mathrm{var}} = \Theta(N) \gg \sqrt{p}$ (breaking Weil bounds). Furthermore, Katz's Betti bound for the variety explodes as $D_F^N \sim N^{2N} \gg p^N$, while Rudnev point-plane incidence (requiring $|P| \le |\Pi|$) and Vinh's theorem ($|\Pi| \ll p^2$) leave linear-density $N = \Theta(p)$ completely above the incidence-geometry ceiling.
 \end{enumerate}
 \end{theorem}
@@ -781,89 +807,237 @@ Let $p$ be a large odd prime and $D \subseteq \F_p$ an evaluation set of size $N
 \end{proof}
 
 % =============================================================================
-\section{First Explicit Deterministic \texorpdfstring{$O(N^3)$}{O(N\string^3)} Constant-Alphabet Plain \texorpdfstring{$F$}{F}-Linear AG Codes at Capacity}
+\section{Explicit Deterministic \texorpdfstring{$O(N_n^3)$}{O(N\_n\string^3)} Constant-Alphabet Plain \texorpdfstring{$F$}{F}-Linear AG Subspace-Design Codes at Capacity}
 \label{sec:monument3}
 % =============================================================================
 
-\intuition{Reed-Solomon codes always require alphabet size $q \ge N$, and cyclic-Galois subspace-design RS codes~\cite{AGG26a} force $q \ge N^{\exp(\Theta(1/\varepsilon))}$. Why did earlier attempts to transfer subspace designs to algebraic-geometry (AG) towers over constant alphabets fail? Because over a single constant field $K$, a Tsfasman-Vl\u{a}du\c{t}-Zink tower is already saturated with rational points, so any single-field pullback or separable Hurwitz cover drags the genus-to-point ratio $g/N$ right back up. The clean escape is \emph{two-field decoupling} $K_0 \subset K \subset F$: anchor the small base field $K_0 = \F_2$ so the degree threshold $d_{\min}$ stays completely independent of $|K|$, build an explicit Garcia-Stichtenoth tower $T_n$ over $K = \F_{q^2}$, and adjoin a single Kummer root $F_n = T_n(\sqrt[L]{x_1})$ whose degree $L = \prod d_j$ is a product of distinct odd primes!}
+\intuition{Reed-Solomon codes always require alphabet size $q \ge N$, and cyclic-Galois subspace-design RS codes~\cite{AGG26a} force $q \ge N^{\exp(\Theta(1/\varepsilon))}$. Why did earlier attempts to transfer subspace designs to algebraic-geometry (AG) towers over constant alphabets fail? Because over a single constant field $K$, a Tsfasman-Vl\u{a}du\c{t}-Zink tower is already saturated with rational points, so any single-field pullback or separable Hurwitz cover drags the genus-to-point ratio $g/N$ right back up. The clean escape is \emph{two-field decoupling} $K_0 \subset K \subset F$: anchor the small coefficient field $K_0 = \F_2$ so the degree threshold $d_{\min}$ stays completely independent of $|K|$, build the explicit second Garcia-Stichtenoth tower $T_n$~\cite{GS96} over $K = \F_{q^2}$, and adjoin a single Kummer root $F_n = T_n(\sqrt[L]{x_1})$ whose odd degree $L = \prod d_j \mid (q - 1)$ is a product of distinct odd primes.}
 
 Four structural obstructions govern constant-alphabet plain $F$-linear AG subspace designs:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
   \item \emph{TV-Saturation Collapse:} Over the full constant field $K$ of an asymptotically optimal tower, all rational places already lie in $K$, leaving zero room for independent Frobenius movement over $K$.
   \item \emph{Single-Field Pullback Barrier:} Pulling back along a separable extension $F_n / T_n$ with $g(T_n) \to \infty$ over a fixed base field fails unless the Galois degree decouples from the constant-field size.
   \item \emph{Separable Hurwitz Ramification Barrier:} Any separable map $\phi : \cC_n \to \PP^1$ over $K$ with unbounded degree-to-genus ratio faces Riemann-Hurwitz ramification drag unless the ramification locus stays bounded relative to the splitting count.
-  \item \emph{Universal Cyclic-Galois Floor:} Under~\cite{AGG26a} Definition~4.1(i), any cyclic Galois extension $F / K$ achieving $(r, R + \varepsilon)$-subspace-design capacity requires $[F : K] \ge d_{\min}^{N/b} \ge r^{4/\varepsilon}$, ruling out single-exponential $|F|$ via cyclic movement, with threshold $d_{\min} = \frac{p_0^h - 1}{p_0 - 1}$ sharp on smooth genus-$3$ curves over $\F_2$.
+  \item \emph{Universal Cyclic-Galois Floor:} Under~\cite{AGG26a} Definition~4.1(i), any cyclic Galois extension $F / K$ with generators moving at most $b$ points and every point having degree $\ge d_{\min}$ over $K$ satisfies $[F : K] \ge d_{\min}^{N/b} \ge r^{4/\varepsilon}$ (and $|F| \ge 2^{r^{4/\varepsilon}}$), ruling out single-exponential $|F|$ via cyclic movement, with threshold $d_{\min} = \frac{p_0^h - 1}{p_0 - 1}$ sharp on smooth genus-$3$ curves over $\F_2$.
 \end{enumerate}
 
-\idea{Why does separating the base coefficient field $K_0 = \F_2$ from the curve's constant field $K$ break the single-field barrier? Because the transition matrices of a $K_0$-subspace filtration have entries strictly in $K_0 = \F_2$, so the projective count of linear combinations freezes at $d_{\min}(r) = 2^{\binom{r}{\lfloor r/2\rfloor}} - 1$, completely independent of $|K|$. Consequently, enlarging $K$ to support an asymptotically optimal AG tower never inflates the point-degree threshold $d_{\min}(r)$ required for Galois descent.}
+\idea{Two clean lemmas make the entire constant-alphabet AG proof self-contained. First, for an abelian Galois extension $E / L$, a graded-lexicographic minimal basis of Galois shifts is downward closed in $\Z_{\ge 0}^g$, so Lemma~\ref{lem:grid-iso} immediately bounds total row movement by $\frac{1}{2} b t \log_2 t$. Second, Harder-Narasimhan slope filtration~\cite{AGG26a} transfers an average rank bound over the function field $L = K(\cC)$ directly down to a $K_0$-dimension bound. Separating $K_0 = \F_2$ from the curve's constant field $K$ then freezes the projective space size $|\PP_{K_0}(\cQ_W)| \le 2^{\binom{r}{\lfloor r/2 \rfloor}} - 1$ independently of $|K|$, so Cramer's rule cancels both the Wronskian pole order $\nu_P$ and the finite pole envelope $\deg_K(D_{\mathrm{pole}})$ identically with zero genus loss.}
 
-\begin{theorem}[Two-Field Decoupling $K_0 \subset K \subset F$ for AG Subspace Designs]
-\label{thm:two-field}
-Let $K_0 = \F_2 \subset K \subset F$ be a tower of finite fields, let $\cC$ be a smooth projective geometrically irreducible curve of genus $g$ over $K$, let $G$ be a $K$-rational divisor on $\cC$ of degree $u$, and let $\cP = \{P_1, \dots, P_N\} \subseteq \cC(F)$ be a set of $F$-rational points (disjoint from $\supp(G)$) partitioned into $s_{\mathrm{dir}}$ blocks $\cP = \bigsqcup_{j=1}^{s_{\mathrm{dir}}} \cP_j$ such that:
-\begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-  \item Every $P \in \cP_j$ has exact degree $[K(P) : K] = d_j \ge d_{\min}(r) := 2^{\binom{r}{\lfloor r/2 \rfloor}} - 1$ over $K$, and there exists $\sigma_j \in \Gal(F/K)$ moving every $P \in \cP_j$ while fixing every $P \in \cP_{j'}$ for $j' \ne j$;
-  \item The sizes satisfy $|\cP_j| \le \frac{\varepsilon}{2} N$ for all $j$, and the $K$-linear evaluation maps on $\cL_K(G)$ satisfy the geometric-point (or $\deg_F(\tilde P)$-weighted) intersection bound
+\begin{lemma}[Downward-Closed Galois Row Movement and Dimension Transfer]
+\label{lem:galois-and-transfer}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \emph{(Downward-closed Galois-Wronskian row movement)} Let $E / L$ be a finite abelian Galois extension with generators $\sigma_1, \dots, \sigma_g \in \Gal(E/L)$, and let $u_1, \dots, u_t \in E$ be $L$-linearly independent. Then there exists a downward-closed subset $\mathcal{B} \subset \Z_{\ge 0}^g$ of cardinality $|\mathcal{B}| = t$ (meaning $\omega \in \mathcal{B}$ and $\omega_j \ge 1 \implies \omega - \mathbf{e}_j \in \mathcal{B}$) such that
   \[
-    \sum_{P' \in \cC(\overline{K})} \max_{0 \ne f \in \cQ} \bigl(v_{P'}(f) + v_{P'}(G)\bigr)_+ \;\le\; u
+    \det\!\bigl(\sigma^\omega(u_a)\bigr)_{\omega \in \mathcal{B},\, a \in [t]} \;\ne\; 0,
+    \qquad \text{where } \sigma^\omega := \sigma_1^{\omega_1} \cdots \sigma_g^{\omega_g}.
   \]
-  for every $K_0$-subspace $\cQ \le_{K_0} \cL_K(G)$ with $\dim_{K_0} \cQ \le r$.
+  Moreover, if $\Gal(E/L)$ acts on a set $\cP = \{P_1, \dots, P_N\}$ such that each $\sigma_j$ moves at most $b$ elements of $\cP$, then the movement counts $b_i := |\{\omega \in \mathcal{B} : \sigma^\omega(P_i) \ne P_i\}|$ satisfy
+  \[
+    \sum_{i=1}^N b_i \;\le\; b\,\bigl|E^+_{\Z^g}(\mathcal{B})\bigr| \;\le\; \frac{1}{2}\, b\, t \log_2 t \;\le\; b\, t \log_2 t.
+  \]
+  \item \emph{(Harder-Narasimhan dimension transfer~\cite{AGG26a})} Let $E_0 \subseteq E_1$ be fields, $C$ an $E_0$-subspace of an $E_1$-vector space, and $H_1, \dots, H_N \le_{E_0} C$. Write $\rho(S) := \dim_{E_1}\spn_{E_1}(S)$. If every nonzero $E_0$-subspace $W \le_{E_0} C$ with $\dim_{E_0} W \le r$ obeys $\sum_{i=1}^N \rho(W \cap H_i) \le N\tau\,\rho(W)$, then every $E_0$-subspace $U \le_{E_0} C$ of dimension $1 \le d \le r$ obeys $\sum_{i=1}^N \dim_{E_0}(U \cap H_i) \le N\tau d$.
 \end{enumerate}
-Then the plain $F$-linear AG code $\cC_F(\cP, G) := \{(f(P_1), \dots, f(P_N)) : f \in \cL_F(G)\} \subseteq F^N$ (of rate $R \ge (u + 1 - g)/N$) is an $(r, \tau)$-$(K_0)$-subspace-design code with
+\end{lemma}
+
+\begin{proof}
+\pstep{Part~(1)} For each $\omega \in \Z_{\ge 0}^g$, set $v_\omega := (\sigma^\omega(u_1), \dots, \sigma^\omega(u_t)) \in E^t$, and let $R := \spn_E\{v_\omega : \omega \in \Z_{\ge 0}^g\} \subseteq E^t$. Because $\sigma_1, \dots, \sigma_g$ generate $\Gal(E/L)$, $R$ is $\Gal(E/L)$-invariant, and therefore so is its orthogonal complement $R^\perp := \{c \in E^t : \sum_{a=1}^t c_a v_{\omega, a} = 0\ \forall \omega\}$. By Galois descent (Speiser's lemma), $R^\perp$ has an $L$-basis; any nonzero $c \in R^\perp \cap L^t$ satisfies $\sum_{a=1}^t c_a u_a = 0$ (evaluating at $\omega = 0$), contradicting $L$-linear independence of $u_1, \dots, u_t$. Thus $R^\perp = \{0\}$ and $\dim_E R = t$.
+
+Equip $\Z_{\ge 0}^g$ with the graded lexicographic well-order $<_{\mathrm{glex}}$, and let $\mathcal{B} \subset \Z_{\ge 0}^g$ be the set of indices $\omega$ for which $v_\omega \notin \spn_E\{v_{\omega'} : \omega' <_{\mathrm{glex}} \omega\}$. Then $|\mathcal{B}| = \dim_E R = t$ and $\det(\sigma^\omega(u_a))_{\omega \in \mathcal{B}, a \in [t]} \ne 0$. To verify downward closure, suppose $\omega \in \mathcal{B}$ has $\omega_j \ge 1$ yet $\omega - \mathbf{e}_j \notin \mathcal{B}$; then $v_{\omega - \mathbf{e}_j} = \sum_{\omega' <_{\mathrm{glex}} \omega - \mathbf{e}_j} c_{\omega'} v_{\omega'}$ ($c_{\omega'} \in E$). Applying the automorphism $\sigma_j$ (and using commutativity of $\Gal(E/L)$ so $\sigma_j(v_\gamma) = v_{\gamma + \mathbf{e}_j}$) yields $v_\omega = \sum_{\omega' <_{\mathrm{glex}} \omega - \mathbf{e}_j} \sigma_j(c_{\omega'}) v_{\omega' + \mathbf{e}_j}$. Since $<_{\mathrm{glex}}$ is translation-invariant, $\omega' + \mathbf{e}_j <_{\mathrm{glex}} \omega$, contradicting $\omega \in \mathcal{B}$.
+
+For the movement sum, $\sigma^\omega(P_i) \ne P_i$ implies that at least one $j \in [g]$ satisfies both $\omega_j \ge 1$ and $\sigma_j(P_i) \ne P_i$. Summing over $i \in [N]$ and using $|\{i \in [N] : \sigma_j(P_i) \ne P_i\}| \le b$ yields
 \[
-  \tau_{\cC_F(\cP, G),\, K_0}(r) \;\le\; \frac{u}{N} + \frac{\log_2 r}{s_{\mathrm{dir}}} + \max_{j} \frac{|\cP_j|}{N}.
+  \sum_{i=1}^N b_i \;\le\; \sum_{j=1}^g \bigl|\{i \in [N] : \sigma_j(P_i) \ne P_i\}\bigr|\cdot \bigl|\{\omega \in \mathcal{B} : \omega_j \ge 1\}\bigr| \;\le\; b \sum_{j=1}^g \bigl|\{\omega \in \mathcal{B} : \omega_j \ge 1\}\bigr|.
 \]
+Because $\mathcal{B}$ is downward closed, $\omega \mapsto \omega - \mathbf{e}_j$ is a bijection between $\{\omega \in \mathcal{B} : \omega_j \ge 1\}$ and $\{\omega' \in \mathcal{B} : \omega' + \mathbf{e}_j \in \mathcal{B}\}$; applying Lemma~\ref{lem:grid-iso} gives $\sum_{i=1}^N b_i \le b |E^+_{\Z^g}(\mathcal{B})| \le \frac{1}{2} b t \log_2 t \le b t \log_2 t$.
+
+\pstep{Part~(2)} Fix $U \le_{E_0} C$ of dimension $1 \le d \le r$. Starting from $U_0 := \{0\}$, inductively choose $U_{\ell-1} \subsetneq U_\ell \subseteq U$ maximizing the slope $\lambda_\ell := \frac{\dim_{E_0} U_\ell - \dim_{E_0} U_{\ell-1}}{\rho(U_\ell) - \rho(U_{\ell-1})}$. Replacing $U_\ell$ by $U \cap \spn_{E_1}(U_\ell)$ fixes $\rho(U_\ell)$ while never shrinking $\dim_{E_0} U_\ell$, so we maintain $U_\ell = U \cap \spn_{E_1}(U_\ell)$ (ensuring positive denominators) until $U_h = U$. Since the slope from $U_{\ell-1}$ to $U_{\ell+1}$ is a weighted average of $\lambda_\ell$ and $\lambda_{\ell+1}$, maximality forces $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_h > 0$. Put $\lambda_{h+1} := 0$ and $a_\ell := \lambda_\ell - \lambda_{\ell+1} \ge 0$. For any $E_0$-subspace $S \subseteq U$, let $S_\ell := S \cap U_\ell$. Maximality applied to $S_\ell + U_{\ell-1}$ together with $\spn_{E_1}(S_{\ell-1}) \subseteq \spn_{E_1}(S_\ell) \cap \spn_{E_1}(U_{\ell-1})$ gives
+\[
+  \dim_{E_0} S_\ell - \dim_{E_0} S_{\ell-1}
+  \;\le\; \lambda_\ell\bigl(\rho(S_\ell + U_{\ell-1}) - \rho(U_{\ell-1})\bigr)
+  \;\le\; \lambda_\ell\bigl(\rho(S_\ell) - \rho(S_{\ell-1})\bigr).
+\]
+Summing over $\ell = 1, \dots, h$ and summing by parts yields $\dim_{E_0} S \le \sum_{\ell=1}^h a_\ell \rho(S \cap U_\ell)$, with exact equality $\sum_{\ell=1}^h a_\ell \rho(U_\ell) = \dim_{E_0} U = d$ at $S = U$. Applying this to $S = U \cap H_i$ and summing over $i \in [N]$ gives
+\[
+  \sum_{i=1}^N \dim_{E_0}(U \cap H_i)
+  \;\le\; \sum_{\ell=1}^h a_\ell \sum_{i=1}^N \rho(U_\ell \cap H_i)
+  \;\le\; N\tau \sum_{\ell=1}^h a_\ell \rho(U_\ell) \;=\; N\tau d. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Two-Field Decoupling $K_0 \subset K \subset F$ for Plain AG Subspace Designs]
+\label{thm:two-field}
+Let $K_0 = \F_{p_0} \subset K \subset F$ be a tower of finite fields, let $\cC / K$ be a smooth projective geometrically irreducible curve of genus $g$ with a $K$-rational point $P_\infty \in \cC(K)$, let $u \ge 1$ and $r \ge 2$ be integers, and let $\cP = \{P_1, \dots, P_N\} \subseteq \cC(F) \setminus \{P_\infty\}$ be $N > u$ evaluation points satisfying:
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \emph{(Pairwise non-conjugate places of high $K$-degree)} $P_1, \dots, P_N$ lie over $N$ pairwise distinct closed places $Q_1, \dots, Q_N$ of $K(\cC)$ (so their $\Gal(F/K)$-orbits in $\cC(F)$ are pairwise disjoint), and every place has $K$-degree
+  \[
+    \deg_K(Q_i) \;=\; [K(P_i) : K] \;\ge\; d_{\min}^{(K_0)}(r) \;:=\; \frac{|K_0|^{h_{\max}(r)} - 1}{|K_0| - 1},
+    \qquad h_{\max}(r) \;:=\; \binom{r}{\lfloor r/2 \rfloor}
+  \]
+  (note that for $K_0 = \F_2$, $d_{\min}^{(\F_2)}(r) = 2^{\binom{r}{\lfloor r/2 \rfloor}} - 1$ is completely independent of $|K|$);
+  \item \emph{(Bounded Galois movement)} There exist generators $\sigma_1, \dots, \sigma_g \in \Gal(F/K)$ each moving at most $b$ points of $\cP$, i.e., $|\{i \in [N] : \sigma_j(P_i) \ne P_i\}| \le b$ for every $j \in [g]$.
+\end{enumerate}
+Then for every $K$-linear subspace $V \subseteq \cL_K(u P_\infty)$ (in particular $V = \cL_K(u P_\infty)$ or any explicit subcode $V \subseteq \cL_K(u P_\infty)$), the plain $F$-linear AG evaluation code $\cC_F(\cP, V) := \{(f(P_1), \dots, f(P_N)) : f \in V \otimes_K F\} \subseteq F^N$ (of dimension $\dim_K V$) satisfies
+\[
+  \tau_{\cC_F(\cP, V),\, K_0}(r) \;\le\; \frac{u}{N} + \frac{b \log_2 r}{2 N} \;\le\; \frac{u}{N} + \frac{b \log_2 r}{N},
+\]
+with \emph{zero} genus penalty in $\tau(r)$ (genus enters solely through the code rate $R = (\dim_K V)/N$).
 \end{theorem}
 
 \begin{proof}
-Because every transition matrix $T_i$ in the $K_0$-subspace filtration has entries in $K_0 = \F_2$, the projective space $\PP_{K_0}(Q_W)$ of nonzero $K_0$-linear combinations of at most $r$ basis functions has size at most $2^{\binom{r}{\lfloor r/2\rfloor}} - 1 = d_{\min}(r)$, \emph{completely independent of $|K|$}! Because each evaluation point $P \in \cP_j$ has degree $d_j \ge d_{\min}(r)$ over $K$ and $\sigma_j \in \Gal(F/K)$ acts transitively on its $K$-conjugates while fixing $\cP_{j'}$ ($j' \ne j$), every $K$-rational function $f \in \cL_K(G)$ vanishing at $P \in \cP_j$ vanishes at all $d_j$ geometric conjugates $P' \in \cC(\overline{K})$ above the place $\tilde P$ of $K(\cC)$. Summing the $K_0$-kernel dimensions along the Galois descent filtration $\sigma_1, \dots, \sigma_{s_{\mathrm{dir}}}$ (exactly as in~\cite{AGG26a} Theorem~4.2, with multiplicities weighted over geometric points $P' \in \cC(\overline{K})$ so no place is undercounted) yields $\sum_{i=1}^N \dim_{K_0}\Ker(\mathrm{ev}_{P_i}|_W) \le (\dim_{K_0} W)\bigl(u + \frac{N \log_2 r}{s_{\mathrm{dir}}} + \max_j |\cP_j|\bigr)$, dividing by $N \dim_{K_0} W$ proves the claim.
+Set $L := K(\cC)$ and $E := F(\cC)$. Because $\cC / K$ is geometrically irreducible, $E \cong F \otimes_K L$ is a field, and $E / L$ is a finite cyclic (hence abelian) Galois extension with $\Gal(E/L) \cong \Gal(F/K)$ acting on $F$-coefficients while fixing $L$ and the $K$-rational point $P_\infty$ pointwise. Because $N > u$, evaluation on $\cP$ is injective on $V \otimes_K F \subseteq \cL_F(u P_\infty)$, so we identify codewords with functions in $V \otimes_K F$ and set $H_i := \{f \in V \otimes_K F : f(P_i) = 0\}$.
+
+Fix any nonzero $K_0$-subspace $W \le_{K_0} V \otimes_K F$ with $e := \dim_{K_0} W \le r$, and set $t := \dim_L \spn_L(W)$ ($1 \le t \le e \le r$). By Lemma~\ref{lem:galois-and-transfer}(2) applied to $E_0 = K_0 \subseteq E_1 = L$, it suffices to prove
+\begin{equation}
+\label{eq:thm41-rank-goal}
+  \sum_{i=1}^N t_i \;\le\; t\Bigl(u + \frac{b \log_2 r}{2}\Bigr),
+  \qquad\text{where } t_i := \dim_L \spn_L(W \cap H_i).
+\end{equation}
+
+\pstep{Step~1 (Galois-Wronskian determinant $P$ and pole-envelope divisor $H_W$)} Choose a $K_0$-basis $(w_1, \dots, w_e)$ of $W$ and extract an $L$-basis $(u_1, \dots, u_t) \subseteq \{w_1, \dots, w_e\}$ of $\spn_L(W)$. Let $C \in L^{t \times e}$ be the unique rank-$t$ matrix satisfying $(w_1, \dots, w_e) = (u_1, \dots, u_t)\, C$. Applying Lemma~\ref{lem:galois-and-transfer}(1) to $u_1, \dots, u_t \in E$ yields a downward-closed set $\mathcal{B} \subset \Z_{\ge 0}^g$ of size $t$ such that
+\[
+  P \;:=\; \det\!\bigl(\sigma^\omega(u_a)\bigr)_{\omega \in \mathcal{B},\, a \in [t]} \;\in\; \cL_F(t u P_\infty) \setminus \{0\},
+\]
+because each $u_a \in \cL_F(u P_\infty)$ and every $\sigma^\omega$ fixes $P_\infty$. Let $\nu_P := -v_{P_\infty}(P) \in [0, t u]$. Define $\cQ_W \le_{K_0} L$ as the $K_0$-span of the $\binom{e}{t}$ maximal $t \times t$ minors $\det(C_{[t], S}) \in L$ ($S \subseteq [e], |S| = t$); then $\cQ_W \ne \{0\}$ and $\dim_{K_0} \cQ_W \le \binom{e}{t} \le \binom{r}{\lfloor r/2 \rfloor} = h_{\max}(r)$.
+
+For every $S \subseteq [e]$ of size $t$, since $\sigma^\omega$ fixes $C_{[t], S} \in L^{t \times t}$, we have $\det(\sigma^\omega(w_j))_{\omega \in \mathcal{B}, j \in S} = P \cdot \det(C_{[t], S}) \in \cL_F(t u P_\infty)$. By $K_0$-linearity, $q P \in \cL_F(t u P_\infty)$ for every $q \in \cQ_W$. Hence for every nonzero $q \in \cQ_W$:
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
+  \item At $P_\infty$: $v_{P_\infty}(q) = v_{P_\infty}(q P) - v_{P_\infty}(P) \ge -(t u - \nu_P)$.
+  \item At every closed place $Q \ne P_\infty$ of $K(\cC)$: because $q \in L = K(\cC)$, its valuation $v_{P'}(q) = v_Q(q)$ is identical at all $\deg_K(Q)$ geometric points $P' \in \cC(\overline{K})$ lying above $Q$ (the constant-field extension $\overline{K}/K$ is unramified). Since $v_{P'}(q P) = v_Q(q) + v_{P'}(P) \ge 0$ for every $P' \mid Q$, we obtain $v_Q(q) \ge -M_Q$, where $M_Q := \min_{P' \mid Q} v_{P'}(P) \ge 0$ (nonnegative as $P$ has no finite poles).
+\end{itemize}
+Setting the effective $K$-rational finite pole-envelope divisor $D_{\mathrm{pole}} := \sum_{Q \ne P_\infty} M_Q\, Q$ and $H_W := (t u - \nu_P) P_\infty + D_{\mathrm{pole}}$, we conclude that $\cQ_W \subseteq \cL_K(H_W)$ with $\deg_K(H_W) = t u - \nu_P + \deg_K(D_{\mathrm{pole}})$.
+
+\pstep{Step~2 (Geometric-point non-double-counting bound on $P$)} Because the principal divisor of $P$ on $\cC_{\overline{K}}$ has degree $0$,
+\[
+  \nu_P \;=\; -v_{P_\infty}(P) \;=\; \sum_{Q \ne P_\infty} \sum_{P' \mid Q} v_{P'}(P).
+\]
+Since $P_1, \dots, P_N$ lie above \emph{pairwise distinct} closed places $Q_1, \dots, Q_N \ne P_\infty$ and $v_{P'}(P) \ge M_Q$ for all $P' \mid Q$, we have $\sum_{P' \mid Q_i} v_{P'}(P) \ge v_{P_i}(P) + (\deg_K(Q_i) - 1) M_{Q_i} = M_{Q_i}\deg_K(Q_i) + (v_{P_i}(P) - M_{Q_i})$ for each $i \in [N]$, and $\sum_{P' \mid Q} v_{P'}(P) \ge M_Q \deg_K(Q)$ for every $Q \notin \{P_\infty, Q_1, \dots, Q_N\}$. Summing over all $Q \ne P_\infty$ yields
+\begin{equation}
+\label{eq:thm41-non-double}
+  \sum_{i=1}^N \bigl(v_{P_i}(P) - M_{Q_i}\bigr) \;\le\; \nu_P - \deg_K(D_{\mathrm{pole}}).
+\end{equation}
+
+\pstep{Step~3 (Cramer-Divisor cancellation and two-field decoupling)} Fix $i \in [N]$. Choose $h_1, \dots, h_{t_i} \in W \cap H_i$ linearly independent over $L$, and extend them using elements of $W$ to an $L$-basis $(h_1, \dots, h_t)$ of $\spn_L(W)$. Because $h_1, \dots, h_t \in W$ and $(w_1, \dots, w_e)$ is a $K_0$-basis of $W$, there exists a matrix $T_i \in K_0^{e \times t}$ (with entries strictly in $K_0$, \emph{not} $K$) such that $(h_1, \dots, h_t) = (w_1, \dots, w_e) T_i = (u_1, \dots, u_t) C T_i$. By Cauchy-Binet,
+\[
+  q_i \;:=\; \det(C T_i) \;=\; \sum_{\substack{S \subseteq [e] \\ |S| = t}} \det(C_{[t], S})\,\det\bigl((T_i)_{S, [t]}\bigr) \;\in\; \cQ_W \setminus \{0\},
+\]
+since $\det((T_i)_{S,[t]}) \in K_0$ and $h_1, \dots, h_t$ are $L$-independent; furthermore $\det(\sigma^\omega(h_a))_{\omega \in \mathcal{B}, a \in [t]} = q_i P$. For every $\omega \in \mathcal{B}$ fixing $P_i$, each entry in the first $t_i$ columns satisfies $(\sigma^\omega(h_a))(P_i) = \sigma^\omega(h_a(P_i)) = 0$ (hence $v_{P_i}(\sigma^\omega(h_a)) \ge 1$), while every entry in all rows has $v_{P_i} \ge 0$. In every permutation term of the determinant, the first $t_i$ columns can use at most $b_i$ moving rows, leaving at least $(t_i - b_i)_+$ factors with $v_{P_i} \ge 1$. Therefore
+\[
+  t_i - b_i \;\le\; v_{P_i}(q_i P) \;=\; v_{Q_i}(q_i) + v_{P_i}(P) \;=\; \bigl(v_{Q_i}(q_i) + M_{Q_i}\bigr) + \bigl(v_{P_i}(P) - M_{Q_i}\bigr).
+\]
+Now note that for every nonzero $q \in \cQ_W \subseteq \cL_K(H_W)$, the effective divisor $\divi_K(q) + H_W$ has coefficient $\mathrm{ord}_{Q_i}^{H_W}(q) := v_{Q_i}(q) + M_{Q_i} \ge 0$ at $Q_i$, which depends only on the $K_0$-line $[q] \in \PP_{K_0}(\cQ_W)$. Because $|\PP_{K_0}(\cQ_W)| \le \frac{|K_0|^{h_{\max}(r)} - 1}{|K_0| - 1} = d_{\min}^{(K_0)}(r)$ and $\deg_K(Q_i) \ge d_{\min}^{(K_0)}(r)$ on the pairwise distinct places $Q_1, \dots, Q_N$,
+\begin{align*}
+  \sum_{i=1}^N \bigl(v_{Q_i}(q_i) + M_{Q_i}\bigr)
+  &\;\le\; \sum_{[q] \in \PP_{K_0}(\cQ_W)} \sum_{i=1}^N \mathrm{ord}_{Q_i}^{H_W}(q)
+  \;\le\; \sum_{[q] \in \PP_{K_0}(\cQ_W)} \frac{1}{d_{\min}^{(K_0)}(r)} \sum_{i=1}^N \deg_K(Q_i)\,\mathrm{ord}_{Q_i}^{H_W}(q) \\
+  &\;\le\; \frac{|\PP_{K_0}(\cQ_W)|}{d_{\min}^{(K_0)}(r)}\,\deg_K(H_W)
+  \;\le\; \deg_K(H_W) \;=\; t u - \nu_P + \deg_K(D_{\mathrm{pole}}).
+\end{align*}
+Adding this inequality to~\eqref{eq:thm41-non-double} cancels $\nu_P$ and $\deg_K(D_{\mathrm{pole}})$ identically, and applying Lemma~\ref{lem:galois-and-transfer}(1) gives
+\[
+  \sum_{i=1}^N t_i \;\le\; \sum_{i=1}^N b_i + \bigl(t u - \nu_P + \deg_K(D_{\mathrm{pole}})\bigr) + \bigl(\nu_P - \deg_K(D_{\mathrm{pole}})\bigr) \;\le\; t u + \frac{1}{2}\, b\, t \log_2 t \;\le\; t\Bigl(u + \frac{b \log_2 r}{2}\Bigr),
+\]
+establishing~\eqref{eq:thm41-rank-goal} and completing the proof.
 \end{proof}
 
-\idea{To instantiate Theorem~\ref{thm:two-field} deterministically over a fixed constant alphabet $F$, we build the second Garcia-Stichtenoth tower $T_n$ over $K = \F_{q^2}$ and adjoin a single Kummer root $y^L = x_1$, where $L = \prod_{j=1}^{s_{\mathrm{dir}}} d_j$ is a product of distinct odd primes. Because every Artin-Schreier step of $T_n$ is a characteristic-$2$ elementary abelian $2$-group, every zero or pole valuation of $x_1$ is a power of $2$ and hence automatically coprime to odd $L$; the Kummer cover is therefore tamely totally ramified only over $x_1 \in \{0, \infty\}$, keeping $g(F_n)/N_n \le \varepsilon/8$, while splitting the unramified rational locus $\Omega$ cleanly into exact degree-$d_j$ blocks moved independently by $\sigma_j = \Frob_{q^2}^{L/d_j}$.}
+\idea{To instantiate Theorem~\ref{thm:two-field} deterministically over a fixed constant alphabet $F$, we build the second Garcia-Stichtenoth tower $T_n$~\cite{GS96} over $K = \F_{q^2}$ and adjoin a single Kummer root $y^L = x_1$, where $L = \prod_{j=1}^{s_{\mathrm{dir}}} d_j$ is a product of distinct odd primes dividing $q - 1$ (specifically $L \mid (q - 1)$, \emph{not} merely $L \mid (q^2 - 1)$!). Because $T_{i+1}/T_i$ is an elementary abelian $2$-group, every zero or pole valuation of $x_1$ is a power of $2$ coprime to odd $L$, certifying geometric irreducibility, a unique $K$-rational pole $\tilde P_\infty^{(n)}$, and bounded genus $g(F_n)/N_n \le \varepsilon/8$. Because $L$ is odd and $L \mid (q - 1)$, we have $\gcd(L, q + 1) = 1$, so the excluded pole subgroup $\F_q^* = (K^*)^{q+1}$ intersects every $L$-th power coset of $K^*$ evenly, producing exact zero-remainder splitting $|S_m \cap \Omega| = \frac{\varphi(m)}{L}(q^2 - q)$ for every $m \mid L$.}
 
-\begin{theorem}[Explicit Deterministic $O(N^3)$ Constant-Alphabet Plain $F$-Linear Kummer-over-GS Capacity AG Codes]
+\begin{theorem}[Explicit Deterministic $O_{r,\varepsilon}(N_n^3)$-Time Constant-Alphabet Kummer-over-GS2 Capacity AG Codes]
 \label{thm:kummer-gs}
-Fix any $R \in (0, 1)$, $\varepsilon \in (0, 1 - R)$, and subspace-design order $r \ge 2$. Set $s_{\mathrm{dir}} := \lceil \frac{4\log_2 r}{\varepsilon} \rceil$ and $d_{\min} := 2^{\binom{r}{\lfloor r/2 \rfloor}} - 1$. Let $d_1 < d_2 < \dots < d_{s_{\mathrm{dir}}}$ be the first $s_{\mathrm{dir}}$ \textbf{distinct odd primes} exceeding $d_{\min}$, set $L := \prod_{j=1}^{s_{\mathrm{dir}}} d_j$ (so $L$ is odd and $\varphi(d_j)/d_j = (d_j - 1)/d_j \ge 2/3$ unconditionally for every $j$), choose $q = 2^a$ with $q \ge \lceil 16 L / \varepsilon \rceil$ and $K := \F_{q^2}$ such that $L \mid (q^2 - 1)$ (guaranteed by taking $a = \varphi(L)$ or its minimal multiple so $2^{2a} \equiv 1 \pmod L$), and set $F := \F_{q^{2L}}$.
+Fix any rate $R \in (0, 1)$, gap $\varepsilon \in (0, 1 - R)$, and subspace-design order $r \ge 2$. Set $s_{\mathrm{dir}} := \lceil \frac{4\log_2 r}{\varepsilon} \rceil$ and $d_{\min} := 2^{\binom{r}{\lfloor r/2 \rfloor}} - 1$. Let $d_1 < d_2 < \dots < d_{s_{\mathrm{dir}}}$ be the first $s_{\mathrm{dir}}$ \textbf{distinct odd primes} exceeding $d_{\min}$, and set $L := \prod_{j=1}^{s_{\mathrm{dir}}} d_j$ (so $L$ is odd and $\varphi(d_j)/d_j = (d_j - 1)/d_j \ge 2/3$ for every $j$). Let $m_0$ be the smallest positive multiple of $\ord_L(2)$ such that
+\[
+  q \;:=\; 2^{m_0} \;\ge\; \frac{16 L}{\varepsilon\, s_{\mathrm{dir}}} + 2 \qquad (\text{ensuring } L \mid (q - 1)\text{ and } \gcd(L, q + 1) = 1),
+\]
+and fix the constant fields $K_0 := \F_2 \subset K := \F_{q^2} \subset F := \F_{q^{2L}}$ (completely independent of $n$).
 
-Let $T_1 \subset T_2 \subset \dots$ be the second Garcia-Stichtenoth tower~\cite{GS95} over $K = \F_{q^2}$ defined recursively by $x_{i+1}^q + x_{i+1} = x_i^q / (x_i^{q-1} + 1)$, and define the Kummer extension tower
+Let $T_1 \subset T_2 \subset \dots$ be the second Garcia-Stichtenoth tower~\cite{GS96} over $K = \F_{q^2}$ defined recursively by $T_1 = K(x_1)$ and $x_{i+1}^q + x_{i+1} = x_i^q / (x_i^{q-1} + 1)$ ($i \ge 1$), and define the Kummer extension tower
 \[
   F_n \;:=\; T_n(y), \qquad y^L \;=\; x_1 \qquad (n \ge 1).
 \]
-Then for every $n \ge 2$:
+Then for every integer $n \ge 2$:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
-  \item \emph{Exact genus and zero-remainder Kummer splitting:} Because $\Gal(T_{i+1}/T_i) \cong (\F_q, +)$ is an abelian $2$-group, every place $P$ of $T_n$ lying over $x_1 = 0$ or $x_1 = \infty$ has valuation $v_P(x_1) = \pm 2^k$ coprime to the odd integer $L$. Hence $y^L = x_1$ is tamely totally ramified at all $z_n$ zeros and poles of $x_1$ in $T_n$ and unramified everywhere else, giving exact genus
+  \item \emph{Geometric irreducibility, unique $K$-rational pole, and exact degree-weighted genus:} $F_n / K$ is geometrically irreducible, the unique $K$-rational pole $P_\infty^{(n)}$ of $x_1$ in $T_n$ is totally ramified in $F_n / T_n$ with a unique $K$-rational place $\tilde P_\infty^{(n)} \in F_n(K)$ above it, and $y^L = x_1$ is tamely totally ramified at every geometric point above $x_1 \in \{0, \infty\}$ and unramified elsewhere. Letting $Z_n := \sum_{P \mid (x_1 = 0)} \deg_K(P) \le q^{n-1}$ be the number of geometric zeros of $x_1$ in $T_n(\overline{K})$, the exact genus satisfies
   \[
-    g(F_n) \;=\; L\, g(T_n) + \frac{L - 1}{2}(z_n - 2) \;\le\; L\Bigl(q + \frac{1}{2}\Bigr) q^{n-1}.
+    g(F_n) \;=\; L\, g(T_n) + \frac{L - 1}{2}(Z_n - 1) \;\le\; L\Bigl(q + \frac{1}{2}\Bigr) q^{n-1}.
   \]
-  Inside the unramified rational locus $\Omega := \{P \in T_n(K) : x_1(P) \in K^*,\; x_1(P)^{q-1} \ne -1\}$, for every $j \in [s_{\mathrm{dir}}]$ the number of places of $F_n$ of exact $K$-degree $d_j$ satisfies
+  \item \emph{Exact zero-remainder Kummer splitting:} Inside the unramified completely split locus $\Omega := \{\alpha \in K^* : \alpha^{q-1} \ne 1\} = K^* \setminus \F_q^*$ (size $q^2 - q$), for every divisor $m \mid L$ the set $S_m := \{\alpha \in K^* : \ord_{K^*/(K^*)^L}(\alpha(K^*)^L) = m\}$ satisfies the exact zero-remainder count $|S_m \cap \Omega| = \frac{\varphi(m)}{L}(q^2 - q)$. Consequently, for every $j \in [s_{\mathrm{dir}}]$, the number of closed places of $F_n$ above $\Omega$ of exact $K$-degree $d_j$ is
   \[
-    B_{d_j}(F_n) \;\ge\; \frac{\varphi(d_j)}{d_j}(q - 1) q^n \;\ge\; \frac{2}{3}(q - 1) q^n,
+    B_{d_j}(F_n) \;=\; \frac{\varphi(d_j)}{d_j}(q - 1) q^n \;\ge\; \frac{2}{3}(q - 1) q^n \;\ge\; M_n \;:=\; \left\lfloor \frac{2}{3}(q - 1) q^n \right\rfloor.
   \]
-  with exact zero-remainder splitting $|S_m \cap \Omega| = \frac{\varphi(m)}{L}(q^2 - q)$ over $x_1 \in K^*$.
-  \item \emph{Explicit $O_{r,\varepsilon}(N_n^3)$-time constant-alphabet capacity AG code:} Taking $N_n / s_{\mathrm{dir}}$ points from each block $B_{d_j}(F_n)$ (giving $N_n = \Theta_{r,\varepsilon}(q^n) \to \infty$ over the \emph{fixed} constant alphabet $F = \F_{q^{2L}}$ independent of $N_n$), the pure one-point Shum subcode $V_n(u) \subseteq \cL_K(u \tilde P_\infty^{(n)})$ (as well as the full Riemann-Roch space $\cL_K(u \tilde P_\infty^{(n)})$ via Hess's algorithm~\cite{Hes02} using Shum's explicit integral basis~\cite{Shu01}, Berlekamp factorization, and the explicit uniformizer $1/x_n$) is deterministically constructible in $O_{r,\varepsilon}(N_n^3)$ operations and achieves $(r, R + \frac{3}{8}\varepsilon)$-$\F_2$-subspace-design capacity with $g(F_n)/N_n \le \varepsilon/8$.
+  \item \emph{Explicit deterministic $O_{r,\varepsilon}(N_n^3)$-time constant-alphabet capacity AG subspace-design code:} Set $N_n := s_{\mathrm{dir}} M_n = \Theta_{r,\varepsilon}(q^n) \to \infty$, select one $F$-rational point above each of $M_n$ distinct closed places from $B_{d_j}(F_n)$ to form $\cP_j$ ($j \in [s_{\mathrm{dir}}]$) and $\cP_n := \bigsqcup_{j=1}^{s_{\mathrm{dir}}} \cP_j$, and set $u_n := \lfloor (R + \frac{\varepsilon}{8}) N_n \rfloor$. Then the pure one-point Shum subcode
+  \[
+    V_n(u_n) \;:=\; \bigoplus_{b=0}^{L-1} y^b\,\cL_K\!\left(\left\lfloor \frac{u_n - b q^{n-1}}{L} \right\rfloor P_\infty^{(n)}\right) \;\subseteq\; \cL_K\!\bigl(u_n \tilde P_\infty^{(n)}\bigr)
+  \]
+  satisfies $\dim_K V_n(u_n) \ge R N_n$ and $g(F_n) / N_n \le \varepsilon/8$. Evaluating $V_n(u_n) \otimes_K F$ on $\cP_n$ (or the full space $\cL_F(u_n \tilde P_\infty^{(n)})$ via Hess~\cite{Hes02}) yields an explicit, deterministically $O_{r,\varepsilon}(N_n^3)$-time constructible plain $F$-linear AG code of block length $N_n$, rate $\ge R$, over the fixed constant alphabet $F = \F_{q^{2L}}$ achieving
+  \[
+    \tau_{\cC_F(\cP_n, V_n(u_n)),\,\F_2}(r) \;\le\; R + \frac{3}{8}\varepsilon.
+  \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\pstep{Step~1 (Tame Kummer ramification and exact genus)} Because $L$ is a product of distinct odd primes, $\gcd(L, 2) = 1$, and every place $P$ of $T_n$ above $x_1 = 0$ or $x_1 = \infty$ has ramification index a power of $2$ (as $\Gal(T_{i+1}/T_i) \cong (\F_q, +)$ is an elementary abelian $2$-group), forcing $\gcd(v_P(x_1), L) = 1$. By Kummer theory and Riemann-Hurwitz, $F_n / T_n$ is cyclic of degree $L$, totally tamely ramified at the $z_n$ places above $x_1 \in \{0, \infty\}$ and unramified elsewhere, yielding $2g(F_n) - 2 = L(2g(T_n) - 2) + z_n(L - 1)$, i.e., $g(F_n) = L g(T_n) + \frac{L - 1}{2}(z_n - 2)$.
+\pstep{Step~1 (Geometric irreducibility, unique $K$-rational pole, and exact genus)} By~\cite{GS96}, $T_n / K$ has a unique pole $P_\infty^{(n)}$ above $x_1 = \infty$, which is $K$-rational and totally ramified over $T_1 = K(x_1)$ with $v_{P_\infty^{(n)}}(x_1) = -q^{n-1}$. Because $q = 2^{m_0}$ and $L$ is odd, $\gcd(v_{P_\infty^{(n)}}(x_1), L) = 1$. Hence no nontrivial divisor $d \mid L$ ($d > 1$) can divide $v_{P_\infty^{(n)}}(x_1)$, so $x_1$ is not a $d$-th power in $\overline{K}(T_n)$ for any $d \mid L, d > 1$; by Kummer theory, $y^L - x_1$ is irreducible over $\overline{K}(T_n)$, proving $F_n / K$ is geometrically irreducible with a unique totally ramified $K$-rational pole $\tilde P_\infty^{(n)} \in F_n(K)$ above $P_\infty^{(n)}$ satisfying $v_{\tilde P_\infty^{(n)}}(y) = -q^{n-1}$.
 
-\pstep{Step~2 (Zero-remainder degree-$d_j$ splitting and necessity of odd primes)} Since $L \mid (q^2 - 1)$ and $q^2 - 1 = (q - 1)(q + 1)$, for each distinct odd prime $d_j \mid L$, the subgroup of elements $\alpha \in K^*$ for which $y^L - \alpha$ splits into factors of exact degree $d_j$ over $K$ has size $\frac{\varphi(d_j)}{L}(q^2 - 1)$ minus at most $q - 1$ poles where $\alpha^{q-1} = -1$ (none of which can hit order-$d_j$ cosets when $d_j \nmid (q - 1)$, which is enforced automatically by choosing $d_j \mid (q + 1)$, or via $\varphi(d_j)/d_j \ge 2/3$ on the $(q^2 - q)$ non-pole values). Each such $\alpha$ lifts to $q^{n-1}$ rational places of $T_n$, giving $B_{d_j}(F_n) \ge \frac{\varphi(d_j)}{d_j}(q - 1)q^n \ge \frac{2}{3}(q - 1)q^n$. (Note the necessity of choosing distinct odd primes $d_j$: a composite $d_1 = 15$ already violates $\varphi(d_1)/d_1 \ge 2/3$ since $\varphi(15)/15 = 8/15 < 2/3$.)
+Every step $T_{i+1}/T_i$ is an Artin-Schreier extension of degree $q = 2^{m_0}$, so every place $P$ of $T_n$ above $x_1 = 0$ has ramification index $e(P \mid (x_1 = 0)) = v_P(x_1)$ dividing $q^{n-1}$, hence coprime to odd $L$. Thus $F_n / T_n$ is tamely totally ramified of index $L$ at all $Z_n$ geometric points of $T_n(\overline{K})$ above $x_1 = 0$ and at $P_\infty^{(n)}$, and unramified everywhere else. Since $Z_n = \sum_{P \mid (x_1 = 0)} \deg_K(P) \le \sum_{P \mid (x_1 = 0)} e_P \deg_K(P) = [T_n : T_1] = q^{n-1}$ and $g(T_n) \le (q^{n/2} - 1)^2 < q^n$~\cite{GS96}, Riemann-Hurwitz over $\overline{K}$ gives
+\[
+  2g(F_n) - 2 \;=\; L\bigl(2g(T_n) - 2\bigr) + (Z_n + 1)(L - 1)
+  \;\implies\;
+  g(F_n) \;=\; L g(T_n) + \frac{L - 1}{2}(Z_n - 1) \;\le\; L\Bigl(q + \frac{1}{2}\Bigr) q^{n-1}.
+\]
 
-\pstep{Step~3 (Independent Galois moves and $O_{r,\varepsilon}(N_n^3)$ explicitness)} Finally, $\sigma_j := \Frob_{q^2}^{L/d_j} \in \Gal(F/K)$ moves every point of $B_{d_j}(F_n)$ and fixes every point of $B_{d_{j'}}(F_n)$ for $j' \ne j$. Invoking Theorem~\ref{thm:two-field} yields an explicit deterministic $O_{r,\varepsilon}(N_n^3)$-time plain $F$-linear AG code with $\tau_{\F_2}(r) \le R + \frac{3}{8}\varepsilon$.
+\pstep{Step~2 (Zero-remainder Kummer splitting via $L \mid (q - 1)$)} Because $L \mid (q - 1) \mid (q^2 - 1)$, $K^* = \F_{q^2}^*$ contains all $L$-th roots of unity, so for any $\alpha \in K^*$, $y^L - \alpha$ splits over $K$ into $L / m$ distinct monic irreducibles of exact degree $m$ iff $\alpha \in S_m$, where $|S_m| = \varphi(m)\frac{q^2 - 1}{L}$. In the cyclic group $K^*$, the excluded pole subgroup $H := \F_q^* = \{\alpha \in K^* : \alpha^{q-1} = 1\}$ equals $(K^*)^{q+1}$. Because $L$ is odd and $L \mid (q - 1)$, we have $\gcd(L, q + 1) = \gcd(L, 2) = 1$, so raising to the $(q + 1)$-st power induces a bijection on $K^* / (K^*)^L \cong \Z/L\Z$. Therefore $H$ meets every coset of $(K^*)^L$ in the exact same number $(q - 1)/L$ of elements, giving $|S_m \cap H| = \varphi(m)\frac{q - 1}{L}$ and
+\[
+  |S_m \cap \Omega| \;=\; |S_m| - |S_m \cap H| \;=\; \frac{\varphi(m)}{L}(q^2 - q) \qquad \forall\, m \mid L.
+\]
+(Note why both $L \mid (q - 1)$ and distinct odd primes $d_j$ are essential: weakening to $L \mid (q^2 - 1)$ fails completely, e.g., at $q = 4, L = 15$ every $\alpha \in S_3$ satisfies $\alpha^3 = 1$, giving $|S_3 \cap \Omega| = 0$; likewise a composite odd $d = 15$ gives $\varphi(15)/15 = 8/15 < 2/3$.) By~\cite{GS96}, every $\alpha \in \Omega$ splits completely into $q^{n-1}$ $K$-rational places of $T_n$; each rational place above $S_{d_j} \cap \Omega$ splits in $F_n / T_n$ into $L / d_j$ closed places of exact $K$-degree $d_j$, yielding
+\[
+  B_{d_j}(F_n) \;=\; \frac{L}{d_j} \cdot q^{n-1} \cdot \frac{\varphi(d_j)}{L}(q^2 - q) \;=\; \frac{\varphi(d_j)}{d_j}(q - 1) q^n \;\ge\; \frac{2}{3}(q - 1) q^n \;\ge\; M_n.
+\]
+
+\pstep{Step~3 (Shum subcode dimension, Galois movement, and $O_{r,\varepsilon}(N_n^3)$ explicitness)} Because $q \ge \frac{16 L}{\varepsilon s_{\mathrm{dir}}} + 2 \ge 18$ and $n \ge 2$, we have $M_n \ge \frac{2}{3}(q - 2) q^n$, $N_n = s_{\mathrm{dir}} M_n \ge \frac{2}{3} s_{\mathrm{dir}}(q - 2) q^n$, and
+\[
+  \frac{L(q + \frac{1}{2}) q^{n-1}}{N_n} \;\le\; \frac{3 L(q + \frac{1}{2})}{2 s_{\mathrm{dir}}\, q(q - 2)} \;\le\; \frac{2 L}{s_{\mathrm{dir}}(q - 2)} \;\le\; \frac{\varepsilon}{8},
+\]
+so $g(F_n)/N_n \le \varepsilon/8$ and $\frac{\varepsilon}{8} N_n \ge \frac{4}{3} L q^n \ge L q^{n-1}$ (ensuring $u_n - b q^{n-1} \ge 0$ for all $0 \le b < L$).
+
+Inside $V_n(u_n) = \bigoplus_{b=0}^{L-1} y^b \cL_K(\lfloor \frac{u_n - b q^{n-1}}{L} \rfloor P_\infty^{(n)})$, every summand lies in $\cL_K(u_n \tilde P_\infty^{(n)})$ (as $v_{\tilde P_\infty^{(n)}}(y^b f_b) = -b q^{n-1} + L v_{P_\infty^{(n)}}(f_b) \ge -u_n$ and all finite valuations are nonnegative), and the sum is direct because $1, y, \dots, y^{L-1}$ are $T_n$-linearly independent. Applying Riemann-Roch on $T_n$ to each summand and noting that $\gcd(q^{n-1}, L) = 1$ forces $u_n - b q^{n-1} \bmod L$ to run over all residues $\{0, 1, \dots, L - 1\}$, we compute
+\begin{align*}
+  \dim_K V_n(u_n)
+  &\;\ge\; \sum_{b=0}^{L-1}\left(\left\lfloor \frac{u_n - b q^{n-1}}{L} \right\rfloor + 1 - g(T_n)\right)
+  \;=\; u_n + L - L g(T_n) - \frac{L - 1}{2}(q^{n-1} + 1) \\
+  &\;=\; u_n + 1 - \left(L g(T_n) + \frac{L - 1}{2}(q^{n-1} - 1)\right) \\
+  &\;\ge\; u_n + 1 - L\Bigl(q + \frac{1}{2}\Bigr) q^{n-1}
+  \;\ge\; u_n + 1 - \frac{\varepsilon}{8} N_n \;>\; R N_n.
+\end{align*}
+Because $d_1, \dots, d_{s_{\mathrm{dir}}}$ are distinct primes dividing $L$, the automorphisms $\sigma_j := \Frob_{q^2}^{L/d_j} \in \Gal(F/K)$ ($j \in [s_{\mathrm{dir}}]$) generate $\Gal(F/K)$ and satisfy $\sigma_j(P) \ne P$ for all $P \in \cP_j$ while $\sigma_j(P) = P$ for all $P \in \cP_{j'}$ ($j' \ne j$), so each $\sigma_j$ moves exactly $b = M_n = N_n / s_{\mathrm{dir}}$ points of $\cP_n$. Applying Theorem~\ref{thm:two-field} (with $K_0 = \F_2$) yields
+\[
+  \tau_{\cC_F(\cP_n, V_n(u_n)),\,\F_2}(r) \;\le\; \frac{u_n}{N_n} + \frac{\log_2 r}{s_{\mathrm{dir}}} \;\le\; \Bigl(R + \frac{\varepsilon}{8}\Bigr) + \frac{\varepsilon}{4} \;=\; R + \frac{3}{8}\varepsilon.
+\]
+Finally, since $K$ and $F$ are fixed constant fields independent of $n$, Shum et al.~\cite{Shu01} deterministically compute explicit bases of all $\cL_K(m P_\infty^{(n)})$ ($m \le u_n / L$) in $O_{r,\varepsilon}(N_n^3)$ operations over $K$; recursively solving $x_{i+1}^q + x_{i+1} = x_i^q/(x_i^{q-1} + 1)$ above $\Omega$ and factoring $y^L - \alpha$ over $K$ constructs $\cP_n$ in $O_{r,\varepsilon}(N_n)$ time; and evaluating the basis of $V_n(u_n)$ on $\cP_n$ (and trimming to exact dimension $\lceil R N_n \rceil$) takes $O_{r,\varepsilon}(N_n^3)$ deterministic time.
 \end{proof}
 
-\begin{corollary}[Triply-Exponential List Decoding, $447.5\times$ to $10{,}014.4\times$ Curve-MCA Cascade, and Negative Settlement of $3$-Exp]
+\begin{corollary}[Triply-Exponential Combinatorial List Decoding, $447.5\times$ to $10{,}014.4\times$ Curve-MCA Cascade, and Negative Settlement of $3$-Exp]
 \label{cor:cascade}
-Applying Theorem~\ref{thm:kummer-gs} gives:
+Applying Theorem~\ref{thm:kummer-gs} along the geometric length sequence $N_n = s_{\mathrm{dir}} \lfloor \frac{2}{3}(q - 1) q^n \rfloor \to \infty$ gives:
 \begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-  \item \emph{Capacity list decoding:} Choosing $r = \lceil 4/\varepsilon\rceil$ gives the first explicit deterministic $O(N^3)$-time constant-alphabet plain $F$-linear AG codes achieving GSB $O(1/\varepsilon)$ list decoding at capacity $1 - R - \varepsilon$ over $|F| = \exp^{(3)}(O(1/\varepsilon))$ (independent of $N$).
+  \item \emph{Combinatorial GSB capacity list decoding:} Choosing $r = \lceil 4/\varepsilon\rceil$ gives explicit deterministic $O_\varepsilon(N_n^3)$-time plain $F$-linear AG codes over a constant alphabet $|F| = \exp^{(3)}(O(1/\varepsilon))$ (independent of $N_n$) achieving combinatorial Generalized Singleton Bound average-radius list decodability for every list size $1 \le L < \lceil 4/\varepsilon \rceil$ up to capacity $1 - R - \varepsilon$ (by~\cite{AGG26a} Corollary~2.5).
   \item \emph{Zero-loss degree-$\ell$ $F$-curve MCA cascade:} Because Theorem~\ref{thm:kummer-gs} gives $\tau_{\F_2}(r) \le R + \frac{3}{8}\varepsilon$, the true effective gap entering Theorem~\ref{thm:multilinear} is $\varepsilon_{\mathrm{eff}} = \frac{5}{8}\varepsilon$ (with inner ceiling in $b_0$). Plugging Theorem~\ref{thm:multilinear} into $s_{\mathrm{dir}} = \lceil \frac{4\log_2 r}{\varepsilon} \rceil$ slashes the required number of prime-degree directions $s_{\mathrm{dir}}$ by $447.5\times$ to $10{,}014.4\times$ (Table~\ref{tab:cascade}), collapsing the inner exponent from $\Theta(\varepsilon^{-3})$ to $O(\ell/\varepsilon)$ while simultaneously enabling arbitrary degree-$\ell$ curves.
   \item \emph{Negative settlement of $3$-exp via black-box subspace designs:} By Theorem~\ref{thm:isoperimetric}, no black-box $K_0$-subspace-design reduction can reduce the four-exponential constant alphabet of curve MCA down to triple-exponential, because $r = 2^{\Omega(1/\varepsilon)}$ is unconditionally unavoidable for black-box subfield-closing MCA.
 \end{enumerate}
 \end{corollary}
 
+\begin{remark}[Comparison with Xing, Yuan, and Zhu~\cite{XYZ26} (arXiv:2612.40389)]
+\label{rem:xing-yuan-zhu}
+In closely related December~2026 work, Xing, Yuan, and Zhu~\cite{XYZ26} construct explicit one-point algebraic geometry codes over constant field size $p^{O_\varepsilon(1)}$ (for any prime $p$, any $0 < \varepsilon < 1$, \emph{every} sufficiently large integer block length $n$, and every $1 \le k < (1 - \varepsilon) n$) achieving list decoding from $1 - k/n - \varepsilon$ errors with list size $\lfloor 2(1 - k/n)/\varepsilon \rfloor$, where \emph{both} code construction and the list-decoding algorithm run in deterministic $\poly(n)$ time (using Garcia-Stichtenoth towers combined with Kummer extensions). Relative to~\cite{XYZ26}, the strengths of the two constructions are genuinely complementary:
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
+  \item \emph{Strengths of~\cite{XYZ26}:} Works for every sufficiently large integer $n$ (not merely a geometric sequence $N_n$), handles arbitrary primes $p$ with much smaller constant alphabet $p^{O_\varepsilon(1)}$, and supplies a deterministic $\poly(n)$-time \emph{algorithmic} list decoder.
+  \item \emph{Strengths of Theorems~\ref{thm:two-field} and~\ref{thm:kummer-gs} and Corollary~\ref{cor:cascade}:} Establishes full $(r, R + \frac{3}{8}\varepsilon)$-$\F_2$-\emph{subspace-design} capacity for explicit constant-alphabet plain $F$-linear AG codes via two-field decoupling $K_0 \subset K \subset F$ and exact Cramer-Divisor cancellation, which directly implies both combinatorial GSB average-radius list decodability and \emph{zero-loss degree-$\ell$ $F$-curve MCA} (via Theorem~\ref{thm:multilinear} with the $447.5\times$ to $10{,}014.4\times$ cascade of Table~\ref{tab:cascade}), as well as tensor subspace-design closure (Theorem~\ref{thm:tensor-closure}), complemented by the universal cyclic-Galois floor $[F:K] \ge d_{\min}^{N/b}$ and geometric sharpness witnesses.
+\end{itemize}
+\end{remark}
+
 \begin{table}[htbp]
 \centering
-\caption{Exact cascade of Theorem~\ref{thm:multilinear} ($\varepsilon_{\mathrm{eff}} = \frac{5}{8}\varepsilon$) into the explicit constant-alphabet Kummer-GS AG tower of Theorem~\ref{thm:kummer-gs} ($\ell = 1$), verified in \code{verify\_pure\_math\_flagship.py}.}
+\caption{Exact cascade of Theorem~\ref{thm:multilinear} ($\varepsilon_{\mathrm{eff}} = \frac{5}{8}\varepsilon$) into the explicit constant-alphabet Kummer-GS2 AG tower of Theorem~\ref{thm:kummer-gs} ($\ell = 1$), verified in \code{verify\_pure\_math\_flagship.py}.}
 \label{tab:cascade}
 \small
 \setlength{\tabcolsep}{7.5pt}
@@ -885,7 +1059,7 @@ $0.05$ & $104{,}960{,}426$ & $131.01$ & $\mathbf{10{,}481}$ & $\mathbf{10{,}014.
 \label{sec:monument4}
 % =============================================================================
 
-\intuition{Reed-Solomon codes can never have length $N$ exceeding their field size $q$. Can we push the hidden-derivative engine~\cite{BCPZZ26,Jer26,HKS26} onto algebraic curves over a \emph{prime field} $\F_p$ so that $N > p$, breaking the $q \ge N$ barrier all the way down to $q = p = (R + o(1))N$ deterministically in $\poly(N)$ time? Two obstructions stand in the way: first, wild ramification on curves causes Hasse-Schmidt derivatives of order $j \ge p$ to jump past the classical $2g - 1$ pole-order increment; second, Serre's existential prime-field Golod-Shafarevich towers~\cite{Ser83} were never made deterministic in $\poly(N)$ time because singular plane models break Tuitman's Frobenius-lift assumptions and naive $p$-adic torsion lifts lose unit pivots. Replacing singular plane models with smooth finite flat integral-basis algebras via a one-line Hochschild-separability Frobenius lift and a zero-cheat $p$-adic Khuri-Makdisi torsion projection solves both problems unconditionally.}
+\intuition{Reed-Solomon codes can never have length $N$ exceeding their field size $q$. Can we push the hidden-derivative engine~\cite{BCPZZ26,Jer26,HKS26} onto algebraic curves over a \emph{prime field} $\F_p$ (going past the Johnson-radius AG proximity gaps of~\cite{LXYZ26}) so that $N > p$, breaking the $q \ge N$ barrier all the way down to $q = p = (R + o(1))N$ deterministically in $\poly(N)$ time? Two obstructions stand in the way: first, wild ramification on curves causes Hasse-Schmidt derivatives of order $j \ge p$ to jump past the classical $2g - 1$ pole-order increment; second, Serre's existential prime-field Golod-Shafarevich towers~\cite{Ser83} were never made deterministic in $\poly(N)$ time because singular plane models break Tuitman's Frobenius-lift assumptions and naive $p$-adic torsion lifts lose unit pivots. Replacing singular plane models with smooth finite flat integral-basis algebras via a one-line Hochschild-separability Frobenius lift and a zero-cheat $p$-adic Khuri-Makdisi torsion projection solves both problems unconditionally.}
 
 \subsection{The Curve Hasse-Schmidt Pole-Divisor Theorem and Wild Sharpness}
 
@@ -1016,7 +1190,7 @@ Let $\cC_{\mathrm{AEL}} = \AEL(\cC_{\mathrm{out}}, \cC_{\mathrm{in}}, G)$ be an 
 \label{thm:2d-and-bernstein}
 \leavevmode
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
-  \item \emph{2D Left-Right Cayley capacity ceiling:} Every $4$-partite Dinur-Evra-Livne-Lubotzky-Mozes~\cite{DEL+22} or Lin-Z\'emor~\cite{LZ22} code on a group $G$ with local component rates $(R_A, R_B)$ satisfies $R \ge 3 R_A R_B - R_A - R_B$ and relative distance
+  \item \emph{2D Left-Right Cayley capacity ceiling:} Every $4$-partite Dinur-Evra-Livne-Lubotzky-Mozes~\cite{DEL+22} or Leverrier-Z\'emor~\cite{LZ22} code on a group $G$ with local component rates $(R_A, R_B)$ satisfies $R \ge 3 R_A R_B - R_A - R_B$ and relative distance
   \[
     \delta \;\le\; 1 - \frac{R}{R_A R_B} + \frac{1}{|G|} \;\le\; \frac{1 - R}{1 + R} + \frac{1}{|G|},
   \]
@@ -1101,7 +1275,7 @@ $0.05$ & $63$ & $194.6\text{b}$ & $47.9\text{b}$ & $146.7\text{b}$ & $135.6\text
 \label{thm:aniso-pde}
 Let $m \ge 2$ and consider multivariate polynomials on a grid $S = S_1 \times \dots \times S_m \subseteq \F_q^m$ of size $s^m$ with individual degrees $(d_1, \dots, d_m)$.
 \begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
-  \item \emph{Isotropic hidden-derivative barrier:} Every isotropic multiplicity-$r$ differential interpolant in $m \ge 2$ variables enforces $S_{m, r} = \binom{r + m - 1}{m} = \Theta_m(r^m)$ constraints with boundary derivative count $\Theta_m(r^{m-1})$, capping its decoding agreement threshold at $\alpha_{\mathrm{iso}}(m) = \Theta_m((d/s)^{1/m}) \ge \sqrt{d/s}$.
+  \item \emph{Isotropic hidden-derivative barrier:} Every isotropic multiplicity-$r$ differential interpolant in $m \ge 2$ variables enforces $\binom{r + m - 1}{m} = \Theta_m(r^m)$ vanishing constraints per site with simplex weighted degree-sum $S_{m, r} = \Theta_m(r^{m-1})$, capping its decoding agreement threshold at $\alpha_{\mathrm{iso}}(m) = \Theta_m((d/s)^{1/m}) \ge \sqrt{d/s}$.
   \item \emph{Anisotropic Multiplicity Schwartz-Zippel Lemma and direct $X_1$-PDE decoding:} Assign positive weights $(1, w, \dots, w)$ to $(X_1, X_2, \dots, X_m)$. Any nonzero $Q \in \F_q[X_1, \dots, X_m]$ of weighted degree $D'$ vanishes to anisotropic multiplicity $\ge \mu$ at most on a fraction $D'/(s\mu)$ of points (adjusted for the cross-degrees $d_2, \dots, d_m$). Consequently, on equal grids $s_1 = \dots = s_m = s \to \infty$ with constant cross-degrees $d_2, \dots, d_m = O(1)$ (honestly noting vanishing rate $\Theta(s^{-(m-1)})$), direct $X_1$-direction partial-derivative interpolation achieves capacity list decoding and degree-$\ell$ curve MCA whenever $p > \max(d_1, \deg_{Y_i} Q_Z)$ and the evaluation slices over $\F_{q^e}$ satisfy $|T_i| = \bigl(\prod_{k=2}^{i-1}(d_k + 1)\bigr)D' + d_i + 1$.
 \end{enumerate}
 \end{theorem}
@@ -1118,16 +1292,15 @@ Let $m \ge 2$ and consider multivariate polynomials on a grid $S = S_1 \times \d
 
 \begin{lemma}[Non-Rectangular Prime-Field Lifted-Code Collapse]
 \label{lem:lifted-collapse}
-Let $p$ be prime, $1 \le d \le p - 2$, and let $f : \F_p^2 \to \F_q$ be a function over any extension $\F_q / \F_p$. Suppose there exist a set $\Lambda \subseteq \F_p$ of size $|\Lambda| \ge d + 1$, subsets $C(\lambda) \subseteq \F_p$ of size $|C(\lambda)| \ge d$ for each $\lambda \in \Lambda$, and a set $H \subseteq \F_p$ of size $|H| \ge d + 1$ such that:
-\begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-  \item For every $\lambda \in \Lambda$, the restriction $y \mapsto f(\lambda, y)$ agrees on $C(\lambda)$ with a univariate polynomial of degree $\le d$, and for every $c \in H$ the restriction $x \mapsto f(x, c)$ has degree $\le d$;
-  \item Every line restriction $t \mapsto f(a + t v)$ along the supporting affine pencil has degree $\le d$.
-\end{enumerate}
-Then $f$ agrees on all of $\F_p^2$ (for the full line pencil) with a unique bivariate polynomial of \emph{total} degree $\le d$.
+Let $p$ be prime, $\F_q = \F_{p^e}$ an extension field, and $1 \le d \le p - 2$. Suppose $G \in \F_q[X, Y]$ satisfies $\deg_X(G) \le d$ and $\deg_Y(G) \le d$. For any slope-intercept pair $(\lambda, c) \in \F_p^2$, let $g_{\lambda, c}(t) := G(t, \lambda t + c) \bmod (t^p - t) \in \F_q[t]_{< p}$. If there exist a slope set $\Lambda \subseteq \F_p$ of size $|\Lambda| \ge d + 1$ and, for each $\lambda \in \Lambda$, an intercept set $C(\lambda) \subseteq \F_p$ of size $|C(\lambda)| \ge d$ such that $\deg(g_{\lambda, c}) \le d$ for every $\lambda \in \Lambda$ and $c \in C(\lambda)$, then $\operatorname{totdeg}(G) \le d$.
 \end{lemma}
 
 \begin{proof}
-Because $d \le p - 2$, the affine-line lifted code of $\RS_{\F_q}(\F_p, d + 1)$ over $\F_p^2$ coincides identically with $\RM_{\F_q}(\F_p^2, d)$: in characteristic $p$, any monomial $X^a Y^b$ ($0 \le a, b \le p - 1$) restricted to $Y = \alpha X + \beta$ produces leading term $\alpha^b X^{a+b}$, which fails to wrap modulo $X^p - X$ whenever $a + b < p$ and collapses degree strictly onto $a + b \le d$ via Vandermonde inversion over $\alpha \in \F_p$ (verified directly via exact mod-$7$ nullspace on $\F_7^2$ at $d = 4$, recovering exact dimension $\binom{6}{2} = 15$ in \code{verify\_pure\_math\_flagship.py}). Non-rectangular agreement on $|\Lambda| \ge d + 1$ slices with $|C(\lambda)| \ge d$ uniquely determines all degree-$\le d$ coefficients by Lagrange interpolation.
+Write $G(X, Y) = \sum_{a=0}^d \sum_{b=0}^d c_{a,b} X^a Y^b$, so $G(t, \lambda t + c) = \sum_{a,b=0}^d \sum_{j=0}^b c_{a,b} \binom{b}{j} \lambda^j c^{b-j} t^{a+j}$. Because $a \le d$ and $j \le b \le d$, whenever $a + j \ge p$ reducing $t^{a+j} \equiv t^{a+j-(p-1)} \pmod{t^p - t}$ sends the exponent into $[1, 2d - p + 1] \subseteq [1, d - 1]$ (since $d \le p - 2$), so no wrapped term can ever contribute to $t^{d+1}$. Thus the exact coefficient of $t^{d+1}$ in $g_{\lambda, c}(t)$ is
+\[
+  P_{d+1}(\lambda, c) \;=\; \sum_{\substack{0 \le a, b \le d \\ a + b \ge d + 1}} c_{a,b}\,\binom{b}{d + 1 - a}\,\lambda^{d + 1 - a}\, c^{a + b - (d + 1)} \;=\; \sum_{v=0}^{d-1} Q_v(\lambda)\, c^v.
+\]
+Here each pair $(a, b)$ with $a + b \ge d + 1$ maps bijectively to a distinct monomial $\lambda^u c^v$ ($a = d + 1 - u$, $b = u + v$), every binomial coefficient $\binom{b}{d+1-a}$ is nonzero mod $p$ since $0 \le d + 1 - a \le b \le d < p$, and $1 \le a \le d$ implies $\deg_\lambda(Q_v) \le d$. For each $\lambda \in \Lambda$, the univariate polynomial $c \mapsto P_{d+1}(\lambda, c)$ of degree $\le d - 1$ vanishes on $|C(\lambda)| \ge d$ points, forcing $Q_v(\lambda) = 0$ for all $0 \le v \le d - 1$. Since $|\Lambda| \ge d + 1 > \deg_\lambda(Q_v)$, we get $Q_v \equiv 0$, hence $c_{a,b} = 0$ for all $a + b \ge d + 1$ (verified directly via exact mod-$7$ nullspace on $\F_7^2$ at $d = 4$, recovering exact dimension $\binom{6}{2} = 15$ in \code{verify\_pure\_math\_flagship.py}).
 \end{proof}
 
 \begin{theorem}[Full-Degree Prime-Domain $\RM_{\F_q}(\F_p^m, d)$ Curve MCA with Exponent Divided by $m$]
@@ -1403,17 +1576,17 @@ Figure~\ref{fig:char2-phase} unifies the entire characteristic-$2$ landscape at 
 Across Sections~2 to~8, seven families of theorems have replaced the first wave of astronomical exponents and existential folklore with sharp positive constructions and matching negative boundaries. Just as important as what is now settled is what remains genuinely beyond current methods. Three sharply delineated pure-mathematics mountains stand on the other side of these walls:
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=3.5pt, topsep=3pt]
-  \item \emph{Explicit linear-field plain Reed-Solomon subspace designs ($q = O_\varepsilon(n)$) vs.\ algebraic Ramsey and lossless expanders:} Theorem~\ref{thm:linear-sd} proves that random binary RS evaluation sets achieve $\F_2$-subspace-design capacity at strictly linear field size $q = 2^{O(1/\varepsilon^3)} n$, while Theorems~\ref{thm:pullback}, \ref{thm:prime-obstructions}, and~\ref{thm:monodromy} eliminate polynomial pullbacks, single-Legendre involutions, Katz-Betti counting on $R \in (1/3, 1/2)$, V\'elu isogenies, and finite-field Galois specializations. Constructing an \emph{explicit} evaluation set $A \subset \F_{2^m}$ with $q = O_\varepsilon(n)$ (for example, certifying $\F_2$-subspace-design capacity for multi-trace intersections $A_{\mathrm{MT}, c}$ or shifted Kloosterman intersections $A_{\mathrm{AS}, c}$) appears directly comparable in depth to constructing explicit unbalanced lossless expanders or two-source algebraic Ramsey extractors.
+  \item \emph{Explicit linear-field binary Reed-Solomon subspace designs ($q = O_\varepsilon(n)$) vs.\ algebraic Ramsey and lossless expanders:} While Yuan and Zhu~\cite{YZ26} resolve explicit linear-size list decoding and optimal MCA over large prime fields $\F_p$ ($p - 1 > \frac{L+1}{2} n$), the binary and small-characteristic subspace-design frontier remains wide open. Theorem~\ref{thm:linear-sd} proves that random binary RS evaluation sets achieve $\F_2$-subspace-design capacity at strictly linear field size $q = 2^{O(1/\varepsilon^3)} n$, while Theorems~\ref{thm:pullback}, \ref{thm:prime-obstructions}, and~\ref{thm:monodromy} eliminate polynomial pullbacks, single-Legendre involutions, Katz-Betti counting on $R \in (1/3, 1/2)$, V\'elu isogenies, and finite-field Galois specializations. Constructing an \emph{explicit} evaluation set $A \subset \F_{2^m}$ with $q = O_\varepsilon(n)$ (for example, certifying $\F_2$-subspace-design capacity for multi-trace intersections $A_{\mathrm{MT}, c}$ or shifted Kloosterman intersections $A_{\mathrm{AS}, c}$) appears directly comparable in depth to constructing explicit unbalanced lossless expanders or two-source algebraic Ramsey extractors.
   \item \emph{Non-commutative Ore-polynomial and $F$-crystal characteristic-$2$ modules of degree $\ge q_0$ for $\rho \in [1/4, 1/2)$:} Theorem~\ref{thm:det1-wall} proves that \emph{no} single-stage Frobenius-Hasse interpolator with degree $< q_0$ can break $\rho \ge 1/d_F^2$ on $V_d$ or $\mu_{2^e-3}$, while Theorem~\ref{thm:char2-walls}(4) forces superpolynomial list sizes on $V_d$ once $\rho \ge 1/2$ via non-subfield linearized subspaces. Resolving whether non-commutative Ore-polynomial or $F$-crystal differential modules of degree $\ge q_0$ (or Stage-2 smooth quotient-curve algorithms from Theorem~\ref{thm:ti-ker-escapes}(3)) can decode $V_d$ unconditionally across the remaining window $\rho \in [1/4, 1/2)$ stands as the decisive open problem of characteristic-$2$ Reed-Solomon decoding.
   \item \emph{Fixed-domain $76$-bit (and $128$-bit) plain Reed-Solomon capacity MCA:} Theorem~\ref{thm:laptop-mca} drops plain Reed-Solomon capacity line MCA from $> 1{,}408$~bits straight into $166.58$-bit fields at $n = 2^{20}$ (and $170.58$~bits at $n = 2^{24}$), already comfortably below $256$-bit elliptic-curve fields. Closing the remaining factor-of-$2$ entropy overhead in $\Lambda_{s_0,\ell}(\tau_Z)$ to certify $128$-bit capacity MCA on $128$-bit binary fields or $76$-bit fixed domains (such as structured multiplicative subgroups or additive cosets, see~\cite{Her26a} Parts~I and~II) requires a genuinely new incidence bound that bypasses the bihomogeneous B\'ezout union bound over all $\binom{s_0}{t+\ell+1}$ coordinate patterns.
 \end{enumerate}
 
 \begin{summarybox}{Reproducibility and Standalone Verification (\code{verify\_pure\_math\_flagship.py})}
-Every theorem, table entry, algebraic identity, and finite-field witness across Sections~2 to~8 is independently reproduced from scratch by the standalone Python~3 suite \code{verify\_pure\_math\_flagship.py} (standard library only; $18/18$ check groups pass in $\sim 8$~seconds):
+Every theorem, table entry, algebraic identity, and finite-field witness across Sections~2 to~8 is independently reproduced from scratch by the standalone Python~3 suite \code{verify\_pure\_math\_flagship.py} (standard library only; $18/18$ check groups pass in $\sim 19$~seconds):
 \begin{itemize}[leftmargin=1.3em, itemsep=1pt, topsep=1pt]
-  \item \textbf{Checks 01 to 04 (Section~\ref{sec:monument1}):} $\F_{2^{61}}$ multilinear filtration monotonicity, exact general $(\ell, B)$ $(s, D)$ and $3{,}068.3\times$ / $12{,}065.4\times$ collapse; $65/65$ $\Z^s$ edge-isoperimetric checks ($\max = 0.500000$) + $\F_{2^{16}}$ Schur-complement full rank; $63/63$ $\F_5^3$ semistability + all Table~\ref{tab:laptop-mca} laptop widths ($166.58\text{b}$ to $243.76\text{b}$, $\sigma = 101$); minimal $n = 8, k = 6, d = 133$, $\tau = 100/133 > 6/8$ Koszul syzygy witness certified on $800/800$ rows in $\F_{2^{16}}$ and $W^{(2)}$ at $n = 10, d = 312$.
+  \item \textbf{Checks 01 to 04 (Section~\ref{sec:monument1}):} $\F_{2^{61}}$ multilinear filtration monotonicity, exact general $(\ell, B)$ $(s, D)$ and $3{,}068.3\times$ / $12{,}065.4\times$ collapse; $65/65$ $\Z^s$ edge-isoperimetric checks ($\max = 0.500000$) + $\F_{2^{16}}$ Schur-complement full rank; $63/63$ $\F_5^3$ semistability + all Table~\ref{tab:laptop-mca} laptop widths ($166.58\text{b}$ to $243.76\text{b}$, $\sigma = 101$); strictly semistable $S_7$-module $U_{35}$ at $n = 7, k = 5, d = 35$, $\tau = 26/35 > 5/7$ certified unimodularly over $\Z$, on $182/182$ rows in $\F_{2^{16}}$ and $\F_{101}$, via exact $S_7$-character $\langle \chi, \chi \rangle = 1$ ($S^{(4,2,1)}$) and exact Meat-Axe + $\operatorname{Hom}$ lattices in $\F_2, \F_3$, plus explicit Hall-violation witness on $W_{\mathrm{hom}2}$ ($120 < 126$).
   \item \textbf{Checks 05 to 07 (Section~\ref{sec:monument2}):} Tightened linear-field RS subspace designs ($10.05\text{b}, 41.36\text{b}, 185.71\text{b}, 258.72\text{b}$); pullback barrier $s' = 7$, $\F_{101}$ chord invariance, $D_{\mathrm{Ell,irr}}$ zero-exception Weil check at $p = 409$; Dedekind $S_5$ cycle-and-transposition certification for $X^5 - X - t$ mod $11$ and V\'elu gap $= 2$.
-  \item \textbf{Checks 08 to 10 (Sections~\ref{sec:monument3} and~\ref{sec:monument4}):} Distinct odd-prime $\varphi(d)/d \ge 2/3$, Kummer-GS genus ($g = 51$) and splitting, and all $5$ Table~\ref{tab:cascade} cascade rows ($447.5\times$ to $10{,}014.4\times$); $\cH_5$ wild pole jump ($125 > 101$ at $j = 5$), $E/\F_{83}$ ($101$ affine points $> 83$), $200/200$ Frattini $+(3g+1)$ buffer, live Hochschild Frobenius lift and connection formula mod $7^4$, and zero-cheat $p$-adic Khuri-Makdisi $p^5 X_0 = [(2,0)]$ + colon Kummer extraction mod $101^6$ with $100\%$ unit pivots.
+  \item \textbf{Checks 08 to 10 (Sections~\ref{sec:monument3} and~\ref{sec:monument4}):} Distinct odd-prime $\varphi(d)/d \ge 2/3$, $L \mid (q - 1)$ zero-remainder Kummer-GS2 splitting (contrasted with $|S_3 \cap \Omega| = 0$ at $q = 4, L = 15$), exact degree-weighted genus ($g = 3{,}480$ at $q = 16, L = 15$), live $\F_{2^{120}}$ two-field decoupling audit on $N = 5{,}120$ points, Shum subcode dimension $\dim_K V_n(u_n) \ge R N_n$, and all $5$ Table~\ref{tab:cascade} cascade rows ($447.5\times$ to $10{,}014.4\times$); $\cH_5$ wild pole jump ($125 > 101$ at $j = 5$), $E/\F_{83}$ ($101$ affine points $> 83$), $200/200$ Frattini $+(3g+1)$ buffer, live Hochschild Frobenius lift and connection formula mod $7^4$, and zero-cheat $p$-adic Khuri-Makdisi $p^5 X_0 = [(2,0)]$ + colon Kummer extraction mod $101^6$ with $100\%$ unit pivots.
   \item \textbf{Checks 11 to 15 (Sections~\ref{sec:monument5} and~\ref{sec:monument6}):} $\mathrm{PG}(2,2)$ $\tau_{\mathrm{AEL}}(3) = 1/3$, Grassmann non-Ramanujan check, balanced sampler wall $177.2\text{b}$, Table~\ref{tab:bernstein} $146.8\text{b}$ AEL sharpening ($2^{190.2} \to 2^{43.4}$, $|K| > 2^{143.2}$), butterfly exact equality ($0.50586$), and $\F_{2^{160}}$ Universal Johnson RBR soundness ($132.0\text{b}$); $\F_7^2$ lifted-code collapse ($\dim 15/15$) and exhaustive $32{,}385$-pair tensor closure on $\RS_{\F_4}(4, 2)^{\otimes 2}$.
   \item \textbf{Checks 16 to 18 (Section~\ref{sec:monument7}):} Infinite $d = 2^k + 1$ odd-period family ($M = 7, 21, 73, 273, 1{,}057$), Trace-Collapse Gap ($0/400$ odd-$M$ violations vs.\ even-$M$ counterexamples), $Q_4 \equiv P_2^2$, $12/12$ non-square $W = 4, 6, 8, 12$ Hensel Lucas-Cartier checks; $103/103$ exact Bareiss $|\det(M_{\le W})| = 1$ (signed and unsigned), $q < q_0^2$ witness, live odd-$K$ $D_{10} \subset V_5$ ($K = 7, A = 10$) sharpness; $20/20$ $\F_{2^8}$ + $81/81$ Bi-Graded Shifted-Pascal ranks + $J = 2$ beating $\sqrt{\rho}$ + exact $1{,}008/1{,}008$ Zhu $\F_{64}$ curve certification.
 \end{itemize}
@@ -1427,13 +1600,13 @@ Every theorem, table entry, algebraic identity, and finite-field witness across 
 
 \bibitem{AGG26a}
 O.~Alrabiah, R.~Goyal, and V.~Guruswami,
-\emph{Explicit Reed-Solomon Codes Achieving List-Decoding Capacity via Subspace Designs},
-arXiv:2610.36215, October~2026.
+\emph{Explicit Reed-Solomon Subspace Designs: Optimal List and Line Decoding},
+arXiv:2610.36215 / ECCC TR26-262, October~2026.
 
 \bibitem{AGG26b}
 O.~Alrabiah, R.~Goyal, and V.~Guruswami,
-\emph{Limits of List Decoding and Proximity Gaps in Small and Large Characteristic},
-arXiv:2611.07607, November~2026.
+\emph{Combinatorial Limitations of List-Decoding Reed-Solomon Codes},
+arXiv:2611.07607 / ECCC TR26-304, November~2026.
 
 \bibitem{ACFY24}
 G.~Arnon, A.~Chiesa, G.~Fenzi, and E.~Yogev,
@@ -1448,16 +1621,16 @@ EUROCRYPT~2025.
 \bibitem{BCIKS20}
 E.~Ben-Sasson, D.~Carmon, Y.~Ishai, S.~Kopparty, and S.~Saraf,
 \emph{Proximity Gaps for Reed-Solomon Codes},
-FOCS~2020 / J.~ACM~2023.
+FOCS~2020 / J.~ACM 70(5), Art.~31, 2023.
 
 \bibitem{BCPZZ26}
-J.~Brakensiek, Y.~Chen, J.~Putterman, Z.~Zhang, and Z.~Zheng,
-\emph{Breaking the Johnson Bound for Reed-Solomon Codes over Prime Fields via Hidden Hasse Derivatives},
-arXiv:2609.08005, September~2026.
+J.~Brakensiek, Y.~Chen, A.~Putterman, Z.~Zhang, and K.~Z.~Zheng,
+\emph{Algorithmic List Decoding of Reed-Solomon Codes up to Capacity},
+arXiv:2609.08005 / ECCC TR26-143, September~2026.
 
-\bibitem{CLZ26}
-E.~Chattopadhyay, J.~Li, and D.~Zuckerman,
-\emph{Read-$d$ Algebraic Derandomization and Circulation Barriers},
+\bibitem{CGGRZ26}
+A.~Chatterjee, S.~Ghosh, Z.~Guo, R.~Gurjar, R.~Raj, and Z.~Zhang,
+\emph{Deterministic Constructions of Reed-Solomon Codes Beyond the Johnson Bound},
 arXiv:2610.31922, October~2026.
 
 \bibitem{DEL+22}
@@ -1465,20 +1638,20 @@ I.~Dinur, S.~Evra, R.~Livne, A.~Lubotzky, and S.~Mozes,
 \emph{Locally Testable Codes with Constant Rate, Distance, and Locality},
 STOC~2022.
 
-\bibitem{DP24}
+\bibitem{DP25}
 B.~E.~Diamond and J.~Posen,
 \emph{Succinct Arguments over Towers of Binary Fields},
-EUROCRYPT~2024.
+EUROCRYPT~2025 (IACR ePrint 2023/1784).
 
-\bibitem{GG26}
-Z.~Guo and V.~Guruswami,
-\emph{Mutual Correlated Agreement and Capacity Proximity Gaps for Subspace-Design Codes},
-arXiv:2610.39256, October~2026.
+\bibitem{GG25}
+R.~Goyal and V.~Guruswami,
+\emph{Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes},
+ECCC TR25-166, 2025 (rev.~2026).
 
-\bibitem{GS95}
+\bibitem{GS96}
 A.~Garcia and H.~Stichtenoth,
-\emph{A Tower of Artin-Schreier Extensions of Function Fields Attaining the Drinfeld-Vl\u{a}du\c{t} Bound},
-Invent.\ Math.\ 121 (1995), 211 to 222.
+\emph{On the Asymptotic Behaviour of Some Towers of Function Fields over Finite Fields},
+J.~Number Theory 61(2) (1996), 248 to 273.
 
 \bibitem{GS99}
 V.~Guruswami and M.~Sudan,
@@ -1498,52 +1671,57 @@ Companion Monograph, ORCID~0009-0009-4575-8521, December~2026.
 \bibitem{Hes02}
 F.~Hess,
 \emph{Computing Riemann-Roch Spaces in Algebraic Function Fields and Related Topics},
-J.~Symbolic Comput.\ 33 (2002), 425 to 445.
+J.~Symbolic Comput.\ 33(4) (2002), 425 to 445.
 
 \bibitem{HKS26}
 P.~Harsha, M.~Kumar, and R.~Saptharishi,
-\emph{Sharp Beyond-Johnson Proximity Gaps for Reed-Solomon Codes over Prime Fields},
+\emph{Reed-Solomon Codes at Capacity: Algorithmic List-Decoding and Proximity Gaps},
 arXiv:2610.08610, October~2026.
+
+\bibitem{Jam78}
+G.~D.~James,
+\emph{The Representation Theory of the Symmetric Groups},
+Lecture Notes in Mathematics 682, Springer-Verlag, Berlin, Heidelberg, New York, 1978.
 
 \bibitem{Jer26}
 F.~G.~Jeronimo,
-\emph{Deterministic Beyond-Johnson List Decoding of Arbitrary Prime-Field Reed-Solomon Codes},
+\emph{Algorithmic List Decoding at Capacity and Optimal Proximity Gaps for Reed-Solomon Codes},
 arXiv:2609.05870, September~2026.
 
 \bibitem{Kam26}
 A.~Kambir\'e,
-\emph{Counterexamples to Reed-Solomon Proximity Gaps near Capacity over Multiplicative Subgroups},
-2026.
+\emph{Proximity Gaps Conjecture Fails Near Capacity over Prime Fields},
+arXiv:2604.09724, April~2026.
 
 \bibitem{KM04}
 K.~Khuri-Makdisi,
 \emph{Linear Algebra Algorithms for Divisors on an Algebraic Curve},
-Math.\ Comp.\ 73 (2004), 333 to 357.
+Math.\ Comp.\ 73(245) (2004), 333 to 357.
 
 \bibitem{KTZ26}
-S.~Kopparty, N.~Tessler, and Z.~Zhang,
-\emph{Tight $J_{3/2}(\delta)$ Correlated Agreement Thresholds for General Linear Codes},
-2026.
+S.~D.~Kominers, J.~Thaler, and K.~Z.~Zheng,
+\emph{The One-and-a-Half Johnson Bound Is Tight for Proximity Gaps of General Linear Codes},
+IACR ePrint 2026/1894, 2026.
 
 \bibitem{Lov21}
 S.~Lovett,
-\emph{MDS Matrices over Small Fields: A Proof of the GM-MDS Conjecture},
-IEEE Trans.\ Inform.\ Theory 67 (2021), 2750 to 2759.
+\emph{Sparse MDS Matrices over Small Fields: A Proof of the GM-MDS Conjecture},
+SIAM J.~Comput.\ 50(4) (2021), 1248 to 1262.
 
 \bibitem{LXYZ26}
-Y.~Li, C.~Xing, C.~Yuan, and Z.~Zhu,
-\emph{Linear-Error Mutual Correlated Agreement for Algebraic-Geometry Codes up to the Johnson Bound},
-2026.
+S.~Li, C.~Xing, C.~Yuan, and R.~Zhu,
+\emph{On Proximity Gaps for One-Point Algebraic Geometric Codes},
+arXiv:2610.39256, October~2026.
 
 \bibitem{LZ22}
-T.-C.~Lin and G.~Z\'emor,
-\emph{Good Quantum LDPC Codes from Left-Right Cayley Complexes},
+A.~Leverrier and G.~Z\'emor,
+\emph{Quantum Tanner Codes},
 FOCS~2022.
 
 \bibitem{MSS15}
 A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
 \emph{Interlacing Families~I: Bipartite Ramanujan Graphs of All Degrees},
-Ann.\ of Math.\ 182 (2015), 307 to 325.
+Ann.\ of Math.\ 182(1) (2015), 307 to 325.
 
 \bibitem{Ser83}
 J.-P.~Serre,
@@ -1553,17 +1731,27 @@ C.\ R.\ Acad.\ Sci.\ Paris S\'er.~I Math.\ 296 (1983), 397 to 402.
 \bibitem{Shu01}
 K.~W.~Shum, I.~Aleshnikov, P.~V.~Kumar, H.~Stichtenoth, and V.~Deolalikar,
 \emph{A Low-Complexity Algorithm for the Construction of Algebraic-Geometric Codes Better Than the Gilbert-Varshamov Bound},
-IEEE Trans.\ Inform.\ Theory 47 (2001), 2225 to 2241.
+IEEE Trans.\ Inform.\ Theory 47(6) (2001), 2225 to 2241.
 
 \bibitem{Val77}
 L.~G.~Valiant,
 \emph{Graph-Theoretic Arguments in Low-Level Complexity},
 MFCS~1977, LNCS 53, 162 to 176.
 
+\bibitem{XYZ26}
+C.~Xing, C.~Yuan, and R.~Zhu,
+\emph{Explicit One-Point Algebraic Geometry Codes Achieving List Decoding Capacity},
+arXiv:2612.40389, December~2026.
+
+\bibitem{YZ26}
+C.~Yuan and R.~Zhu,
+\emph{Explicit Reed-Solomon Codes over Fields of Linear Size: List Decoding and Optimal Mutual Correlated Agreement},
+arXiv:2612.20746, December~2026.
+
 \bibitem{Zhu26}
-Z.~Zhu,
-\emph{Exponential List-Size Counterexamples for Binary-Field Reed-Solomon Codes Beyond the Johnson Radius},
-2026.
+M.~Zhu,
+\emph{Superpolynomial Lists for Reed-Solomon Codes over Binary Extension Fields},
+arXiv:2610.15815, October~2026.
 
 \end{thebibliography}
 

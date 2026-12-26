@@ -7,7 +7,7 @@ UNAME_S := $(shell uname -s)
 help:
 	@echo "Targets:"
 	@echo "  make verify-all        Run papers, site, CPU, Metal GPU, and lattice suites"
-	@echo "  make verify-papers     Run both Twin Flagship standalone Python verifiers (39/39 + 18/18)"
+	@echo "  make verify-papers     Run both Twin Flagship standalone Python verifiers (43/43 + 18/18)"
 	@echo "  make verify-site       Run brave.new auditor.js 27/27 bit-exact & static site audit (6/6)"
 	@echo "  make verify-checksums  Verify SHA256SUMS.txt manifest"
 	@echo "  make build-cpu         Compile Apple Silicon C11/NEON F_{2^16} AG-WHIR prover/verifier"
@@ -19,8 +19,8 @@ help:
 	@echo "  make clean             Remove compiled binaries, objects, and caches"
 
 verify-papers:
-	@echo "=== [1/2] Twin Flagship I: Concrete Proximity Gaps & PQ Laptop SNARKs (39/39) ==="
-	$(PYTHON) papers/flagship1_concrete_crypto/verify_crypto_flagship_v2.py
+	@echo "=== [1/2] Twin Flagship I: Concrete Proximity Gaps & Audited PQ Laptop SNARKs (43/43) ==="
+	$(PYTHON) papers/flagship1_concrete_crypto/verify_flagship1_v2_revisions.py
 	@echo "=== [2/2] Twin Flagship II: Pure Mathematics Post-RS Capacity Monograph (18/18) ==="
 	$(PYTHON) papers/flagship2_pure_math/verify_pure_math_flagship.py
 

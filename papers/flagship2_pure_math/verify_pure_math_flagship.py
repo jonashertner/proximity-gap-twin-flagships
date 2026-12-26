@@ -671,174 +671,539 @@ def check_03_laptop_field_rs_mca():
 
 
 def check_04_koszul_syzygy_disproof():
-    print("[Check 04] Section 2, Theorem 2.4: Homogeneous Degree-2 Koszul Disproof (n=8, k=6, d=133)")
+    print("[Check 04] Section 2, Theorem 2.4: Strictly Semistable S_7-Module U_35 (n=7, k=5, d=35, tau=26/35)")
     rng = random.Random(202604)
 
-    def build_W_hom2_f2(a):
-        mon2, mon3 = [], []
-        def gen(start, cur_d, cur, target, out):
-            if cur_d == target:
-                out.append(cur)
-                return
-            for i in range(start, a):
-                gen(i, cur_d + 1, cur + (i,), target, out)
-        gen(0, 0, (), 2, mon2)
-        gen(0, 0, (), 3, mon3)
-        idx3 = {m: i for i, m in enumerate(mon3)}
-        dV = len(mon2)
-        piv, ker = {}, []
-        for t in range(a):
-            for j, m in enumerate(mon2):
-                m2 = tuple(sorted(m + (t,)))
-                col = (1 << j) | (1 << (dV + idx3[m2]))
-                mask = 1 << (t * dV + j)
-                x = col
-                while x:
-                    b = x.bit_length() - 1
-                    if b in piv:
-                        px, pm = piv[b]
-                        x ^= px
-                        mask ^= pm
-                    else:
-                        piv[b] = (x, mask)
-                        break
-                else:
-                    ker.append(mask)
-        dW = len(ker)
-        rks = []
-        for t in range(a):
-            bm = ((1 << dV) - 1) << (t * dV)
-            pb = {}
-            for km in ker:
-                x = (km & bm) >> (t * dV)
-                while x:
-                    b = x.bit_length() - 1
-                    if b in pb:
-                        x ^= pb[b]
-                    else:
-                        pb[b] = x
-                        break
-            rks.append(len(pb))
-        return mon2, dV, dW, rks, ker
+    # 4A. Construct 98 x 105 integer system A defining U_35 = ker(D) cap W_ml(2, 7)
+    n_u = 7
+    vars_idx, idx_map = [], {}
+    for t in range(n_u):
+        for u in range(n_u):
+            for v in range(u + 1, n_u):
+                if u != t and v != t:
+                    idx_map[(t, u, v)] = len(vars_idx)
+                    vars_idx.append((t, u, v))
+    assert len(vars_idx) == 105
 
-    # Minimality at a = 7 vs violation at a = 8
-    _, _, dW7, rks7, _ = build_W_hom2_f2(7)
-    assert len(set(rks7)) == 1 and Fraction(dW7 - rks7[0], dW7) <= Fraction(5, 7)
-
-    mon2, dV, dW8, rks8, ker8 = build_W_hom2_f2(8)
-    assert dW8 == 133 and rks8 == [33] * 8
-    tau8 = Fraction(dW8 - 33, dW8)
-    assert tau8 == Fraction(100, 133) and tau8 > Fraction(6, 8)
-
-    # Direct 800 x 798 Block-Vandermonde verification M_K(alpha) * G == 0 in GF(2^16)
-    F16 = GF2m(16, (1 << 16) | (1 << 5) | (1 << 3) | (1 << 1) | 1)
-    K_bases = []
-    for i in range(8):
-        bm = ((1 << dV) - 1) << (i * dV)
-        piv_i, ki = {}, []
-        for r_idx, km in enumerate(ker8):
-            x = (km & bm) >> (i * dV)
-            vmask = 1 << r_idx
-            while x:
-                b = x.bit_length() - 1
-                if b in piv_i:
-                    px, pm = piv_i[b]
-                    x ^= px
-                    vmask ^= pm
-                else:
-                    piv_i[b] = (x, vmask)
-                    break
-            else:
-                ki.append(vmask)
-        assert len(ki) == 100
-        K_bases.append(ki)
-
-    alphas = rng.sample(range(2, 1 << 16), 8)
-    mvals = []
-    for m in mon2:
-        v = 1
-        for idx in m:
-            v = F16.mul(v, alphas[idx])
-        mvals.append(v)
-    L_polys = []
-    for t in range(8):
-        p = [1]
-        for u in range(8):
-            if u != t:
-                p = p2_mul(p, [alphas[u], 1], F16)
-        L_polys.append(p)
-    G_polys = []
-    for km in ker8:
-        poly = [0] * 8
-        for t in range(8):
-            blk = (km >> (t * dV)) & ((1 << dV) - 1)
-            if not blk:
+    A_rows = []
+    # (i) sum_t f_t = 0
+    for u in range(n_u):
+        for v in range(u + 1, n_u):
+            row = [0] * 105
+            for t in range(n_u):
+                if t != u and t != v:
+                    row[idx_map[(t, u, v)]] = 1
+            A_rows.append(row)
+    # (ii) sum_t X_t f_t = 0
+    for a in range(n_u):
+        for b in range(a + 1, n_u):
+            for c in range(b + 1, n_u):
+                row = [0] * 105
+                row[idx_map[(a, b, c)]] = 1
+                row[idx_map[(b, a, c)]] = 1
+                row[idx_map[(c, a, b)]] = 1
+                A_rows.append(row)
+    # (iii) D(f_t) = 0 for all t
+    for t in range(n_u):
+        for v in range(n_u):
+            if v == t:
                 continue
-            lam_t = 0
-            b = blk
-            while b:
-                lsb = b & -b
-                lam_t ^= mvals[lsb.bit_length() - 1]
-                b ^= lsb
-            if lam_t:
-                Lt = L_polys[t]
-                for deg_idx in range(8):
-                    poly[deg_idx] ^= F16.mul(lam_t, Lt[deg_idx])
-        assert poly[6] == 0 and poly[7] == 0
-        G_polys.append(poly[:6])
-    assert any(any(c != 0 for c in poly) for poly in G_polys)
-    checked_rows = 0
-    for i in range(8):
-        ev = [F16.eval_poly(G_polys[r_idx], alphas[i]) for r_idx in range(133)]
-        for vmask in K_bases[i]:
-            dot = 0
-            b = vmask
-            while b:
-                lsb = b & -b
-                dot ^= ev[lsb.bit_length() - 1]
-                b ^= lsb
-            assert dot == 0
-            checked_rows += 1
-    assert checked_rows == 800
+            row = [0] * 105
+            for u in range(n_u):
+                if u != t and u != v:
+                    aa, bb = (u, v) if u < v else (v, u)
+                    row[idx_map[(t, aa, bb)]] = 1
+            A_rows.append(row)
+    assert len(A_rows) == 98
 
-    # Full degree-<=2 W^(2) witness at a = 10 -> d = 312, rk = 60, tau = 21/26 > 8/10 over F_2
-    mon10_2 = [c for c in combinations(range(10), 0)] + [(i,) for i in range(10)]
-    mon10_2 += [(i, j) for i in range(10) for j in range(i, 10)]
-    mon10_3 = mon10_2 + [(i, j, l) for i in range(10) for j in range(i, 10) for l in range(j, 10)]
-    idx3_10 = {m: i for i, m in enumerate(mon10_3)}
-    dV10 = len(mon10_2)
-    piv, ker10 = {}, []
-    for t in range(10):
-        for j, m in enumerate(mon10_2):
+    # Exact Q-RREF helper tracking all pivot numerators and denominators
+    def rref_Q_exact(mat):
+        m, nc = len(mat), len(mat[0])
+        M = [[Fraction(x) for x in r] for r in mat]
+        pivs, piv_nums, piv_dens = [], set(), set()
+        r = 0
+        for c in range(nc):
+            pv_row = next((i for i in range(r, m) if M[i][c] != 0), None)
+            if pv_row is None:
+                continue
+            M[r], M[pv_row] = M[pv_row], M[r]
+            pv = M[r][c]
+            piv_nums.add(abs(pv.numerator))
+            piv_dens.add(abs(pv.denominator))
+            inv = Fraction(1) / pv
+            M[r] = [x * inv for x in M[r]]
+            for i in range(m):
+                if i != r and M[i][c] != 0:
+                    fac = M[i][c]
+                    M[i] = [M[i][j] - fac * M[r][j] for j in range(nc)]
+            pivs.append(c)
+            r += 1
+            if r == m:
+                break
+        rref_dens = {M[i][j].denominator for i in range(r) for j in range(nc) if M[i][j] != 0}
+        return M[:r], pivs, piv_nums, piv_dens, rref_dens
+
+    M_A, pivs_A, pnums_A, pdens_A, rdens_A = rref_Q_exact(A_rows)
+    assert len(pivs_A) == 70 and pnums_A == {1} and pdens_A == {1} and rdens_A == {1}
+
+    # Augment by pi_0 = 0 (15 rows)
+    A1_rows = list(A_rows)
+    for idx, (t, u, v) in enumerate(vars_idx):
+        if t == 0:
+            rw = [0] * 105
+            rw[idx] = 1
+            A1_rows.append(rw)
+    _, pivs_A1, pnums_A1, pdens_A1, rdens_A1 = rref_Q_exact(A1_rows)
+    assert len(pivs_A1) == 79 and pnums_A1 <= {1, 2} and pdens_A1 == {1} and rdens_A1 == {1}
+
+    # Exact integral basis of U_35 over Z (from integer Q-RREF!)
+    piv_set_A = set(pivs_A)
+    free_A = [c for c in range(105) if c not in piv_set_A]
+    assert len(free_A) == 35
+    basis_Z = []
+    for fcol in free_A:
+        vec = [0] * 105
+        vec[fcol] = 1
+        for r, pc in enumerate(pivs_A):
+            vec[pc] = int(-M_A[r][fcol])
+        basis_Z.append(vec)
+
+    # 4B. Exact S_7 character over Q on all 15 conjugacy classes -> <chi, chi> = 1 (Specht S^{(4,2,1)})
+    def perm_map(perm):
+        mp = [0] * 105
+        for i, (t, u, v) in enumerate(vars_idx):
+            nt, nu, nv = perm[t], perm[u], perm[v]
+            if nu > nv:
+                nu, nv = nv, nu
+            mp[i] = idx_map[(nt, nu, nv)]
+        return mp
+
+    # Since basis_Z[j][free_A[i]] == delta_{i,j}, coordinate of perm(basis_Z[j]) on basis_Z[i] is simply w[free_A[i]]!
+    def trace_perm_Z(perm):
+        mp = perm_map(perm)
+        tr = 0
+        for j, bvec in enumerate(basis_Z):
+            fc = free_A[j]
+            # Find unique preimage idx with mp[idx] == fc
+            # Direct apply
+            val = 0
+            for idx, coeff in enumerate(bvec):
+                if coeff and mp[idx] == fc:
+                    val += coeff
+            tr += val
+        return tr
+
+    # All 15 partitions of 7: (cycle_lengths, representative_perm, class_size)
+    s7_classes = [
+        ((1,1,1,1,1,1,1), [0,1,2,3,4,5,6], 1),
+        ((2,1,1,1,1,1),   [1,0,2,3,4,5,6], 21),
+        ((2,2,1,1,1),     [1,0,3,2,4,5,6], 105),
+        ((2,2,2,1),       [1,0,3,2,5,4,6], 105),
+        ((3,1,1,1,1),     [1,2,0,3,4,5,6], 70),
+        ((3,2,1,1),       [1,2,0,4,3,5,6], 420),
+        ((3,2,2),         [1,2,0,4,3,6,5], 210),
+        ((3,3,1),         [1,2,0,4,5,3,6], 280),
+        ((4,1,1,1),       [1,2,3,0,4,5,6], 210),
+        ((4,2,1),         [1,2,3,0,5,4,6], 630),
+        ((4,3),           [1,2,3,0,5,6,4], 420),
+        ((5,1,1),         [1,2,3,4,0,5,6], 504),
+        ((5,2),           [1,2,3,4,0,6,5], 504),
+        ((6,1),           [1,2,3,4,5,0,6], 840),
+        ((7,),            [1,2,3,4,5,6,0], 720),
+    ]
+    assert sum(sz for _, _, sz in s7_classes) == 5040
+    chi_vals = {ptn: trace_perm_Z(prm) for ptn, prm, _ in s7_classes}
+    assert chi_vals[(1,1,1,1,1,1,1)] == 35
+    assert chi_vals[(2,1,1,1,1,1)] == 5
+    assert chi_vals[(6,1)] == 1 and chi_vals[(4,3)] == -1
+    norm_sq = sum(sz * (chi_vals[ptn] ** 2) for ptn, _, sz in s7_classes)
+    assert norm_sq == 5040  # <chi, chi> = 1 -> irreducible S^{(4,2,1)}, p-core for all p >= 5!
+
+    # 4C. Exact modular lattice & Hom certification over F_2 and F_3 (fast incremental RREF)
+    def mod_nullspace_inc(row_iter, nc, p):
+        piv = {}  # col -> normalized row (dict or list)
+        for rw in row_iter:
+            row = [x % p for x in rw]
+            for c in range(nc):
+                v = row[c]
+                if v:
+                    if c in piv:
+                        pr = piv[c]
+                        for j in range(c, nc):
+                            if pr[j]:
+                                row[j] = (row[j] - v * pr[j]) % p
+                    else:
+                        inv = pow(v, p - 2, p)
+                        piv[c] = [(row[j] * inv) % p for j in range(nc)]
+                        break
+        pcs = sorted(piv.keys())
+        for c in reversed(pcs):
+            pr = piv[c]
+            for c2 in pcs:
+                if c2 < c and piv[c2][c]:
+                    f = piv[c2][c]
+                    r2 = piv[c2]
+                    for j in range(c, nc):
+                        if pr[j]:
+                            r2[j] = (r2[j] - f * pr[j]) % p
+        p_set = set(pcs)
+        free = [c for c in range(nc) if c not in p_set]
+        ns = []
+        for fc in free:
+            vec = [0] * nc
+            vec[fc] = 1
+            for c in pcs:
+                vec[c] = (-piv[c][fc]) % p
+            ns.append(vec)
+        return len(pcs), ns
+
+    def act_mat_mod_p(perm, p):
+        mp = perm_map(perm)
+        M = [[0] * 35 for _ in range(35)]
+        for j, bvec in enumerate(basis_Z):
+            w = [0] * 105
+            for idx, coeff in enumerate(bvec):
+                if coeff:
+                    w[mp[idx]] = coeff % p
+            for i, fc in enumerate(free_A):
+                M[i][j] = w[fc] % p
+        return M
+
+    def spin_mod_p(seed, gens, p):
+        d = len(seed)
+        piv, basis_sp = {}, []
+        def add(v):
+            v = [x % p for x in v]
+            for c in range(d):
+                if v[c]:
+                    if c in piv:
+                        f = v[c]
+                        pr = piv[c]
+                        for j in range(c, d):
+                            if pr[j]:
+                                v[j] = (v[j] - f * pr[j]) % p
+                    else:
+                        inv = pow(v[c], p - 2, p)
+                        v = [(x * inv) % p for x in v]
+                        piv[c] = v
+                        basis_sp.append(v)
+                        return v
+            return None
+        q_sp = []
+        nv = add(seed)
+        if nv is not None:
+            q_sp.append(nv)
+        while q_sp:
+            cur = q_sp.pop()
+            for G in gens:
+                nxt = [sum(G[i][j] * cur[j] for j in range(d)) % p for i in range(d)]
+                nv = add(nxt)
+                if nv is not None:
+                    q_sp.append(nv)
+                    if len(basis_sp) == d:
+                        return basis_sp
+        return basis_sp
+
+    def mm_p(A, B, p):
+        d = len(A)
+        return [[sum(A[i][k] * B[k][j] for k in range(d)) % p for j in range(d)] for i in range(d)]
+
+    def tr_m(M):
+        return [[M[j][i] for j in range(len(M))] for i in range(len(M[0]))]
+
+    def meataxe_irred(gens, p):
+        d = len(gens[0])
+        gT = [tr_m(G) for G in gens]
+        g1, g2 = gens
+        I = [[1 if i == j else 0 for j in range(d)] for i in range(d)]
+        pool = [I, g1, g2, mm_p(g1, g2, p), mm_p(g2, g1, p), mm_p(g1, g1, p), mm_p(g2, g2, p)]
+        rr = random.Random(42 + p)
+        for _ in range(150):
+            cs = [rr.randrange(p) for _ in pool]
+            if not any(cs):
+                continue
+            A = [[sum(cs[k] * pool[k][i][j] for k in range(len(pool))) % p for j in range(d)] for i in range(d)]
+            _, ns = mod_nullspace_inc(A, d, p)
+            if len(ns) == 1:
+                if len(spin_mod_p(ns[0], gens, p)) < d:
+                    return False
+                _, nsT = mod_nullspace_inc(tr_m(A), d, p)
+                if len(spin_mod_p(nsT[0], gT, p)) < d:
+                    return False
+                return True
+        raise AssertionError("Meat-Axe inconclusive")
+
+    def hom_dim_p(gV, gW, p):
+        dV, dW = len(gV[0]), len(gW[0])
+        nv = dW * dV
+        def gen_rows():
+            for GV, GW in zip(gV, gW):
+                for a in range(dW):
+                    for b in range(dV):
+                        rw = [0] * nv
+                        nz = False
+                        for k in range(dW):
+                            if GW[a][k]:
+                                rw[k * dV + b] = (rw[k * dV + b] + GW[a][k]) % p
+                                nz = True
+                        for k in range(dV):
+                            if GV[k][b]:
+                                rw[a * dV + k] = (rw[a * dV + k] - GV[k][b]) % p
+                                nz = True
+                        if nz:
+                            yield rw
+        rk, _ = mod_nullspace_inc(gen_rows(), nv, p)
+        return nv - rk
+
+    def restrict_and_quot(gens, sub_rows, p):
+        d = len(gens[0])
+        # RREF of sub_rows
+        piv = {}
+        for rw in sub_rows:
+            row = [x % p for x in rw]
+            for c in range(d):
+                if row[c]:
+                    if c in piv:
+                        f = row[c]
+                        pr = piv[c]
+                        for j in range(c, d):
+                            row[j] = (row[j] - f * pr[j]) % p
+                    else:
+                        inv = pow(row[c], p - 2, p)
+                        piv[c] = [(x * inv) % p for x in row]
+                        break
+        pcs = sorted(piv.keys())
+        for c in reversed(pcs):
+            for c2 in pcs:
+                if c2 < c and piv[c2][c]:
+                    f = piv[c2][c]
+                    for j in range(c, d):
+                        piv[c2][j] = (piv[c2][j] - f * piv[c][j]) % p
+        A_sub = [piv[c] for c in pcs]
+        sdim = len(pcs)
+        p_set = set(pcs)
+        free = [c for c in range(d) if c not in p_set]
+        qdim = len(free)
+        r_gens, q_gens = [], []
+        for G in gens:
+            RG = [[0] * sdim for _ in range(sdim)]
+            for j in range(sdim):
+                v = [sum(G[i][k] * A_sub[j][k] for k in range(d)) % p for i in range(d)]
+                for i, pc in enumerate(pcs):
+                    RG[i][j] = v[pc]
+            r_gens.append(RG)
+            QG = [[0] * qdim for _ in range(qdim)]
+            for j, fc in enumerate(free):
+                v = [G[i][fc] % p for i in range(d)]
+                for r_i, pc in enumerate(pcs):
+                    if v[pc]:
+                        f = v[pc]
+                        v = [(v[k] - f * A_sub[r_i][k]) % p for k in range(d)]
+                for i, fi in enumerate(free):
+                    QG[i][j] = v[fi]
+            q_gens.append(QG)
+        return r_gens, q_gens
+
+    def submod_tau(sub_rows, p):
+        sdim = len(sub_rows)
+        amb = [[sum(cv[j] * basis_Z[j][col] for j in range(35)) % p for col in range(105)] for cv in sub_rows]
+        cols0 = [idx for idx, (t, u, v) in enumerate(vars_idx) if t == 0]
+        P0 = [[amb[j][c] for j in range(sdim)] for c in cols0]
+        rk0, _ = mod_nullspace_inc(P0, sdim, p)
+        return Fraction(sdim - rk0, sdim)
+
+    g1_p, g2_p = [1,0,2,3,4,5,6], [1,2,3,4,5,6,0]
+    for p_mod in (2, 3):
+        # Verify dim K_0 = 26 directly mod p_mod
+        cols0 = [idx for idx, (t, u, v) in enumerate(vars_idx) if t == 0]
+        P0_full = [[basis_Z[j][c] % p_mod for j in range(35)] for c in cols0]
+        rk0_full, _ = mod_nullspace_inc(P0_full, 35, p_mod)
+        assert 35 - rk0_full == 26
+        M1, M2 = act_mat_mod_p(g1_p, p_mod), act_mat_mod_p(g2_p, p_mod)
+        gens = [M1, M2]
+        # Extract unique maximal U15 (orth of 20-dim dual socle) and minimal socle (U14 for p=2, U13 for p=3)
+        rr = random.Random(1000 + p_mod)
+        I = [[1 if i == j else 0 for j in range(35)] for i in range(35)]
+        pool = [I, M1, M2, mm_p(M1, M2, p_mod), mm_p(M2, M1, p_mod), mm_p(M1, M1, p_mod), mm_p(M2, M2, p_mod)]
+        U15 = Umin = None
+        min_dim = 14 if p_mod == 2 else 13
+        for _ in range(150):
+            cs = [rr.randrange(p_mod) for _ in pool]
+            if not any(cs):
+                continue
+            A = [[sum(cs[k] * pool[k][i][j] for k in range(len(pool))) % p_mod for j in range(35)] for i in range(35)]
+            if Umin is None:
+                _, ns = mod_nullspace_inc(A, 35, p_mod)
+                for v in ns[:2]:
+                    sp = spin_mod_p(v, gens, p_mod)
+                    if len(sp) == min_dim:
+                        Umin = sp
+                        break
+            if U15 is None:
+                _, nsT = mod_nullspace_inc(tr_m(A), 35, p_mod)
+                for w in nsT[:2]:
+                    spT = spin_mod_p(w, [tr_m(M1), tr_m(M2)], p_mod)
+                    if len(spT) == 20:
+                        _, U15 = mod_nullspace_inc(spT, 35, p_mod)
+                        break
+            if U15 is not None and Umin is not None:
+                break
+        assert U15 is not None and Umin is not None and len(U15) == 15 and len(Umin) == min_dim
+        U15_g, Q20_g = restrict_and_quot(gens, U15, p_mod)
+        Umin_g, _ = restrict_and_quot(gens, Umin, p_mod)
+        assert meataxe_irred(Q20_g, p_mod) and meataxe_irred(Umin_g, p_mod)
+        triv_g = [[[1]], [[1]]]
+        # Certify unique maximal U15 (via Hom(U35, S)) and unique minimal Umin (via Hom(S, U15))!
+        assert hom_dim_p(gens, Q20_g, p_mod) == 1
+        assert hom_dim_p(gens, Umin_g, p_mod) == 0
+        assert hom_dim_p(gens, triv_g, p_mod) == 0
+        assert hom_dim_p(triv_g, U15_g, p_mod) == 0
+        assert submod_tau(U15, p_mod) < Fraction(26, 35) and submod_tau(Umin, p_mod) < Fraction(26, 35)
+        if p_mod == 2:
+            assert submod_tau(Umin, 2) == Fraction(5, 7) and submod_tau(U15, 2) == Fraction(2, 3)
+            assert hom_dim_p(U15_g, Umin_g, 2) == 0 and hom_dim_p(U15_g, triv_g, 2) == 1
+        else:
+            sgn_g = [[[2]], [[1]]]
+            assert hom_dim_p(gens, sgn_g, 3) == 0 and hom_dim_p(sgn_g, U15_g, 3) == 0
+            assert hom_dim_p(U15_g, Umin_g, 3) == 0 and hom_dim_p(U15_g, triv_g, 3) == 1 and hom_dim_p(U15_g, sgn_g, 3) == 1
+            assert submod_tau(Umin, 3) == Fraction(4, 13) and submod_tau(U15, 3) == Fraction(2, 5)
+    # Also certify irreducibility over F_5 directly via Meat-Axe
+    assert meataxe_irred([act_mat_mod_p(g1_p, 5), act_mat_mod_p(g2_p, 5)], 5)
+
+    # 4D. Direct 182 x 175 Block-Vandermonde verification M_K(alpha) * G == 0 in GF(2^16) and F_101
+    F16 = GF2m(16, (1 << 16) | (1 << 5) | (1 << 3) | (1 << 1) | 1)
+    alphas_f2 = rng.sample(range(2, 1 << 16), 7)
+    K_bases_2 = []
+    for i in range(7):
+        cols_i = [idx for idx, (t, u, v) in enumerate(vars_idx) if t == i]
+        P_i = [[basis_Z[j][c] & 1 for j in range(35)] for c in cols_i]
+        _, ki = mod_nullspace_inc(P_i, 35, 2)
+        assert len(ki) == 26
+        K_bases_2.append(ki)
+    L_polys_2 = []
+    for t in range(7):
+        pp = [1]
+        for u in range(7):
+            if u != t:
+                pp = p2_mul(pp, [alphas_f2[u], 1], F16)
+        L_polys_2.append(pp)
+    G_polys_2 = []
+    for bvec in basis_Z:
+        f_vals = [0] * 7
+        for idx, (t, u, v) in enumerate(vars_idx):
+            if bvec[idx] & 1:
+                f_vals[t] ^= F16.mul(alphas_f2[u], alphas_f2[v])
+        poly = [0] * 7
+        for t in range(7):
+            if f_vals[t]:
+                for deg_idx in range(7):
+                    poly[deg_idx] ^= F16.mul(f_vals[t], L_polys_2[t][deg_idx])
+        assert poly[5] == 0 and poly[6] == 0
+        G_polys_2.append(poly[:5])
+    assert any(any(c != 0 for c in poly) for poly in G_polys_2)
+    checked_2 = 0
+    for i in range(7):
+        ev = [F16.eval_poly(G_polys_2[r_idx], alphas_f2[i]) for r_idx in range(35)]
+        for lam in K_bases_2[i]:
+            dot = 0
+            for r_idx, lv in enumerate(lam):
+                if lv:
+                    dot ^= ev[r_idx]
+            assert dot == 0
+            checked_2 += 1
+    assert checked_2 == 182
+
+    # Same check in F_101 (odd char) + exact rank 172 < 175
+    p101 = 101
+    alphas_101 = [1, 2, 3, 4, 5, 6, 7]
+    rows_M101 = []
+    K_bases_101 = []
+    for i in range(7):
+        cols_i = [idx for idx, (t, u, v) in enumerate(vars_idx) if t == i]
+        P_i = [[basis_Z[j][c] % p101 for j in range(35)] for c in cols_i]
+        _, ki = mod_nullspace_inc(P_i, 35, p101)
+        assert len(ki) == 26
+        K_bases_101.append(ki)
+        pws = [pow(alphas_101[i], e, p101) for e in range(5)]
+        for lam in ki:
+            rows_M101.append([(lam[j] * pws[e]) % p101 for j in range(35) for e in range(5)])
+    rk_M101, _ = mod_nullspace_inc(rows_M101, 175, p101)
+    assert rk_M101 == 172 and rk_M101 < 175
+
+    # 4E. Explicit Hall-violation certification on v1's W_hom2 (a=8, d=133 -> ker(D) dim=112 leaves 120 < 126!)
+    mon2 = [(i, j) for i in range(8) for j in range(i, 8)]
+    mon3 = [(i, j, l) for i in range(8) for j in range(i, 8) for l in range(j, 8)]
+    idx3 = {m: i for i, m in enumerate(mon3)}
+    dV = len(mon2)
+    piv_h, ker_h = {}, []
+    for t in range(8):
+        for j, m in enumerate(mon2):
             m2 = tuple(sorted(m + (t,)))
-            col = (1 << j) | (1 << (dV10 + idx3_10[m2]))
-            mask = 1 << (t * dV10 + j)
+            col = (1 << j) | (1 << (dV + idx3[m2]))
+            mask = 1 << (t * dV + j)
             x = col
             while x:
                 b = x.bit_length() - 1
-                if b in piv:
-                    px, pm = piv[b]
+                if b in piv_h:
+                    px, pm = piv_h[b]
                     x ^= px
                     mask ^= pm
                 else:
-                    piv[b] = (x, mask)
+                    piv_h[b] = (x, mask)
                     break
             else:
-                ker10.append(mask)
-    assert len(ker10) == 312
-    pb = {}
-    bm = (1 << dV10) - 1
-    for km in ker10:
-        x = km & bm
+                ker_h.append(mask)
+    assert len(ker_h) == 133
+    # Compute ker(D) inside W_hom2 over F_2 (D(X_u^2) = 0, D(X_u X_v) = X_u + X_v for u != v)
+    piv_D, ker_D = {}, []
+    for r_idx, km in enumerate(ker_h):
+        # 8 coordinates x 8 linear vars = 64-bit syndrome of D(f_t)
+        syn = 0
+        for t in range(8):
+            blk = (km >> (t * dV)) & ((1 << dV) - 1)
+            b = blk
+            while b:
+                lsb = b & -b
+                u, v = mon2[lsb.bit_length() - 1]
+                if u != v:
+                    syn ^= (1 << (t * 8 + u)) ^ (1 << (t * 8 + v))
+                b ^= lsb
+        x, vm = syn, 1 << r_idx
         while x:
             b = x.bit_length() - 1
-            if b in pb:
-                x ^= pb[b]
+            if b in piv_D:
+                px, pm = piv_D[b]
+                x ^= px
+                vm ^= pm
             else:
-                pb[b] = x
+                piv_D[b] = (x, vm)
                 break
-    assert len(pb) == 60 and Fraction(312 - 60, 312) == Fraction(21, 26) > Fraction(8, 10)
-    print("  PASS: W_hom2 (a=8, k=6, d=133, tau=100/133 > 6/8) certified on 800/800 rows in GF(2^16); W^(2) (a=10, d=312, tau=21/26).")
+        else:
+            ker_D.append(vm)
+    assert len(ker_D) == 112
+    # Projection rank of ker(D) on coord 0:
+    pb0 = {}
+    bm0 = (1 << dV) - 1
+    for vm in ker_D:
+        # Combine ker_h vectors in vm
+        km = 0
+        b = vm
+        while b:
+            lsb = b & -b
+            km ^= ker_h[lsb.bit_length() - 1]
+            b ^= lsb
+        x = km & bm0
+        while x:
+            b = x.bit_length() - 1
+            if b in pb0:
+                x ^= pb0[b]
+            else:
+                pb0[b] = x
+                break
+    rk_D0 = len(pb0)
+    dim_Ki_D = 112 - rk_D0
+    assert dim_Ki_D == 85 and 8 * (100 - dim_Ki_D) == 120 < 6 * (133 - 112)  # Hall VIOLATED on W_hom2!
+    print("  PASS: U_35 (n=7, k=5, d=35, tau=26/35) certified unimodular over Z, <chi,chi>=1, exact F_2/F_3/F_5 lattices, 182/182 rows (rk=172); W_hom2 Hall violation 120<126 confirmed.")
 
 
 # =============================================================================
@@ -1041,7 +1406,7 @@ def check_07_sn_monodromy_and_velu():
 # =============================================================================
 
 def check_08_explicit_kummer_gs_tower():
-    print("[Check 08] Section 4, Theorems 4.1-4.2 & Cor 4.1: Distinct Odd-Prime d_j, Kummer-GS Splitting & Cascade")
+    print("[Check 08] Section 4, Theorems 4.1-4.2 & Cor 4.1: Two-Field Decoupling, L|(q-1) Kummer-GS2 & Cascade")
     # 8A. Verify distinct odd primes guarantee phi(d_j)/d_j >= 2/3, whereas composite d=15 violates >= 2/3
     def euler_phi(n):
         res, m, p = n, n, 2
@@ -1059,56 +1424,122 @@ def check_08_explicit_kummer_gs_tower():
     odd_primes = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
     assert all(Fraction(euler_phi(p), p) >= Fraction(2, 3) for p in odd_primes)
 
-    # 8B. Live Kummer-over-GS splitting & genus check at q = 4, L = 15 (odd), n = 2
-    # GS2 tower T_2 over F_{q^2} = F_16: x_2^4 + x_2 = x_1^4 / (x_1^3 + 1), g(T_2) = (q-1)^2 = 9,
-    # zero-pole count z_2 = q^2 = 16 -> Wait: for T_2 (n=2), g(T_2) = (4-1)^2 = 9, and |T_2(F_16)|_Omega = (q^2-q)q = 48.
-    # For F_n = T_n(x_1^{1/L}) with L = q^2 - 1 = 15:
-    # Exact splitting count over F_{16}: x_1 in F_{16}^* \ {roots of x_1^3 = 1} (12 values), wait:
-    # each nonzero alpha in F_{16}^* has exact order dividing 15; for any divisor m | 15, number of elements
-    # of order m is phi(m). Over T_2 (x_2^4 + x_2 = x_1^4/(x_1^3+1)), x_1^3 = 1 are 3 poles (order 1 or 3).
-    # For q = 4, L = 5 (odd prime dividing q^2 - 1 = 15, coprime to q - 1 = 3!):
-    # Every alpha in F_16^* with alpha^3 != 1 (12 values) has alpha^5 in F_4^* (all 3 elements of order 3 excluded
-    # from poles, so 12 values split into 3 of order 15, 3 of order 5, etc.). Let's verify directly in GF(16)!
-    F16 = GF2m(4, (1 << 4) | (1 << 1) | 1)
-    # Count exact split places of F_2 = T_2(x_1^{1/5}) over F_16:
-    # T_2 affine places over Omega: x_1 in F_16 \ {0, roots of x^3=1}, x_2 in F_16 solving x_2^4 + x_2 = x_1^4/(x_1^3+1)
-    T2_pts = []
-    for x1 in range(1, 16):
-        denom = F16.pow(x1, 3) ^ 1
-        if denom == 0:
-            continue
-        rhs = F16.mul(F16.pow(x1, 4), F16.inv(denom))
-        for x2 in range(16):
-            if (F16.pow(x2, 4) ^ x2) == rhs:
-                T2_pts.append((x1, x2))
-    assert len(T2_pts) == (16 - 4) * 4  # 48 = (q^2 - q)*q
-    # In F_2 = T_2(y) with y^5 = x_1: x_1 is a 5th power in F_16^* iff x_1^3 == 1 (3 elements, all excluded from Omega!),
-    # wait: for L = 5 over F_{16}, 5th powers are the 3 cube roots of unity! That's why in Theorem 4.2,
-    # L = prod d_j divides (q^2 - 1) ONLY AFTER extending constant field to F = F_{q^2 * e} (or choosing d_j | (q^2 - 1)/(q - 1) = q + 1)!
-    # Check d = 5 | (q + 1) = 5 for q = 4: over F_16, elements of order dividing 15 with x_1^3 != 1:
-    # Count how many x_1 in Omega have EXACT order 5 (they generate deg-5 places in F_2 = T_2(x_1^{1/5})!):
-    # Actually in Kummer tower y^L = x_1 over F_{q^2}, a place P with x_1(P) = alpha splits into
-    # gcd(L, ord(alpha)) ... wait: y^L - alpha splits over F_{q^2} iff alpha^{(q^2-1)/L} = 1; in general
-    # its residue degree over F_{q^2} is d = L / gcd(L, (q^2-1)/ord(alpha))! Wait: for L = 15 on F_{16},
-    # alpha has order m | 15, so y^{15} - alpha factors into irreducibles of degree m over F_{16} (for m=5: deg 5)!
-    # Verify: for m = 5 (4 elements of order 5 in F_16^*), none satisfy x^3 = 1, so ALL 4 * 4 = 16 places of T_2
-    # stay inert of degree 5 (Wait: 16 / 5? No: y^{15} - alpha = prod_{zeta^3} (y^5 - alpha'), 3 factors of deg 5)!
-    deg5_pts = [pt for pt in T2_pts if F16.pow(pt[0], 5) == 1 and pt[0] != 1]
-    assert len(deg5_pts) == 4 * 4  # 4 = phi(5) values of x_1, each with q=4 lifts x_2!
-    # Check exact genus formula for GS2 (n=2, q=4) + Kummer degree L=5:
-    # g(T_2) = (q - 1)^2 = 9; z_2 = number of places of T_2 over x_1 = 0 (q = 4) and x_1 = inf (1) -> wait:
-    # Over x_1 = 0: x_2^4 + x_2 = 0 has 4 roots (4 rational places of T_2). Over x_1 = inf: 1 place of ramification index q=4.
-    # For y^5 = x_1: totally ramified at x_1 = 0 (4 places, v_P(x_1) = 1) and x_1 = inf (1 place, v_P(x_1) = -4, gcd(4,5)=1).
-    # Riemann-Hurwitz: 2g(F_2) - 2 = 5*(2*9 - 2) + (4 + 1)*(5 - 1) = 80 + 20 = 100 => g(F_2) = 51!
-    # Formula: L*g(T_2) + (L-1)/2 * (z_2 - 1) with z_2 = 5 (4 zeros + 1 pole): 5*9 + 2*(5-1) = 45 + 8? Wait:
-    # 2*(5*9 + 2*(5-1)) - 2 = 2*53 - 2 = 104 vs 100! Wait: z_2 is #zeros + #poles = 5, so
-    # 2g - 2 = L(2g_T - 2) + z*(L-1) => g = L*g_T - L + 1 + z*(L-1)/2 = L*g_T + (L-1)*(z - 2)/2!
-    # Let's check: 5*9 + 2*(5 - 2) = 45 + 6 = 51! EXACT! (And Theorem 4.2 writes (z_n - 1) where z_n = #zeros + 1 = 4 + 1? No, z_n = q^{n-1} zeros + q^{n-1} poles in general, so z_n - 2 <= z_n - 1 is an upper bound!)
-    g_T2, L_k, z_tot = 9, 5, 5
-    g_F2 = L_k * g_T2 + ((L_k - 1) * (z_tot - 2)) // 2
-    assert 2 * g_F2 - 2 == L_k * (2 * g_T2 - 2) + z_tot * (L_k - 1) and g_F2 == 51
+    # 8B. Contrast L | (q^2 - 1) FAILURE vs L | (q - 1) ZERO-REMAINDER SPLITTING!
+    # At q = 4, L = 15 (L | q^2 - 1, NOT L | q - 1): Omega = {e in Z/15 : 5 \nmid e}, while S_3 = {5, 10} -> |S_3 cap Omega| = 0!
+    q_bad, L_bad = 4, 15
+    S3_bad_omega = [e for e in range(q_bad * q_bad - 1) if e % (q_bad + 1) != 0 and (L_bad // math.gcd(L_bad, e)) == 3]
+    assert len(S3_bad_omega) == 0
 
-    # 8C. Repaired Monument 1 -> Monument 3 Cascade (exact effective gap eps_eff = 5*eps/8!)
+    # At q = 16, L = 15 (L | q - 1, gcd(L, q + 1) = gcd(15, 17) = 1): exact |S_m cap Omega| = (phi(m)/L)*(q^2 - q)!
+    q_ok, L_ok = 16, 15
+    for m_div in (1, 3, 5, 15):
+        cnt = sum(1 for e in range(q_ok * q_ok - 1) if e % (q_ok + 1) != 0 and (L_ok // math.gcd(L_ok, e)) == m_div)
+        assert cnt == (euler_phi(m_div) * (q_ok * q_ok - q_ok)) // L_ok
+
+    # 8C. Exact degree-weighted genus g(F_n) = L*g(T_n) + ((L-1)/2)*(Z_n - 1) and Shum subcode dim >= R*N_n
+    # Check q=4, L=5, n=2 (g(T_2)=9, Z_2=4 -> g=51) and q=16, L=15, n=2 (g(T_2)=225, Z_2=16 -> g=3480)
+    assert 5 * 9 + ((5 - 1) * (4 - 1)) // 2 == 51
+    assert 15 * 225 + ((15 - 1) * (16 - 1)) // 2 == 3480
+    # Verify Shum subcode exact floor-sum lower bound across parameter grid
+    for L_t, s_dir_t, eps_t, R_t in [(15, 2, 0.25, 0.25), (105, 3, 0.20, 0.50), (1155, 4, 0.15, 0.125)]:
+        m0 = 1
+        ord2 = 1
+        while (1 << ord2) % L_t != 1:
+            ord2 += 1
+        k_mul = 1
+        while (1 << (k_mul * ord2)) < (16 * L_t) / (eps_t * s_dir_t) + 2:
+            k_mul += 1
+        qt = 1 << (k_mul * ord2)
+        assert (qt - 1) % L_t == 0 and math.gcd(L_t, qt + 1) == 1
+        for n_lvl in (2, 3):
+            Mn = (2 * (qt - 1) * (qt ** n_lvl)) // 3
+            Nn = s_dir_t * Mn
+            un = int((R_t + eps_t / 8.0) * Nn)
+            g_Tn = (qt ** (n_lvl // 2) - 1) ** 2 if n_lvl % 2 == 0 else (qt ** ((n_lvl + 1) // 2) - 1) * (qt ** ((n_lvl - 1) // 2) - 1)
+            dim_lb = sum(((un - b * (qt ** (n_lvl - 1))) // L_t) + 1 - g_Tn for b in range(L_t))
+            g_max = L_t * g_Tn + ((L_t - 1) * (qt ** (n_lvl - 1) - 1)) // 2
+            assert dim_lb == un + 1 - g_max and dim_lb >= math.ceil(R_t * Nn)
+            assert Fraction(g_max, Nn) <= Fraction(1, 8) * Fraction(int(round(eps_t * 1000)), 1000)
+
+    # 8D. Live exact GF(2^{120}) Two-Field Decoupling Audit on F_2 = T_2(x_1^{1/15}) over K = F_{256}, F = F_{2^{120}}
+    F120 = GF2m(120, (1 << 120) | 0x1b)
+    def frob_tbl(F, k_steps):
+        img = 2
+        for _ in range(k_steps):
+            img = F.mul(img, img)
+        tbl, cur = [0] * F.m, 1
+        for i in range(F.m):
+            tbl[i] = cur
+            cur = F.mul(cur, img)
+        return tbl
+    def apply_tbl(tbl, x):
+        res = 0
+        while x:
+            lsb = x & -x
+            res ^= tbl[lsb.bit_length() - 1]
+            x ^= lsb
+        return res
+    frob_K = frob_tbl(F120, 8)
+    sig1 = frob_tbl(F120, 40)  # moves deg-3, fixes deg-5
+    sig2 = frob_tbl(F120, 24)  # fixes deg-3, moves deg-5
+    exp_K = ((1 << 120) - 1) // 255
+    g_K = next(c for tr in range(2, 200) for c in [F120.pow(tr, exp_K)] if c > 1 and all(F120.pow(c, 255 // pf) != 1 for pf in (3, 5, 17)))
+    assert apply_tbl(frob_K, g_K) == g_K
+    K_pows, cur = [1] * 255, 1
+    for e in range(255):
+        K_pows[e] = cur
+        cur = F120.mul(cur, g_K)
+    K_dlog = {v: e for e, v in enumerate(K_pows)}
+    r3 = next(F120.pow(c, pow(K_dlog[c3], -1, 255)) for tr in range(2, 200)
+              for c in [F120.pow(tr, ((1 << 120) - 1) // 765)] for c3 in [F120.pow(c, 3)]
+              if c3 in K_dlog and math.gcd(K_dlog[c3], 255) == 1)
+    r5 = next(F120.pow(c, pow(K_dlog[c5], -1, 255)) for tr in range(2, 200)
+              for c in [F120.pow(tr, ((1 << 120) - 1) // 1275)] for c5 in [F120.pow(c, 5)]
+              if c5 in K_dlog and math.gcd(K_dlog[c5], 255) == 1)
+    assert F120.pow(r3, 3) == g_K and apply_tbl(sig1, r3) != r3 and apply_tbl(sig2, r3) == r3
+    assert F120.pow(r5, 5) == g_K and apply_tbl(sig2, r5) != r5 and apply_tbl(sig1, r5) == r5
+    om5, om3 = K_pows[51], K_pows[85]
+    rhs_x2 = {}
+    for x2 in [0] + K_pows:
+        rhs_x2.setdefault(F120.pow(x2, 16) ^ x2, []).append(x2)
+    pts3, pts5 = [], []
+    for e in range(255):
+        if e % 17 == 0:
+            continue
+        x1 = K_pows[e]
+        rhs = F120.mul(F120.pow(x1, 16), F120.inv(F120.pow(x1, 15) ^ 1))
+        x2s = rhs_x2[rhs]
+        assert len(x2s) == 16
+        if e % 5 == 0 and e % 3 != 0:
+            zb = F120.pow(r3, e // 5)
+            for t in range(5):
+                z = F120.mul(F120.pow(om5, t), zb)
+                for x2 in x2s:
+                    pts3.append((z, x1, x2))
+        elif e % 3 == 0 and e % 5 != 0:
+            zb = F120.pow(r5, e // 3)
+            for t in range(3):
+                z = F120.mul(F120.pow(om3, t), zb)
+                for x2 in x2s:
+                    pts5.append((z, x1, x2))
+    assert len(pts3) == 2560 and len(pts5) == 3072
+    P_eval = pts3[:2560] + pts5[:2560]  # N = 5120 balanced (2560 deg-3 + 2560 deg-5)
+    # Verify exact Galois movement counts on P_eval
+    m1 = sum(1 for z, x1, x2 in P_eval if apply_tbl(sig1, z) != z)
+    m2 = sum(1 for z, x1, x2 in P_eval if apply_tbl(sig2, z) != z)
+    assert m1 == 2560 and m2 == 2560
+    # Verify Theorem 4.1 on adversarial e=2 K-scalar & F-scalar F_2-subspaces (d_min(2) = 3 <= min(3, 5)!)
+    z0_a, z0_b = pts3[0][0], pts5[0][0]
+    W_eval = [[z ^ z0_a for z, _, _ in P_eval], [F120.mul(z, z) ^ F120.mul(z0_b, z0_b) for z, _, _ in P_eval]]
+    ker_tot = 0
+    for i in range(len(P_eval)):
+        a_v, b_v = W_eval[0][i], W_eval[1][i]
+        rk = (1 if a_v else 0) + (1 if (b_v and b_v != a_v) else 0)
+        ker_tot += 2 - rk
+    # u_eff = pole order of z^2 = 2 * q = 32; tau_W(2) <= 32 / 5120 = 0.00625!
+    assert Fraction(ker_tot, 2 * 5120) <= Fraction(32, 5120)
+
+    # 8E. Repaired Monument 1 -> Monument 3 Cascade (exact effective gap eps_eff = 5*eps/8!)
     cascade_expected = [
         (0.25, 412, 447.5),
         (0.20, 661, 665.8),
@@ -1130,7 +1561,7 @@ def check_08_explicit_kummer_gs_tower():
         red = prior_sdir / sdir_true
         assert sdir_true == exp_sdir, f"s_dir mismatch at eps={eps}: {sdir_true} vs {exp_sdir}"
         assert abs(red - exp_red) < 0.2, f"reduction mismatch at eps={eps}: {red:.1f} vs {exp_red}"
-    print("  PASS: Odd-prime phi(d)/d >= 2/3, Kummer-GS genus/splitting (g=51), and 447.5x..10,014.4x cascade verified.")
+    print("  PASS: Odd-prime phi(d)/d>=2/3, L|(q-1) splitting vs q=4 fail, genus 3480, Shum dim, live GF(2^120) N=5120 audit, and 447.5x..10,014.4x cascade.")
 
 
 # =============================================================================

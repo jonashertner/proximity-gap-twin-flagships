@@ -2,7 +2,7 @@
 """
 Standalone Reproducible Verification Suite for:
   "When Asymptotics Give Zero Bits: Concrete Proximity Gaps,
-   Metal-GPU Sub-Hermitian AG-WHIR, and the Post-Quantum Laptop Proof-Size Frontier"
+   Metal-GPU Sub-Hermitian AG-WHIR, and Audited Hash- vs. Lattice-Based Laptop Proof Sizes"
   by Jonas Hertner (December 2026, ORCID 0009-0009-4575-8521).
 
 Zero external dependencies (Python 3 standard library only).
@@ -52,7 +52,7 @@ PART IV: Strict-O(N) Prover Limits and Evaluation-Constrained Universal Johnson 
      failure plus live KoalaBear ISD non-collapse, and deterministic MDS
      RS-ListLigero (37.73 / 55.18 KiB at N_code = 2^{20}).
 
-PART V: Complete 128-Bit Post-Quantum Laptop Proof-Size Frontier
+PART V: Audited 128-Bit Post-Quantum Lattice, Syndrome, and DV Trade-Offs
  20. Q-128 BKZ-484 Ajtai wire law, standalone Power2Round HNF-MSIS, octic prime
      q = 268,435,313 exact Fraction LLL and Fincke-Pohst sphere proof, binary-tower
      ramification and Quadratic Reciprocity, live multi-limb r_0 forgery, g_ij
@@ -3873,10 +3873,418 @@ def verify_part5_pq_laptop_frontier():
     )
 
 
+
+
+# ==============================================================================
+# V2 REVISION CHECKS (CHECKS 40 TO 43):
+#   40. Table 11 exact Commit-Phase vs Query-Phase vs Overall Combined FRI Soundness
+#   41. Proposition 3 full 3-tier architectural lower bounds (unrestricted m, AM-GM,
+#       Round-0-only any-Merkle-IOPP, Full-Capacity WHIR L1, and Johnson-WHIR L1 at
+#       both R0=1/16 and R0=1/8 under Expected and Worst-Case Merkle accounting)
+#   42. Strictly Equal-Message-Size Table 16 & Table 17 (K = 2^16, 2^21, 2^24, 2^25, 2^28)
+#       including T_27 (2^24 @ R=1/8), T_28 (2^24 @ R=1/16), 8x-Int T_28 (2^28 @ R=1/8),
+#       equal-payload Binius-32, Fair ListBlaze, UD Blaze-RAA, and RS-ListLigero
+#   43. Part V exact non-asymptotic Rank-Metric surjection & Hamming Chernoff proofs
+# ==============================================================================
+
+def verify_v2_revisions():
+    print("\n" + "=" * 96)
+    print("V2 REVISION CHECKS: TABLE 11 OVERALL SOUNDNESS, SCOPED PROP 3, EQUAL-MESSAGE TABLES 16 & 17")
+    print("=" * 96)
+
+    # Check 40: Table 11 exact commit-phase (uniform & geometric) vs query-phase vs overall combined soundness
+    log2_kb = math.log2(KB_P)
+    log2_gl = math.log2(GL_P)
+    t11_expected = [
+        # (lbl, lF, R, eps, s, n, L, a0, q_c, pow_b, e_unif, e_geom, e_qry, e_ov_geom, e_ov_unif)
+        ("KB-E5 R=1/4 d=0.600", 5 * log2_kb, 0.25,  0.15,  128, 8192,  5,  7783,  97,  0.0, 135.67, 137.83, 128.23, 128.23, 128.22),
+        ("KB-E5 R=1/4 d=0.650", 5 * log2_kb, 0.25,  0.10,  256, 4096, 10, 13424,  85,  0.0, 135.63, 137.32, 128.74, 128.73, 128.73),
+        ("KB-E5 R=1/4 d=0.700", 5 * log2_kb, 0.25,  0.05, 1024, 1024, 44, 50074,  74,  0.0, 135.08, 135.89, 128.54, 128.53, 128.52),
+        ("KB-E5 R=1/8 d=0.775", 5 * log2_kb, 0.125, 0.10,  256, 4096, 12,  8373,  60,  0.0, 135.55, 137.75, 129.12, 129.12, 129.10),
+        ("KB-E5 R=1/8 d=0.825", 5 * log2_kb, 0.125, 0.05,  512, 2048, 37, 83267,  51,  0.0, 134.20, 135.02, 128.24, 128.23, 128.22),
+        ("KB-E5 R=1/2 d=0.400", 5 * log2_kb, 0.50,  0.10,  512, 2048,  7,  6225, 174,  0.0, 137.16, 138.61, 128.23, 128.23, 128.23),
+        ("KB-E4 R=1/4 d=0.650", 4 * log2_kb, 0.25,  0.10,  256, 4096, 10, 13424,  85, 24.0, 128.64, 130.33, 128.74, 128.33, 127.69),
+        ("GL-E3 R=1/4 d=0.650", 3 * log2_gl, 0.25,  0.10,  256, 4096, 10, 13424,  85,  0.0, 172.68, 174.38, 128.74, 128.74, 128.74),
+        ("GL-E3 R=1/4 d=0.700", 3 * log2_gl, 0.25,  0.05, 1024, 1024, 44, 50074,  74,  0.0, 172.14, 172.94, 128.54, 128.54, 128.54),
+    ]
+    for lbl, lF, R, eps, s, n, L, a0, qc, pow_b, eu, eg, eq, eog, eou in t11_expected:
+        n_rnds = int(round(math.log2(n)))
+        b_unif = lF - math.log2(n_rnds * (n * L + a0)) + pow_b
+        b_geom = lF - math.log2((n - 1) * L + n_rnds * a0) + pow_b
+        b_qry = -qc * math.log2(R + eps)
+        b_ov_geom = -math.log2(2.0 ** (-b_geom) + 2.0 ** (-b_qry))
+        b_ov_unif = -math.log2(2.0 ** (-b_unif) + 2.0 ** (-b_qry))
+        assert abs(b_unif - eu) < 0.01 and abs(b_geom - eg) < 0.01
+        assert abs(b_qry - eq) < 0.01
+        assert abs(b_ov_geom - eog) < 0.01 and abs(b_ov_unif - eou) < 0.01
+        assert b_ov_geom > 128.0  # Every row strictly > 128b overall under exact geometric sum
+    # Confirm KB-E4 with q=86 also clears 128b under the looser uniform commit bound
+    b_unif_e4 = 4 * log2_kb - math.log2(12 * (4096 * 10 + 13424)) + 24.0
+    b_qry_86 = -86 * math.log2(0.35)
+    assert -math.log2(2.0 ** (-b_unif_e4) + 2.0 ** (-b_qry_86)) > 128.1
+    mark_pass("Check 40 (Table 11 Commit vs Overall Soundness): 9/9 rows exact (geom commit 130.33b to 174.38b; overall combined 128.23b to 129.12b)")
+
+    # Shared Merkle & WHIR primitives for Checks 41 & 42
+    H_B = 32
+
+    def dedup_merkle(h, q):
+        if q <= 0 or h <= 0 or q >= (1 << h):
+            return 0
+        d0 = (q - 1).bit_length()
+        if d0 >= h:
+            return (1 << h) - q
+        return q * (h - d0) + ((1 << d0) - q)
+
+    def exp_merkle_sibs(n_leaves, q):
+        if n_leaves <= 1 or q <= 0:
+            return 0.0
+        H = int(math.ceil(math.log2(n_leaves)))
+        tot = 0.0
+        for ell in range(1, H + 1):
+            p_n = 2.0 ** (-ell)
+            p_p = 2.0 * p_n
+            t1 = (1.0 - p_n) ** q
+            t2 = 0.0 if p_p >= 1.0 else (1.0 - p_p) ** q
+            tot += (2.0 ** ell) * (t1 - t2)
+        return tot
+
+    def q_bits(rej, tb):
+        return math.ceil(tb / (-math.log2(1.0 - rej)))
+
+    def size_rs_whir_mode(N_msg, R0, k_fold, qb, ext_b, base_b, wc=False, cap_oracle=False):
+        arity = 1 << k_fold
+        deg, dom, R = N_msg, int(round(N_msg / R0)), R0
+        tot, rnd = 0.0, 0
+        while deg > 64 and rnd <= 12:
+            delta = (1.0 - R) if cap_oracle else max(0.01, 1.0 - math.sqrt(R) - 0.005)
+            qi = q_bits(delta, qb)
+            nl = max(1, dom // arity)
+            eb = base_b if rnd == 0 else ext_b
+            tot += H_B + 2 * ext_b + k_fold * 3 * ext_b
+            if wc:
+                h_i = int(round(math.log2(nl)))
+                tot += qi * arity * eb + dedup_merkle(h_i, qi) * H_B
+            else:
+                qe = nl * (1.0 - (1.0 - 1.0 / nl) ** qi)
+                tot += qe * arity * eb + exp_merkle_sibs(nl, qi) * H_B
+            deg //= arity
+            dom = max(arity, dom // (arity // 2))
+            R /= 2.0
+            rnd += 1
+        return (tot + deg * ext_b) / 1024.0
+
+    def best_whir_l1(N_msg, qb, ext_b, wc=False, cap_oracle=False):
+        R0s = (0.5, 0.25, 0.125, 0.0625) if cap_oracle else (0.25, 0.125, 0.0625)
+        kfs = (1, 2, 3, 4, 5) if cap_oracle else (2, 3, 4, 5)
+        return min(size_rs_whir_mode(N_msg, R0, kf, qb, ext_b, ext_b, wc, cap_oracle) for R0 in R0s for kf in kfs)
+
+    def l1_round0_info_floor(S_enc, qb, ext_b=24):
+        best = 1e18
+        for R1 in (0.5, 0.25, 0.125, 0.0625, 0.03125):
+            n1 = int(round(S_enc / R1))
+            q1 = q_bits(1.0 - R1, qb)
+            for log_a in range(0, 10):
+                a1 = 1 << log_a
+                if a1 > n1:
+                    break
+                nl = max(1, n1 // a1)
+                qe = nl * (1.0 - (1.0 - 1.0 / nl) ** q1)
+                cost = (H_B + qe * a1 * ext_b + exp_merkle_sibs(nl, q1) * H_B) / 1024.0
+                if cost < best:
+                    best = cost
+        return best
+
+    # Check 41: Proposition 3 multi-tier architectural lower bounds over ALL unrestricted m in [1, K/64]
+    exp_r0_only = {16: 20.43, 21: 28.55, 24: 33.43, 25: 35.05, 28: 39.93}
+    exp_cap_rec = {16: 37.16, 21: 66.22, 24: 84.46, 25: 89.44, 28: 109.10}
+    exp_fl16_B_e = {16: 54.88, 20: 90.10, 21: 104.59, 24: 135.38, 25: 146.03, 28: 181.07}
+    exp_fl16_B_w = {16: 58.43, 20: 94.59, 21: 109.09, 24: 140.74, 25: 152.17, 28: 187.89}
+    exp_fl16_A_e = {16: 61.22, 20: 100.83, 21: 117.33, 24: 152.16, 25: 164.08, 28: 203.82}
+    exp_fl8_B_e  = {16: 57.89, 20: 96.55, 21: 110.86, 24: 144.30, 25: 152.91, 28: 189.73}
+    exp_fl8_B_w  = {16: 61.68, 20: 101.27, 21: 116.45, 24: 150.67, 25: 159.27, 28: 196.77}
+    exp_fl8_A_e  = {16: 64.43, 20: 107.84, 21: 124.09, 24: 161.81, 25: 171.48, 28: 213.22}
+
+    for logK in (16, 20, 21, 24, 25, 28):
+        K = 1 << logK
+        # Tier (2a) & (2b) at 16b PoW
+        if logK in exp_r0_only:
+            q0_16 = q_bits(0.9375, 115.0)
+            b_r0 = b_cap = 1e18
+            for lm in range(0, logK - 5):
+                m = 1 << lm
+                k = K // m
+                n0 = 16 * k
+                qe = n0 * (1.0 - (1.0 - 1.0 / n0) ** q0_16)
+                l0 = (H_B + qe * m * 2 + exp_merkle_sibs(n0, q0_16) * H_B) / 1024.0
+                S8 = max(1 << 12, 8 * k)
+                b_r0 = min(b_r0, l0 + l1_round0_info_floor(S8, 115.0, 24))
+                b_cap = min(b_cap, l0 + (int(math.ceil(math.log2(S8))) * 72) / 1024.0 + best_whir_l1(S8, 115.0, 24, False, True))
+            assert abs(b_r0 - exp_r0_only[logK]) < 0.02
+            assert abs(b_cap - exp_cap_rec[logK]) < 0.02
+        # Tier (2c): Johnson-WHIR L1 at R0=1/16 & R0=1/8 over ALL power-of-2 m in [1, K/64]
+        for R0, th, e_A, e_Be, e_Bw in [
+            (0.0625, 0.9375, exp_fl16_A_e[logK], exp_fl16_B_e[logK], exp_fl16_B_w[logK]),
+            (0.125,  0.875,  exp_fl8_A_e[logK],  exp_fl8_B_e[logK],  exp_fl8_B_w[logK]),
+        ]:
+            for qb, wc, target in [(131.0, False, e_A), (115.0, False, e_Be), (115.0, True, e_Bw)]:
+                q0 = q_bits(th, qb)
+                best_all = best_sub = 1e18
+                for lm in range(0, logK - 5):
+                    m = 1 << lm
+                    k = K // m
+                    n0 = int(round(k / R0))
+                    if wc:
+                        h0 = int(round(math.log2(n0)))
+                        l0 = (H_B + 72 + q0 * m * 2 + dedup_merkle(h0, q0) * H_B) / 1024.0
+                    else:
+                        qe = n0 * (1.0 - (1.0 - 1.0 / n0) ** q0)
+                        l0 = (H_B + 72 + qe * m * 2 + exp_merkle_sibs(n0, q0) * H_B) / 1024.0
+                    S8 = max(1 << 12, 8 * k)
+                    val = l0 + (int(math.ceil(math.log2(S8))) * 72) / 1024.0 + best_whir_l1(S8, qb, 24, wc, False)
+                    best_all = min(best_all, val)
+                    if 32 <= m <= 2048:
+                        best_sub = min(best_sub, val)
+                assert abs(best_all - target) < 0.02
+                assert abs(best_all - best_sub) < 1e-9  # Unrestricted m matches [32, 2048]!
+    mark_pass("Check 41 (Scoped Prop 3 3-Tier Lower Bounds): Unrestricted m=[1,K/64] exact across Round-0-only, Cap-WHIR, & J-WHIR (R0=1/16 & 1/8, Exp & WC)")
+
+    # Check 42: Strictly Equal-Message-Size Table 16 & Table 17 (K = 2^16, 2^21, 2^24, 2^25, 2^28)
+    def exact_2610_mca_bits(n, m, g, delta, k_fold, log2_Fext):
+        if m < max(1, 2 * g - 1):
+            return None
+        rho = m / n
+        e = int(math.floor(delta * n))
+        eta = 1.0 - math.sqrt(rho) - (e / n)
+        if eta <= 1e-6 or n - m - e <= 0:
+            return None
+        s = math.ceil(2.0 * math.sqrt(rho) / eta) + 2
+        N_int = math.ceil((s + 1) * math.sqrt(m * n)) + g - 1
+        DY = (N_int - g) // m
+        if DY < 1:
+            return None
+        ell, mult = 1, k_fold
+        DZ = ell * s * DY
+        denom_J = ((n - e) ** 2) / n - m
+        if denom_J <= 0:
+            return None
+        L_J = (n - m) / denom_J
+        Be = (2 * DY + 1) * DZ + ((n - m) / (n - m - e)) * (4 * m * DY * DZ + ell * DY) + ell * DY * (e + 1)
+        alg_num = mult * (Be + ell * L_J) + 2 * k_fold + 512
+        alg_bits = log2_Fext - math.log2(alg_num)
+        ood_bits = (2.0 * (log2_Fext - math.log2(max(1, m))) - math.log2(0.5 * L_J * (L_J - 1) + 1e-12)) if L_J > 1 else 999.0
+        return -math.log2(2.0 ** (-alg_bits) + 2.0 ** (-ood_bits))
+
+    def opt_delta_exact(n, m, g, k_fold, log2_Fext, target_bits):
+        if m < max(1, 2 * g - 1) or m / n >= 0.96:
+            return None
+        max_d = 1.0 - math.sqrt(m / n) - 1e-5
+        if max_d <= 0.02:
+            return None
+        b_lo = exact_2610_mca_bits(n, m, g, 0.01, k_fold, log2_Fext)
+        if b_lo is None or b_lo < target_bits:
+            return None
+        lo, hi, best_d, best_b = 0.01, max_d, 0.01, b_lo
+        for _ in range(36):
+            mid = 0.5 * (lo + hi)
+            b = exact_2610_mca_bits(n, m, g, mid, k_fold, log2_Fext)
+            if b is not None and b >= target_bits:
+                best_d, best_b, lo = mid, b, mid
+            else:
+                hi = mid
+        return best_d, best_b
+
+    def g_subherm(logN):
+        def g_fn(rnd, Nc, sched):
+            k_done = sum(int(round(math.log2(sched[j]))) for j in range(rnd))
+            if logN == 20:
+                return 0 if k_done >= 4 else ((16 >> k_done) - 1) * 256 // 2
+            if logN == 24:
+                return 0 if k_done >= 8 else ((256 >> k_done) - 1) * 256 // 2
+            if logN == 27:
+                kd = k_done + 1  # 1-step y2 quotient of T_28
+                if kd < 4:
+                    dy2 = 16 >> kd
+                    return 1 + dy2 * (32640 - 1) + (dy2 - 1) * 66050 // 2
+                if kd < 12:
+                    return ((256 >> (kd - 4)) - 1) * 256 // 2
+                return 0
+            if logN == 28:
+                if k_done == 0:
+                    return 1017600
+                if k_done < 4:
+                    dy2 = 16 >> k_done
+                    return 1 + dy2 * (32640 - 1) + (dy2 - 1) * 66050 // 2
+                if k_done < 12:
+                    return ((256 >> (k_done - 4)) - 1) * 256 // 2
+                return 0
+            return 0
+        return g_fn
+
+    def sim_whir_eq(logN, R0, base_B, ext_B, log2_Fext, g_fn, sched, pow_bits=16, rect_mult=2, interleaved_rows=1, exp_mode=False):
+        N_cur, M_cur = 1 << logN, int(round((1 << logN) * R0))
+        tmp_M, nr = M_cur, 0
+        while tmp_M > 64 and nr < len(sched):
+            tmp_M //= sched[nr]
+            nr += 1
+        pad = math.ceil(math.log2(max(nr, 1))) + 2
+        t_mca, t_qry = 128 + pad, 128 + pad - pow_bits
+        tot_l = tot_m = tot_sc = 0.0
+        for i in range(nr):
+            s = sched[i]
+            kf = int(round(math.log2(s)))
+            if i == 0 and interleaved_rows > 1:
+                if s < interleaved_rows:
+                    return None
+                eff_n = N_cur // interleaved_rows
+                g_i = g_fn(i, eff_n, sched)
+                eff_m = int(round(eff_n * (M_cur / N_cur))) + rect_mult * g_i
+                if g_i > 0 and eff_m < 2 * g_i - 1:
+                    return None
+            else:
+                eff_n = N_cur
+                g_i = g_fn(i, N_cur, sched)
+                eff_m = M_cur + rect_mult * g_i
+                if g_i > 0 and eff_m < 2 * g_i - 1:
+                    return None
+            res = opt_delta_exact(eff_n, eff_m, g_i, kf, log2_Fext, t_mca)
+            if res is None:
+                return None
+            delta, _ = res
+            q_i = math.ceil(t_qry / (-math.log2(1.0 - delta)))
+            n_leaves = max(1, N_cur // s)
+            h_i = int(round(math.log2(n_leaves)))
+            eb = base_B if i == 0 else ext_B
+            if exp_mode:
+                qe = n_leaves * (1.0 - (1.0 - 1.0 / n_leaves) ** q_i)
+                l_i = qe * s * eb
+                m_i = exp_merkle_sibs(n_leaves, q_i) * H_B
+            else:
+                l_i = q_i * s * eb
+                m_i = dedup_merkle(h_i, q_i) * H_B
+            sc_i = H_B + (2 * kf + 2) * ext_B
+            tot_l += l_i; tot_m += m_i; tot_sc += sc_i
+            M_cur //= s
+            N_cur = max(s, N_cur // (s // 2))
+        fin_B = max(1, M_cur) * ext_B
+        return (tot_l + tot_m + tot_sc + fin_B) / 1024.0
+
+    def best_eq(fn, s0s=(16, 32, 64, 128), s1s=(4, 8, 16)):
+        vals = [fn([s0] + [s1] * 10) for s0 in s0s for s1 in s1s]
+        return min(v for v in vals if v is not None)
+
+    # Verify exact equal-message-size AG-WHIR & Binius-32 across K = 2^16, 2^21, 2^24, 2^25, 2^28 (16b PoW, Exp & WC)
+    eq_whir_checks = [
+        ("C20 AG (K=2^16, R=1/16)",         lambda e: best_eq(lambda sc: sim_whir_eq(20, 0.0625, 2, 24, 192.0, g_subherm(20), sc, 16, 2, 1, e)), 43.82, 46.62),
+        ("H256 AG (K=2^21, R=1/8)",         lambda e: best_eq(lambda sc: sim_whir_eq(24, 0.125,  2, 24, 192.0, g_subherm(24), sc, 16, 2, 1, e)), 101.53, 107.23),
+        ("T27 AG (K=2^24, R=1/8)",          lambda e: best_eq(lambda sc: sim_whir_eq(27, 0.125,  2, 24, 192.0, g_subherm(27), sc, 16, 2, 1, e)), 139.06, 145.77),
+        ("T28 AG (K=2^24, R=1/16)",         lambda e: best_eq(lambda sc: sim_whir_eq(28, 0.0625, 2, 24, 192.0, g_subherm(28), sc, 16, 2, 1, e)), 121.82, 127.36),
+        ("T28 AG (K=2^25, R=1/8)",          lambda e: best_eq(lambda sc: sim_whir_eq(28, 0.125,  2, 24, 192.0, g_subherm(28), sc, 16, 2, 1, e)), 149.23, 155.94),
+        ("Int-8x T28 AG (K=2^28, R=1/8)",   lambda e: best_eq(lambda sc: sim_whir_eq(31, 0.125,  2, 24, 192.0, lambda i, Nc, s: 1017600 if i == 0 else g_subherm(28)(i, Nc, [s[0] // 8] + s[1:]), sc, 16, 2, 8, e), (32, 64, 128, 256)), 187.45, 194.94),
+        ("Binius-32 eq-bytes (K=2^24,1/8)", lambda e: best_eq(lambda sc: sim_whir_eq(26, 0.125,  4, 24, 192.0, lambda i, N, s: 0, sc, 16, 1, 1, e)), 136.99, 143.59),
+        ("Binius-32 eq-bytes (K=2^25,1/8)", lambda e: best_eq(lambda sc: sim_whir_eq(27, 0.125,  4, 24, 192.0, lambda i, N, s: 0, sc, 16, 1, 1, e)), 146.92, 153.52),
+        ("Binius-32 eq-bytes (K=2^28,1/8)", lambda e: best_eq(lambda sc: sim_whir_eq(30, 0.125,  4, 24, 192.0, lambda i, N, s: 0, sc, 16, 1, 1, e)), 184.76, 192.14),
+        ("Binius-32 eq-bytes (K=2^28,1/16)",lambda e: best_eq(lambda sc: sim_whir_eq(31, 0.0625, 4, 24, 192.0, lambda i, N, s: 0, sc, 16, 1, 1, e)), 160.63, 166.73),
+    ]
+    for lbl, fn, e_exp, e_wc in eq_whir_checks:
+        assert abs(fn(True) - e_exp) < 0.02 and abs(fn(False) - e_wc) < 0.02
+
+    # Verify Fair ListBlaze, UD Blaze-RAA (theta=0.26), and RS-ListLigero across K = 2^16, 2^21, 2^24, 2^25, 2^28
+    def opt_theta_eq(Delta, k_fold, mu_t, n0, log2_F, target_alg):
+        j_max = 1.0 - math.sqrt(1.0 - Delta)
+        t_ev = 3 + k_fold
+        def ok(th):
+            denom = (1.0 - th) ** 2 - (1.0 - Delta)
+            if denom <= 1e-12:
+                return False
+            Lj = max(1, math.floor((Delta - th) / denom))
+            Al = 3.0 * math.log2(Lj) + t_ev * math.log2(mu_t) - math.log2(6.0)
+            Bl = 2.0 * math.log2(Lj) + t_ev * math.log2(mu_t) - 1.0
+            ex = sum(2.0 ** (Al / b - log2_F * k_fold / b) for b in range(1, k_fold + 1))
+            ey = sum(2.0 ** (Bl / b - log2_F * (2 + k_fold) / b) for b in range(1, k_fold + 1))
+            tot = (k_fold + 1) * (ex + ey) + (k_fold * n0 + (t_ev - 1) * Lj) / (2.0 ** log2_F) + (Lj * (Lj - 1) / 2.0) * ((mu_t / (2.0 ** log2_F)) ** t_ev)
+            return (-math.log2(tot)) >= target_alg
+        lo, hi = 0.01, j_max - 1e-5
+        if not ok(lo):
+            return None
+        for _ in range(42):
+            mid = 0.5 * (lo + hi)
+            if ok(mid):
+                lo = mid
+            else:
+                hi = mid
+        return lo
+
+    def eval_lb_eq(N_msg, R0, Delta0, qb, ext_b, base_b, log2_F, enc_mult, direct=False, wc=False, fixed_th=None):
+        mu_t = int(round(math.log2(N_msg)))
+        best = 1e18
+        for lm in range(0, mu_t - 5):
+            m = 1 << lm
+            k = N_msg // m
+            n0 = int(round(k / R0))
+            km = lm
+            th = fixed_th if fixed_th is not None else opt_theta_eq(Delta0, km, mu_t, n0, log2_F, 131.0)
+            if th is None:
+                continue
+            q0 = q_bits(th, qb)
+            t_ev = 3 + km
+            if wc:
+                h0 = int(round(math.log2(n0)))
+                l0 = H_B + (t_ev + t_ev * km + 2 * km + 2) * ext_b + q0 * m * base_b + dedup_merkle(h0, q0) * H_B
+            else:
+                qe = n0 * (1.0 - (1.0 - 1.0 / n0) ** q0)
+                l0 = H_B + (t_ev + t_ev * km + 2 * km + 2) * ext_b + qe * m * base_b + exp_merkle_sibs(n0, q0) * H_B
+            if direct:
+                tot = (l0 + k * ext_b) / 1024.0
+            else:
+                S_enc = max(1 << 12, int(round(enc_mult * k)))
+                tot = (l0 + int(math.ceil(math.log2(S_enc))) * 3 * ext_b) / 1024.0 + best_whir_l1(S_enc, qb, ext_b, wc, False)
+            best = min(best, tot)
+        return best
+
+    for logK, e_lb_e, e_lb_w, e_ud, e_rs in [
+        (16,  93.69, 100.19, 126.18,   37.73),
+        (21, 154.12, 161.45, 218.91,  157.53),
+        (24, 194.78, 202.89, 273.12,  414.34),
+        (25, 211.40, 218.73, 292.59,  576.17),
+        (28, 253.07, 261.18, 348.36, 1595.13),
+    ]:
+        K = 1 << logK
+        assert abs(eval_lb_eq(K, 0.125, 0.78, 115.0, 24, 2, 192.0, 16.0, False, False) - e_lb_e) < 0.05
+        assert abs(eval_lb_eq(K, 0.125, 0.78, 115.0, 24, 2, 192.0, 16.0, False, True)  - e_lb_w) < 0.05
+        assert abs(eval_lb_eq(K, 0.125, 0.78, 115.0, 24, 2, 192.0, 16.0, False, False, 0.26) - e_ud) < 0.05
+        assert abs(eval_lb_eq(K, 0.0625, 0.9375, 115.0, 20, 2, 160.0, 0.0, True, False) - e_rs) < 0.05
+    mark_pass("Check 42 (Equal-Message-Size Tables 16 & 17): ALL 5 scales K=2^16..2^28 verified (AG-WHIR, Binius-32, ListBlaze, UD Blaze, RS-ListLigero)")
+
+    # Check 43: Exact non-asymptotic Rank-Metric surjection & Hamming Chernoff bounds (Theorem 19)
+    for q in (2, 3, 4, 5, 16):
+        for m_r in range(1, 7):
+            for n_r in range(1, 7):
+                for w_r in range(1, min(m_r, n_r) + 1):
+                    # Exact rank-<=w count vs strict upper bound q^{w(m+n)} - (q^{w*n} - 1) < q^{2*w*max(m,n)}
+                    tot = 1
+                    for rk in range(1, w_r + 1):
+                        num = den = 1
+                        for i in range(rk):
+                            num *= (q ** m_r - q ** i) * (q ** n_r - q ** i)
+                            den *= (q ** rk - q ** i)
+                        tot += num // den
+                    assert tot <= q ** (w_r * (m_r + n_r)) - (q ** (w_r * n_r) - 1)
+                    assert tot < q ** (2 * w_r * max(m_r, n_r))
+    # Exact Hamming Chernoff bound: sum_{j=0}^w C(n,j)(q-1)^j < (e * n * (q-1) / w)^w < q^{2w} for q >= e*n/w
+    for n_h, w_h, q_h in [(16, 2, 32), (32, 3, 64), (64, 4, 64), (100, 5, 64)]:
+        assert q_h >= math.e * n_h / w_h
+        exact_vol = sum(math.comb(n_h, j) * ((q_h - 1) ** j) for j in range(w_h + 1))
+        chernoff_ub = (math.e * n_h * (q_h - 1) / w_h) ** w_h
+        assert exact_vol < chernoff_ub < (q_h ** (2 * w_h))
+    # Verify LaBinius Phi_243 exact order: ord_243(2) = 162, 16 does not divide 162
+    assert pow(2, 162, 243) == 1 and all(pow(2, d, 243) != 1 for d in (1, 2, 3, 6, 9, 18, 27, 54, 81))
+    assert 162 % 16 != 0
+    mark_pass("Check 43 (Theorem 19 Exact Surjection/Chernoff Proofs & Phi_243): 100% exact across all tested (q,m,n,w) & Hamming grids")
+
 def main():
     t0 = time.time()
     print("=" * 96)
-    print("WHEN ASYMPTOTICS GIVE ZERO BITS (v2): CONCRETE PROXIMITY GAPS, METAL-GPU AG-WHIR, & PQ FRONTIER")
+    print("WHEN ASYMPTOTICS GIVE ZERO BITS (v2): CONCRETE PROXIMITY GAPS, METAL-GPU AG-WHIR, & AUDITED PQ PROOFS")
     print("MASTER STANDALONE VERIFICATION SUITE (ZERO EXTERNAL DEPENDENCIES)")
     print("=" * 96)
     verify_part1()
@@ -3886,6 +4294,7 @@ def main():
     verify_part3()
     verify_part4_strict_on_and_constrained_mca()
     verify_part5_pq_laptop_frontier()
+    verify_v2_revisions()
     dt = time.time() - t0
     print("\n" + "=" * 96)
     print(f"ALL CRYPTO FLAGSHIP v2 CHECKS PASSED ({CHECKS_PASSED} check groups passed in {dt:.2f}s)!")

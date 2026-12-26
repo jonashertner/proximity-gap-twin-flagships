@@ -3,22 +3,22 @@
 **Author:** Jonas Hertner (ORCID `0009-0009-4575-8521`)  
 **Affiliation:** Independent Researcher, Brave New Cryptography (`https://brave.new/proximity`)  
 **Date:** December 2026  
-**Companion Monograph:** Jonas Hertner, *When Asymptotics Give Zero Bits: Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR, and the Post-Quantum Laptop Proof-Size Frontier* (ORCID `0009-0009-4575-8521`, December 2026).
+**Companion Monograph:** Jonas Hertner, *When Asymptotics Give Zero Bits: Concrete Proximity Gaps, Metal-GPU Sub-Hermitian AG-WHIR, and Audited Hash- vs. Lattice-Based Laptop Proof Sizes* (ORCID `0009-0009-4575-8521`, December 2026).
 
 ## Release Bundle Contents
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `Hertner_2026_Beyond_Line_And_Exponent_Post_RS_Capacity.pdf` | 479,528 | `8320d45b3554bad0691c186848183b381bb005431e5eb8ae1a78af1d35067a16` |
-| `main.tex` | 193,381 | `622ff34cf860b9c657c476700cb9b8991ccb56f0a991a9fdc2f218c71be762b6` |
-| `verify_pure_math_flagship.py` | 100,815 | `71a72e8909433539b94cea20f5afbdab49dfec7f5006579bddcf2edbf1b02726` |
+| `Hertner_2026_Beyond_Line_And_Exponent_Post_RS_Capacity.pdf` (`v2`, 50 pp.) | 625,531 | `67086f7cab4602dcf3bcf5805cd8dff367753a721ce9a210c539d15554d23840` |
+| `main.tex` | 234,423 | `5554036ee21c8f7e1b885919340d0c7a2b542eba72dd7df5966a42c73bf6b2e2` |
+| `verify_pure_math_flagship.py` | 117,950 | `a24024964d17bb2a8d8eb58d7141d6ce8ec0a4a6f40f72fe0fa6730de92e2684` |
 | `README.md` | (this file) | Verification index and reproduction guide |
 
-The compiled PDF is 40 pages, linearized (`Optimized: yes`), syntax-verified with `qpdf`, and built with blank PDF document metadata and zero LaTeX warnings.
+The compiled v2 PDF is 50 pages, linearized (`Optimized: yes`), syntax-verified with `qpdf`, and built with blank PDF document metadata and zero LaTeX warnings.
 
-## Quick Verification (Under 10 Seconds, Zero Dependencies)
+## Quick Verification (Under 20 Seconds, Zero Dependencies)
 
-Requires Python 3.8 or later (standard library only; typical runtime is roughly 8 seconds):
+Requires Python 3.8 or later (standard library only; typical runtime is roughly 19 seconds):
 
 ```bash
 python3 verify_pure_math_flagship.py
@@ -27,7 +27,7 @@ python3 verify_pure_math_flagship.py
 Expected final line:
 
 ```text
-ALL PURE MATHEMATICS FLAGSHIP CHECKS PASSED (18/18 check groups passed in ~8s)!
+ALL PURE MATHEMATICS FLAGSHIP CHECKS PASSED (18/18 check groups passed in ~19s)!
 ```
 
 ## 18-Check Verification Index
@@ -39,11 +39,11 @@ Every theorem, table entry, finite-field witness, and algebraic identity in Sect
 | `01` | Sec. 2, Thm. 2.1 | Base-$(B + \ell)$ multilinear filtration over $\mathbb{F}_{2^{61}}$, general $(\ell, B)$ $(s, D)$, and $3{,}068.3\times$ (`54.75b`) / $12{,}065.4\times$ (`108.74b`) exponent collapse |
 | `02` | Sec. 2, Thm. 2.2 | `65/65` $\mathbb{Z}^s$ grid edge-isoperimetric checks ($\max = 0.500000$), $\log_2(r_{\mathrm{LB}}) = 36.87\text{b}$ at $(0.50, 0.01)$, and $\mathbb{F}_{2^{16}}$ Schur-complement $N_{\mathbf{K}}$ full rank |
 | `03` | Sec. 2, Thm. 2.3 | Exhaustive `63/63` $\mathbb{F}_5^3$ semistability plus all Table 2 laptop widths (`166.58b` to `243.76b`, $\ell = 1, 2$, $n = 2^{20}, 2^{24}$, $\sigma = 101$) |
-| `04` | Sec. 2, Thm. 2.4 | Minimal homogeneous degree-2 Koszul syzygy $W_{\mathrm{hom}2}$ ($n = 8, k = 6, d = 133, \tau = 100/133 > 6/8$) certified on `800/800` rows in $\mathbb{F}_{2^{16}}$, plus $W^{(2)}$ ($n = 10, d = 312, \tau = 21/26$) |
+| `04` | Sec. 2, Thm. 2.4 | Strictly semistable $S_7$-module $U_{35} = \ker(D) \cap W_{\mathrm{ml}}(2, 7)$ ($n = 7, k = 5, d = 35, \tau = 26/35 > 5/7$) certified unimodular over $\mathbb{Z}$, $\langle \chi, \chi \rangle = 1$ ($S^{(4,2,1)}$), exact $\mathbb{F}_2/\mathbb{F}_3/\mathbb{F}_5$ lattices, `182/182` rows (`rk=172`) in $\mathbb{F}_{2^{16}}$ and $\mathbb{F}_{101}$, plus explicit Hall violation on $W_{\mathrm{hom}2}$ (`120 < 126`) |
 | `05` | Sec. 3, Thm. 3.1 | Tilted $q_0$-binomial counts and exact distinctness integral for linear-field binary RS subspace designs (`10.05b`, `41.36b`, `185.71b`, `258.72b`) |
 | `06` | Sec. 3, Thms. 3.2 & 3.3 | Pullback barrier ($s' = 7$), exact $\mathbb{F}_{101}$ chord invariance, zero-exception $D_{\mathrm{Ell,irr}}$ Weil check at $p = 409$ (`28.88 <= 29.81`), and $R \in (1/3, 1/2)$ degree blowup |
 | `07` | Sec. 3, Thm. 3.4 | Dedekind $S_5$ monodromy for $X^5 - X - t \bmod 11$ (attaining `(5,)` and `(1,1,1,2)`), $7$-cycle mod 29, and exact Velu pole gap $= 2$ |
-| `08` | Sec. 4, Thms. 4.1, 4.2 & Cor. 4.1 | Distinct odd-prime $\varphi(d_j)/d_j \ge 2/3$, Kummer-GS genus ($g = 51$) and zero-remainder splitting, and all 5 Table 3 cascade rows (`447.5x` to `10,014.4x`) |
+| `08` | Sec. 4, Thms. 4.1, 4.2 & Cor. 4.1 | Distinct odd-prime $\varphi(d_j)/d_j \ge 2/3$, $L \mid (q - 1)$ zero-remainder Kummer-GS2 splitting (contrasted with $|S_3 \cap \Omega| = 0$ at $q = 4, L = 15$), exact degree-weighted genus ($g = 3{,}480$), Shum subcode dimension, live $\mathbb{F}_{2^{120}}$ two-field audit ($N = 5{,}120$), and all 5 Table 3 cascade rows (`447.5x` to `10,014.4x`) |
 | `09` | Sec. 5, Thm. 5.1 | Wild Hasse-Schmidt jump on $\mathcal{H}_5$ (pole `125 > 101` at $j = 5$), live $E/\mathbb{F}_{83}$ (`101` affine points `> 83`), and proportional $W$ beating $\sqrt{R}$ |
 | `10` | Sec. 5, Thm. 5.2 | `200/200` Frattini $+(3g + 1)$ buffer, live Hochschild Frobenius lift and Gauss-Manin connection mod $7^4$, and zero-cheat $p$-adic Khuri-Makdisi $p^5 X_0$ + colon extraction mod $101^6$ |
 | `11` | Sec. 6, Thms. 6.1 & 6.2 | $\mathrm{PG}(2, 2)$ $\tau_{\mathrm{AEL}}(3) = 1/3$, Grassmann non-Ramanujan check for $t \ge 3$, and decoupled $\gamma_{\mathrm{target}}$ polynomial $a_0$ |
@@ -61,14 +61,14 @@ Every theorem, table entry, finite-field witness, and algebraic identity in Sect
    - An eight-line Base-$(B + \ell)$ Multilinear Closing Lemma (Theorem 2.1) slashes the subspace-design order for capacity curve MCA from $2^{\Theta(\varepsilon^{-3})}$ down to $2^{O(\ell/\varepsilon)}$ (`3,068.3x` at $\varepsilon = 0.10$, `12,065.4x` at $\varepsilon = 0.05$).
    - A matching unconditional $\mathbb{Z}^s$ grid edge-isoperimetric lower bound ($|E^+_{\mathbb{Z}^s}(A)| \le \frac{1}{2}|A|\log_2|A|$) paired with Schur-complement specialization proves $r = 2^{\Omega(R(1-R)/\varepsilon)}$ is unavoidable for black-box subfield-closing MCA (Theorem 2.2).
    - Direct Bihomogeneous-Bezout capacity RS curve MCA (Theorem 2.3, zero subfield, valid in every characteristic, joint failure $\le 2^{-100}$) achieves self-contained 128-bit capacity line MCA in `166.58` to `239.94` bits ($n = 2^{20}$), quadratic-curve MCA in `217.44` bits, and `170.58` to `243.76` bits at $n = 2^{24}$.
-   - Homogeneous degree-2 Koszul syzygies ($n = 8, k = 6, d = 133$, uniform coordinate rank `33`, $\tau = 100/133 > 6/8$) refute zero-slack subspace GM-MDS in every characteristic (Theorem 2.4).
+   - The strictly semistable $35$-dimensional $S_7$-module $U_{35} = \ker(D) \cap W_{\mathrm{ml}}(2, 7)$ ($n = 7, k = 5, \dim K_i = 26, \tau = 26/35 > 5/7$) satisfies the strict Hall condition on every proper subspace and refutes zero-slack subspace GM-MDS in every characteristic (Theorem 2.4).
 
 2. **Linear-Field Binary RS Subspace Designs and Explicit-Domain Obstructions (Section 3):**
    - Tightened bihomogeneous-Bezout splitting trees with upper-semicontinuity fiber slicing prove linear-field existence of $\mathbb{F}_{q_0}$-subspace-design RS codes at $q = q_0^{O(1/\varepsilon^3)} n$ (low-rate $q_0^{O(1/\varepsilon^2)} n$; tightened constants `10.05` to `258.72` bits over $\mathbb{F}_2$, Theorem 3.1).
    - Sharp explicit-domain obstructions rule out polynomial pullbacks in $\mathbb{F}_{2^m}$ ($k \ge D + 1$, Theorem 3.2), naive double-Legendre Mobius traps and prime-field chord counting on $R \in (1/3, 1/2)$ via Katz Betti blowup $N^{2N} \gg p^N$ (while proving zero-exception Weil bounds for trace-zero odd-prime Legendre sets and $D_{\mathrm{Ell,irr}}$, Theorem 3.3), and finite-field cyclic Frobenius collapse plus the 2-point Velu isogeny pole obstruction despite $S_n$ big monodromy achieving $\tau(r) \le R + (r - 2)/n$ over $\mathbb{F}_q(t)$ (Theorem 3.4).
 
-3. **First Explicit Deterministic $O(N^3)$ Constant-Alphabet Plain $F$-Linear AG Codes at Capacity (Section 4):**
-   - Two-field decoupling $K_0 \subset K \subset F$ (Theorem 4.1) over explicit Kummer-over-Garcia-Stichtenoth towers $F_n = T_n(\sqrt[L]{x_1})$ with distinct odd-prime degree blocks $d_j$ yields deterministic $O(N^3)$-time constant-alphabet plain $F$-linear AG codes achieving GSB capacity list decoding ($|F| = \exp^{(3)}(O(1/\varepsilon))$) and zero-loss curve MCA (Theorem 4.2), with Theorem 2.1 slashing $s_{\mathrm{dir}}$ by `447.5x` to `10,014.4x` (Corollary 4.1).
+3. **Explicit Deterministic $O(N_n^3)$ Constant-Alphabet Plain $F$-Linear AG Subspace-Design Codes at Capacity (Section 4):**
+   - Two-field decoupling $K_0 \subset K \subset F$ (Theorem 4.1) over explicit Kummer-over-GS2 towers $F_n = T_n(\sqrt[L]{x_1})$ with distinct odd-prime degree blocks $d_j$ and $L \mid (q - 1)$ yields deterministic $O_{r,\varepsilon}(N_n^3)$-time constant-alphabet plain $F$-linear AG subspace-design codes along geometric lengths $N_n \to \infty$ achieving combinatorial GSB capacity list decoding ($|F| = \exp^{(3)}(O(1/\varepsilon))$) and zero-loss curve MCA (Theorem 4.2), with Theorem 2.1 slashing $s_{\mathrm{dir}}$ by `447.5x` to `10,014.4x` (Corollary 4.1) and detailed comparison against Xing, Yuan, and Zhu (arXiv:2612.40389).
 
 4. **Deterministic $\mathrm{poly}(N)$-Time Prime-Field Curves Breaking $q \ge N$ Down to $q = p = (R + o(1))N$ (Section 5):**
    - Proves the Curve Hasse-Schmidt Pole-Divisor Theorem ($\Delta_t = 2g - 1 + s_{\mathrm{ram}}$, wild ramification sharp on $\mathcal{H}_5$ at $j = 5$, Theorem 5.1) and derandomizes Serre's prime-field Golod-Shafarevich curves in $\mathrm{poly}_c(N)$ time via smooth finite flat integral-basis algebras, a one-line Hochschild-separability Frobenius lift and Gauss-Manin connection formula, and zero-cheat $p$-adic Khuri-Makdisi torsion snapping $X_{\mathrm{exact}} = p^{N_{\mathrm{target}}-1} X_0$ with 100% unit pivots (Theorem 5.2).

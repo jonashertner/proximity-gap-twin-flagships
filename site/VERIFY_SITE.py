@@ -4,7 +4,7 @@ Automated Local Verification Suite for the brave.new Static Site Bundle.
 
 Verifies (zero external dependencies; requires python3 + node):
   1. Bit-exact parity between site/auditor.js (executed in Node.js) and
-     ../papers/flagship1_concrete_crypto/verify_crypto_flagship_v2.py across
+     ../papers/flagship1_concrete_crypto/verify_flagship1_v2_revisions.py across
      ALL 27 certified production rows (0 integer discrepancy, <= 1e-9 bit error),
      plus exact headline presets, Consecutive-Power FRI, Sub-Hermitian AG-WHIR,
      and Extension-Field Kambire diagnostics.
@@ -36,7 +36,7 @@ sys.dont_write_bytecode = True
 SITE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SITE_DIR.parent
 FLAGSHIP_VERIFIER = (
-    REPO_ROOT / "papers" / "flagship1_concrete_crypto" / "verify_crypto_flagship_v2.py"
+    REPO_ROOT / "papers" / "flagship1_concrete_crypto" / "verify_flagship1_v2_revisions.py"
 )
 FLAGSHIP1_PDF = (
     REPO_ROOT
@@ -56,7 +56,7 @@ def load_flagship_module():
     if not FLAGSHIP_VERIFIER.exists():
         raise FileNotFoundError(f"Missing reference verifier: {FLAGSHIP_VERIFIER}")
     spec = importlib.util.spec_from_file_location(
-        "verify_crypto_flagship_v2", str(FLAGSHIP_VERIFIER)
+        "verify_flagship1_v2_revisions", str(FLAGSHIP_VERIFIER)
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -66,7 +66,7 @@ def load_flagship_module():
 def check_1_and_2_auditor_js():
     print(
         "[CHECK 1] Bit-exact Node.js audit of site/auditor.js vs "
-        "verify_crypto_flagship_v2.py (27 rows)..."
+        "verify_flagship1_v2_revisions.py (27 rows)..."
     )
     mod = load_flagship_module()
 
